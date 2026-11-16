@@ -721,6 +721,7 @@ slug: "can-dem-dien-tu-oneko-jk-a-plus",
    {
     business:"measure",
     id:9,
+slug:"can-dien-tu-dem-yaohua-xk3190-a15e",
 
     name:"Cân điện tử đếm Yaohua XK3190 A15E",
 

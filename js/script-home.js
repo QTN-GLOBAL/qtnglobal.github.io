@@ -49,6 +49,10 @@ if (Number(product.id) === 7) {
 if (Number(product.id) === 8) {
     return "can-dem-mau-ohaus-rc21p.html";
 }
+// Cân điện tử đếm Yaohua XK3190 A15E - ID 9
+if (Number(product.id) === 9) {
+    return "can-dien-tu-dem-yaohua-xk3190-a15e.html";
+}
 
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
