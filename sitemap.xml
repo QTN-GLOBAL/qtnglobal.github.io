@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -5,7 +6,7 @@
     <!-- TRANG CHỦ -->
     <url>
         <loc>https://qtn-global.com/</loc>
-<lastmod>2026-10-26</lastmod>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -13,7 +14,7 @@
     <!-- GIỚI THIỆU -->
     <url>
         <loc>https://qtn-global.com/about.html</loc>
-<lastmod>2026-10-26</lastmod>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -21,7 +22,7 @@
     <!-- TIN TỨC -->
     <url>
         <loc>https://qtn-global.com/news.html</loc>
-<lastmod>2026-10-26</lastmod>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -29,25 +30,23 @@
     <!-- CÂN BÀN ĐIỆN TỬ -->
     <url>
         <loc>https://qtn-global.com/can-ban-dien-tu.html</loc>
-<lastmod>2026-10-26</lastmod>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <!-- CÂN ĐIỆN TỬ EXCELL -->
-    
-<url>
-  <loc>https://qtn-global.com/can-dien-tu-excell-chinh-hang.html</loc>
-<lastmod>2026-10-26</lastmod>
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-excell-chinh-hang.html</loc>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
-</url>
-
+    </url>
 
     <!-- CÂN ĐIỆN TỬ JADEVER JWL -->
     <url>
         <loc>https://qtn-global.com/can-dien-tu-jadever-jwl.html</loc>
-<lastmod>2026-10-26</lastmod>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -55,29 +54,33 @@
     <!-- BÀI SEO CÂN BÀN ĐIỆN TỬ CÔNG NGHIỆP -->
     <url>
         <loc>https://qtn-global.com/can-ban-dien-tu-cong-nghiep.html</loc>
-<lastmod>2026-10-26</lastmod>
+        <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
-<!-- CÂN ĐIỆN TỬ ĐẾM VIBRA ALC -->
-<url>
-    <loc>https://qtn-global.com/can-dem-vibra-alc.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<!-- CÂN TREO ĐIỆN TỬ CHỐNG NƯỚC OKS HA 3 TẤN -->
-<url>
-    <loc>https://qtn-global.com/can-treo-dien-tu-chong-nuoc-oks-ha-3-tan.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<!-- CÂN ĐIỆN TỬ ONEKO JK A-->
+
+    <!-- CÂN ĐIỆN TỬ ĐẾM VIBRA ALC -->
+    <url>
+        <loc>https://qtn-global.com/can-dem-vibra-alc.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN TREO ĐIỆN TỬ CHỐNG NƯỚC OKS HA 3 TẤN -->
+    <url>
+        <loc>https://qtn-global.com/can-treo-dien-tu-chong-nuoc-oks-ha-3-tan.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐIỆN TỬ ONEKO JK-A -->
     <url>
         <loc>https://qtn-global.com/can-dien-tu-oneko-jk-a.html</loc>
         <lastmod>2026-10-26</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+
     <!-- CÂN ĐIỆN TỬ OHAUS RC21PE -->
     <url>
         <loc>https://qtn-global.com/can-dien-tu-ohaus-rc21pe.html</loc>
@@ -85,49 +88,61 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-vibra-haw.html</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
 
-<url>
-    <loc>https://qtn-global.com/can-dem-jadever-jcl.html</loc>
-    <lastmod>2026-10-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<!-- CÂN ĐIỆN TỬ ĐẾM ONEKO JK-A+ -->
-<url>
-    <loc>https://qtn-global.com/can-dem-dien-tu-oneko-jk-a-plus.html</loc>
-    <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dem-mau-ohaus-rc21p.html</loc>
-    <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-dem-yaohua-xk3190-a15e.html</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dem-dien-tu-excell-alh4.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<loc>https://qtn-global.com/can-treo-dien-tu-excell-fj5.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
+    <!-- CÂN ĐIỆN TỬ VIBRA HAW -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-vibra-haw.html</loc>
+        <lastmod>2026-10-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 
+    <!-- CÂN ĐẾM JADEVER JCL -->
+    <url>
+        <loc>https://qtn-global.com/can-dem-jadever-jcl.html</loc>
+        <lastmod>2026-10-29</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐẾM ONEKO JK-A+ -->
+    <url>
+        <loc>https://qtn-global.com/can-dem-dien-tu-oneko-jk-a-plus.html</loc>
+        <lastmod>2026-11-05</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐẾM MẪU OHAUS RC21P -->
+    <url>
+        <loc>https://qtn-global.com/can-dem-mau-ohaus-rc21p.html</loc>
+        <lastmod>2026-11-12</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐẾM YAOHUA XK3190 A15E -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-dem-yaohua-xk3190-a15e.html</loc>
+        <lastmod>2026-11-16</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐẾM EXCELL ALH4 -->
+    <url>
+        <loc>https://qtn-global.com/can-dem-dien-tu-excell-alh4.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN TREO EXCELL FJ5 -->
+    <url>
+        <loc>https://qtn-global.com/can-treo-dien-tu-excell-fj5.html</loc>
+        <lastmod>2026-11-30</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 
 </urlset>
