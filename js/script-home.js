@@ -55,7 +55,7 @@ if (Number(product.id) === 9) {
 }
 // Cân điện tử đếm EXCELL ALH4 - ID 10
 if (Number(product.id) === 10) {
-    return "can-dien-tu-dem-excell-alh4.html";
+    return "can-dem-dien-tu-excell-alh4.html";
 }
 
     // Amway
