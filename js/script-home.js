@@ -53,6 +53,10 @@ if (Number(product.id) === 8) {
 if (Number(product.id) === 9) {
     return "can-dien-tu-dem-yaohua-xk3190-a15e.html";
 }
+// Cân điện tử đếm EXCELL ALH4 - ID 10
+if (Number(product.id) === 10) {
+    return "can-dem-excell-alh4.html";
+}
 
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
