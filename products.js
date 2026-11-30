@@ -822,7 +822,7 @@ slug:"can-dien-tu-dem-yaohua-xk3190-a15e",
     {
     business:"measure",
     id:10,
-slug: "can-dien-tu-dem-excell-alh4",
+slug: "can-dem-dien-tu-excell-alh4",
 
     name:"Cân điện tử đếm ALH4",
 
