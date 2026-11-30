@@ -918,6 +918,7 @@ slug: "can-dem-dien-tu-excell-alh4",
     business:"measure",
     id:11,
 
+slug: "can-treo-dien-tu-excell-fj5",
     name:"Cân treo điện tử FJ5",
 
     category:"can-treo",
