@@ -61,6 +61,10 @@ if (Number(product.id) === 10) {
 if (Number(product.id) === 11) {
     return "can-treo-dien-tu-excell-fj5.html";
 }
+// Cân điện tử EXCELL AWH4 - ID 12
+if (Number(product.id) === 12) {
+    return "can-dien-tu-excell-awh4.html";
+}
 
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
