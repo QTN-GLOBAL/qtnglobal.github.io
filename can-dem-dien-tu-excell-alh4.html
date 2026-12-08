@@ -399,6 +399,7 @@ function closeQuotePopup() {
     document.body.style.overflow = "";
 }
 
+
 function sendProductQuote() {
     const specElement = document.getElementById("productSpec");
     const productSpec = specElement ? specElement.value : "";
@@ -418,7 +419,9 @@ function sendProductQuote() {
     }
 
     const titleElement = document.querySelector("main h1");
-    const productName = titleElement ? titleElement.textContent.trim() : document.title;
+    const productName = titleElement
+        ? titleElement.textContent.trim()
+        : document.title;
 
     const email = "inforqtn@gmail.com";
     const subject = "Yêu cầu báo giá: " + productName + " - " + productSpec;
@@ -440,17 +443,25 @@ function sendProductQuote() {
         "Xin cảm ơn!"
     ].join("\n");
 
-    const mailto = "mailto:" + email
-        + "?subject=" + encodeURIComponent(subject)
+    const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1"
+        + "&to=" + encodeURIComponent(email)
+        + "&su=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
 
+    const newWindow = window.open(gmailUrl, "_blank");
+
+    if (!newWindow) {
+        alert("Trình duyệt đang chặn cửa sổ bật lên. Vui lòng cho phép mở cửa sổ bật lên để tiếp tục gửi yêu cầu.");
+        return;
+    }
+
     closeQuotePopup();
-    window.location.href = mailto;
 }
 
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") closeQuotePopup();
 });
+
 </script>
 
 <script src="products.js"></script>
