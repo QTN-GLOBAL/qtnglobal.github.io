@@ -1010,6 +1010,7 @@ slug: "can-treo-dien-tu-excell-fj5",
   {
     business:"measure",
     id:12,
+slug: "can-dien-tu-excell-awh4",
 
     name:"Cân điện tử Excell AWH4",
 
@@ -1098,7 +1099,7 @@ slug: "can-treo-dien-tu-excell-fj5",
 
 "Cổng giao tiếp RS232 tùy chọn",
 
-"Có thể tùy chọn Bluetooth, WIFI hoặc RJ45",
+
 
 "Tiêu chuẩn độ chính xác OIML R76",
 
