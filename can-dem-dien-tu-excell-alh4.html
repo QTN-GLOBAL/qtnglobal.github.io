@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="vi">
 <head>
@@ -17,6 +18,7 @@
 <link rel="stylesheet" href="css/style-home.css">
 <link rel="stylesheet" href="css/style-detail-layout.css">
 <link rel="stylesheet" href="css/style-mobile.css">
+
 <style>
 .p{max-width:1200px;margin:auto;padding:24px 18px 50px;line-height:1.75;color:#333}
 .p h1,.p h2{color:#163f69;line-height:1.35}
@@ -38,6 +40,23 @@
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 .btn-product-quote{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border:0;border-radius:6px;background:#155e9b;color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s ease}
 .btn-product-quote:hover{background:#0e3155}
+
+/* Popup chọn mức cân */
+.quote-modal{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.58)}
+.quote-modal.is-open{display:flex}
+.quote-modal-box{position:relative;width:100%;max-width:460px;padding:26px;background:#fff;border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.25)}
+.quote-modal-box h2{margin:0 34px 8px 0;color:#163f69;font-size:23px}
+.quote-modal-box p{margin:0 0 18px;color:#555}
+.quote-modal-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:#f0f3f6;color:#333;font-size:25px;cursor:pointer}
+.quote-modal-label{display:block;margin:0 0 8px;font-weight:700;color:#263746}
+.quote-modal-select{display:block;width:100%;min-height:48px;padding:10px 12px;border:1px solid #cbd5df;border-radius:6px;background:#fff;color:#222;font-size:16px}
+.quote-modal-actions{display:flex;gap:10px;margin-top:22px}
+.quote-modal-actions button{flex:1;min-height:46px;padding:10px 14px;border:0;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+.quote-modal-cancel{background:#edf1f5;color:#344454}
+.quote-modal-submit{background:#155e9b;color:#fff}
+.quote-modal-submit:hover{background:#0e3155}
+@media(max-width:480px){.quote-modal-box{padding:22px 18px}.quote-modal-actions{flex-direction:column}}
+
 .note{background:#f2f7fb;border-left:4px solid #155e9b;padding:14px;margin-top:18px}
 .table-wrap{overflow-x:auto;margin:16px 0}
 .spec{width:100%;min-width:650px;border-collapse:collapse}
@@ -47,8 +66,16 @@
 .feature{border:1px solid #e0e7ed;border-radius:9px;padding:16px}
 .cta{text-align:center;background:#edf4fa;border-radius:10px;padding:22px;margin-top:30px}
 .cta a{display:inline-block;background:#155e9b;color:white;text-decoration:none;padding:10px 16px;margin:5px;border-radius:5px}
-@media(max-width:768px){.intro{grid-template-columns:1fr;gap:24px}.main-img{height:310px}.thumb img{height:62px}.grid{grid-template-columns:1fr}.actions{flex-direction:column}.actions .btn-product-quote{width:100%}}
+@media(max-width:768px){
+.intro{grid-template-columns:1fr;gap:24px}
+.main-img{height:310px}
+.thumb img{height:62px}
+.grid{grid-template-columns:1fr}
+.actions{flex-direction:column}
+.actions .btn-product-quote{width:100%}
+}
 </style>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
@@ -60,56 +87,104 @@
   "image": [
     "https://qtn-global.com/images/can-dem/alh4/main.jpg",
     "https://qtn-global.com/images/can-dem/alh4/1.jpg"
-    
   ],
   "url": "https://qtn-global.com/can-dem-dien-tu-excell-alh4.html"
 }
 </script>
-
 </head>
+
 <body>
 <header class="header">
-<div class="header-top"><div class="header-top-inner"><div class="logo-area"><a href="index.html" class="brand-logo"><img src="images/logo.png" alt="QTN GLOBAL"></a></div>
+<div class="header-top">
+<div class="header-top-inner">
+<div class="logo-area">
+<a href="index.html" class="brand-logo"><img src="images/logo.png" alt="QTN GLOBAL"></a>
+</div>
 <div class="header-actions">
 <a class="header-action" href="tel:0905913636"><small>HOTLINE</small><strong>0905 913 636</strong></a>
 <a class="header-action" href="tel:0383598603"><small>HỖ TRỢ</small><strong>0383 598 603</strong></a>
 <a class="header-action" href="https://zalo.me/0383598603">Zalo</a>
-</div></div></div>
-<div class="header-info legacy-header-info" aria-hidden="true"><h2 id="headerTitle"></h2><ul id="headerList"></ul></div>
+</div>
+</div>
+</div>
+
+<div class="header-info legacy-header-info" aria-hidden="true">
+<h2 id="headerTitle"></h2><ul id="headerList"></ul>
+</div>
+
 <nav class="navbar">
 <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
 <div class="nav-content" id="navContent">
 <button class="menu-close" id="menuClose"><i class="fas fa-times"></i></button>
 <a href="index.html" data-page-i18n="home">Trang chủ</a>
-<div class="nav-dropdown"><a href="index.html" class="nav-dropdown-toggle" data-page-i18n="products">Sản phẩm <i class="fas fa-chevron-down"></i></a>
-<div class="nav-dropdown-menu"><a href="can-ban-dien-tu.html" data-page-i18n="platformScale">Cân bàn điện tử</a><a href="can-dem-dien-tu.html" data-page-i18n="countingScale">Cân đếm điện tử</a><a href="can-treo-dien-tu.html" data-page-i18n="hangingScale">Cân treo</a></div></div>
-<a href="about.html" data-page-i18n="about">Giới thiệu</a><a href="news.html" data-page-i18n="news">Tin tức</a><a href="contact.html" data-page-i18n="contact">Liên hệ</a>
-<div class="search-box"><input id="searchInput" placeholder="Tìm kiếm sản phẩm..." data-page-i18n-placeholder="search"><button onclick="runSearch()"><i class="fas fa-search"></i></button></div>
-<div class="language-switcher"><select id="languageSelect" aria-label="Language">
-<option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="zh">🇨🇳 中文</option>
-</select></div></div><div class="menu-overlay" id="menuOverlay"></div></nav></header>
+
+<div class="nav-dropdown">
+<a href="index.html" class="nav-dropdown-toggle" data-page-i18n="products">Sản phẩm <i class="fas fa-chevron-down"></i></a>
+<div class="nav-dropdown-menu">
+<a href="can-ban-dien-tu.html" data-page-i18n="platformScale">Cân bàn điện tử</a>
+<a href="can-dem-dien-tu.html" data-page-i18n="countingScale">Cân đếm điện tử</a>
+<a href="can-treo-dien-tu.html" data-page-i18n="hangingScale">Cân treo</a>
+</div>
+</div>
+
+<a href="about.html" data-page-i18n="about">Giới thiệu</a>
+<a href="news.html" data-page-i18n="news">Tin tức</a>
+<a href="contact.html" data-page-i18n="contact">Liên hệ</a>
+
+<div class="search-box">
+<input id="searchInput" placeholder="Tìm kiếm sản phẩm..." data-page-i18n-placeholder="search">
+<button onclick="runSearch()"><i class="fas fa-search"></i></button>
+</div>
+
+<div class="language-switcher">
+<select id="languageSelect" aria-label="Language">
+<option value="vi">🇻🇳 Tiếng Việt</option>
+<option value="en">🇺🇸 English</option>
+<option value="zh">🇨🇳 中文</option>
+</select>
+</div>
+</div>
+<div class="menu-overlay" id="menuOverlay"></div>
+</nav>
+</header>
 
 <main class="p">
-<nav class="crumb"><a href="index.html" data-page-i18n="home">Trang chủ</a> / <a href="can-dem-dien-tu.html" data-page-i18n="countingScale">Cân đếm điện tử</a> / <span data-page-i18n="crumbProduct">Cân điện tử đếm EXCELL ALH4</span></nav>
+<nav class="crumb">
+<a href="index.html" data-page-i18n="home">Trang chủ</a> /
+<a href="can-dem-dien-tu.html" data-page-i18n="countingScale">Cân đếm điện tử</a> /
+<span data-page-i18n="crumbProduct">Cân điện tử đếm EXCELL ALH4</span>
+</nav>
+
 <h1 data-page-i18n="title">Cân điện tử đếm EXCELL ALH4 Đài Loan chính hãng</h1>
+
 <p data-page-i18n="introText">Cân điện tử đếm EXCELL ALH4 xuất xứ Đài Loan, thiết kế chắc chắn, độ chính xác cao, chuyên dùng kiểm đếm linh kiện, phụ tùng, kho vận và sản xuất công nghiệp. Màn hình LCD rõ nét, thao tác đơn giản, hoạt động ổn định trong thời gian dài.</p>
 
 <section class="intro">
 <div class="gallery" aria-label="Thư viện ảnh cân EXCELL ALH4">
 <div class="main-wrap">
 <img id="mainImage" class="main-img" src="images/can-dem/alh4/main.jpg" alt="Cân điện tử đếm EXCELL ALH4 Đài Loan" fetchpriority="high">
-<button class="arr prev" type="button" aria-label="Ảnh trước">&#8249;</button><button class="arr next" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
+<button class="arr prev" type="button" aria-label="Ảnh trước">&#8249;</button>
+<button class="arr next" type="button" aria-label="Ảnh tiếp theo">&#8250;</button>
 </div>
-<div class="thumbs">
-<button type="button" class="thumb active" data-image="images/can-dem/alh4/main.jpg" aria-label="Ảnh chính" aria-pressed="true"><img src="images/can-dem/alh4/main.jpg" alt="EXCELL ALH4 ảnh chính"></button>
-<button type="button" class="thumb" data-image="images/can-dem/alh4/1.jpg" aria-label="Ảnh 1" aria-pressed="false"><img src="images/can-dem/alh4/1.jpg" alt="EXCELL ALH4 ảnh 1" loading="lazy"></button>
 
-</div></div>
+<div class="thumbs">
+<button type="button" class="thumb active" data-image="images/can-dem/alh4/main.jpg" aria-label="Ảnh chính" aria-pressed="true">
+<img src="images/can-dem/alh4/main.jpg" alt="EXCELL ALH4 ảnh chính">
+</button>
+<button type="button" class="thumb" data-image="images/can-dem/alh4/1.jpg" aria-label="Ảnh 1" aria-pressed="false">
+<img src="images/can-dem/alh4/1.jpg" alt="EXCELL ALH4 ảnh 1" loading="lazy">
+</button>
+</div>
+</div>
 
 <div>
 <h2 style="margin-top:0" data-page-i18n="productName">Cân điện tử đếm EXCELL ALH4</h2>
-<span class="tag" data-page-i18n="brand">Thương hiệu: EXCELL</span><span class="tag" data-page-i18n="origin">Xuất xứ: Đài Loan</span><span class="tag" data-page-i18n="category">Cân đếm điện tử</span>
+<span class="tag" data-page-i18n="brand">Thương hiệu: EXCELL</span>
+<span class="tag" data-page-i18n="origin">Xuất xứ: Đài Loan</span>
+<span class="tag" data-page-i18n="category">Cân đếm điện tử</span>
+
 <p data-page-i18n="summary">EXCELL ALH4 hiển thị trọng lượng, trọng lượng mẫu và số lượng đếm trên màn hình LCD 3 cửa sổ đèn nền xanh, hỗ trợ các công việc cân và kiểm đếm trong môi trường công nghiệp.</p>
+
 <ul>
 <li data-page-i18n="bullet1">Mức cân: 1.5kg, 1.5kg, 3kg, 6kg, 15kg và 30kg.</li>
 <li data-page-i18n="bullet2">Màn hình LCD 3 cửa sổ, đèn nền xanh.</li>
@@ -117,24 +192,53 @@
 <li data-page-i18n="bullet4">RS232 tùy chọn.</li>
 <li data-page-i18n="bullet5">Nguồn AC 220V hoặc pin sạc 6V/4Ah; thời gian sử dụng pin khoảng 70 giờ.</li>
 </ul>
-<p class="catalogue-link"><a href="images/manuals/alh4.pdf" target="_blank" rel="noopener">Xem catalogue / tài liệu kỹ thuật (PDF)</a></p>
+
+<p class="catalogue-link">
+<a href="images/manuals/alh4.pdf" target="_blank" rel="noopener">Xem catalogue / tài liệu kỹ thuật (PDF)</a>
+</p>
+
 <div class="actions detail-buttons">
-<button class="btn-product-quote" type="button" onclick="sendProductQuote()">
+<button class="btn-product-quote" type="button" onclick="openQuotePopup()">
 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
 <span data-page-i18n="requestQuote">Yêu cầu báo giá</span>
 </button>
 </div>
-<div class="note"><strong data-page-i18n="consultTitle">Tư vấn lựa chọn cân</strong><p data-page-i18n="consultText">Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.</p><p>Hotline: <a href="tel:0905913636">0905 913 636</a> | <a href="tel:0383598603">0383 598 603</a></p></div>
-</div></section>
+
+<div class="note">
+<strong data-page-i18n="consultTitle">Tư vấn lựa chọn cân</strong>
+<p data-page-i18n="consultText">Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.</p>
+<p>Hotline: <a href="tel:0905913636">0905 913 636</a> | <a href="tel:0383598603">0383 598 603</a></p>
+</div>
+</div>
+</section>
 
 <section>
 <h2 data-page-i18n="specTitle">Thông số kỹ thuật cân đếm mẫu EXCELL ALH4</h2>
-<div class="table-wrap"><table class="spec"><thead><tr><th data-page-i18n="capacity">Mức cân</th><th data-page-i18n="readability">Bước nhảy</th><th data-page-i18n="panSize">Đĩa cân inox</th><th data-page-i18n="dimension">Kích thước cân</th><th data-page-i18n="units">Đơn vị cân</th></tr></thead>
+
+<div class="table-wrap">
+<table class="spec">
+<thead>
+<tr>
+<th data-page-i18n="capacity">Mức cân</th>
+<th data-page-i18n="readability">Bước nhảy</th>
+<th data-page-i18n="panSize">Đĩa cân inox</th>
+<th data-page-i18n="dimension">Kích thước cân</th>
+<th data-page-i18n="units">Đơn vị cân</th>
+</tr>
+</thead>
 <tbody>
 <tr><td>1.5kg</td><td>0.05g</td><td rowspan="5">230 × 280 mm</td><td rowspan="5">300 × 330 × 120 mm</td><td rowspan="5">kg / g / lb / pcs</td></tr>
-<tr><td>3kg</td><td>0.1g</td></tr><tr><td>6kg</td><td>0.2g</td></tr><tr><td>15kg</td><td>0.5g</td></tr><tr><td>30kg</td><td>1g</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><table class="spec"><tbody>
+<tr><td>3kg</td><td>0.1g</td></tr>
+<tr><td>6kg</td><td>0.2g</td></tr>
+<tr><td>15kg</td><td>0.5g</td></tr>
+<tr><td>30kg</td><td>1g</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table class="spec">
+<tbody>
 <tr><th data-page-i18n="internalResolution">Độ phân giải nội</th><td>1/30.000</td></tr>
 <tr><th data-page-i18n="accuracy">Tiêu chuẩn chính xác</th><td data-page-i18n="accuracyValue">Cấp III theo OIML</td></tr>
 <tr><th data-page-i18n="display">Màn hình</th><td data-page-i18n="displayValue">LCD 3 cửa sổ, đèn nền xanh</td></tr>
@@ -146,86 +250,217 @@
 <tr><th data-page-i18n="battery">Thời gian sử dụng pin</th><td data-page-i18n="batteryValue">Khoảng 70 giờ</td></tr>
 <tr><th data-page-i18n="temperature">Nhiệt độ làm việc</th><td>-5°C ~ 40°C</td></tr>
 <tr><th data-page-i18n="dust">Đặc điểm</th><td data-page-i18n="dustValue">Thiết kế chống bụi phù hợp môi trường công nghiệp</td></tr>
-</tbody></table></div>
+</tbody>
+</table>
+</div>
 </section>
 
-<section><h2 data-page-i18n="featureTitle">Đặc điểm nổi bật của cân đếm mẫu EXCELL ALH4</h2><div class="grid">
-<article class="feature"><h3 data-page-i18n="feature1Title">Hiển thị 3 cửa sổ LCD</h3><p data-page-i18n="feature1Text">Hiển thị trọng lượng, trọng lượng mẫu và số lượng đếm trên cùng thiết bị.</p></article>
-<article class="feature"><h3 data-page-i18n="feature2Title">Nhiều mức cân lựa chọn</h3><p data-page-i18n="feature2Text">Có các mức cân 1.5kg, 1.5kg, 3kg, 6kg, 15kg và 30kg với bước nhảy tương ứng.</p></article>
-<article class="feature"><h3 data-page-i18n="feature3Title">Hỗ trợ kiểm tra trọng lượng</h3><p data-page-i18n="feature3Text">Tích hợp chức năng kiểm tra trọng lượng và đèn LED 3 màu.</p></article>
-<article class="feature"><h3 data-page-i18n="feature4Title">Pin sử dụng khoảng 110 giờ</h3><p data-page-i18n="feature4Text">Có thể sử dụng nguồn AC 220V hoặc pin sạc 6V/4Ah theo thông tin sản phẩm.</p></article>
-</div></section>
+<section>
+<h2 data-page-i18n="featureTitle">Đặc điểm nổi bật của cân đếm mẫu EXCELL ALH4</h2>
+<div class="grid">
+<article class="feature">
+<h3 data-page-i18n="feature1Title">Hiển thị 3 cửa sổ LCD</h3>
+<p data-page-i18n="feature1Text">Hiển thị trọng lượng, trọng lượng mẫu và số lượng đếm trên cùng thiết bị.</p>
+</article>
+<article class="feature">
+<h3 data-page-i18n="feature2Title">Nhiều mức cân lựa chọn</h3>
+<p data-page-i18n="feature2Text">Có các mức cân 1.5kg, 1.5kg, 3kg, 6kg, 15kg và 30kg với bước nhảy tương ứng.</p>
+</article>
+<article class="feature">
+<h3 data-page-i18n="feature3Title">Hỗ trợ kiểm tra trọng lượng</h3>
+<p data-page-i18n="feature3Text">Tích hợp chức năng kiểm tra trọng lượng và đèn LED 3 màu.</p>
+</article>
+<article class="feature">
+<h3 data-page-i18n="feature4Title">Pin sử dụng khoảng 110 giờ</h3>
+<p data-page-i18n="feature4Text">Có thể sử dụng nguồn AC 220V hoặc pin sạc 6V/4Ah theo thông tin sản phẩm.</p>
+</article>
+</div>
+</section>
 
-<section><h2 data-page-i18n="applicationTitle">Ứng dụng của cân đếm mẫu EXCELL ALH4</h2>
+<section>
+<h2 data-page-i18n="applicationTitle">Ứng dụng của cân đếm mẫu EXCELL ALH4</h2>
 <p data-page-i18n="applicationIntro">Cân phù hợp cho các công việc cân và kiểm đếm hàng hóa trong môi trường sản xuất, kho vận và kiểm kê.</p>
-<ul><li data-page-i18n="application1">Cân đếm linh kiện và chi tiết sản xuất.</li><li data-page-i18n="application2">Kiểm đếm hàng hóa trong kho vận.</li><li data-page-i18n="application3">Kiểm tra trọng lượng theo yêu cầu.</li><li data-page-i18n="application4">Hỗ trợ kiểm kê số lượng sản phẩm.</li></ul>
+<ul>
+<li data-page-i18n="application1">Cân đếm linh kiện và chi tiết sản xuất.</li>
+<li data-page-i18n="application2">Kiểm đếm hàng hóa trong kho vận.</li>
+<li data-page-i18n="application3">Kiểm tra trọng lượng theo yêu cầu.</li>
+<li data-page-i18n="application4">Hỗ trợ kiểm kê số lượng sản phẩm.</li>
+</ul>
 </section>
 
-<section><h2 data-page-i18n="chooseTitle">Kinh nghiệm lựa chọn cân đếm EXCELL ALH4</h2>
-<ul><li data-page-i18n="choose1"><b>Mức cân tối đa:</b> chọn tải trọng phù hợp với sản phẩm.</li><li data-page-i18n="choose2"><b>Bước nhảy:</b> đối chiếu với yêu cầu cân thực tế.</li><li data-page-i18n="choose3"><b>Chức năng đếm:</b> xác định loại sản phẩm cần kiểm đếm.</li><li data-page-i18n="choose4"><b>Nguồn điện:</b> cân nhắc điều kiện sử dụng nguồn AC hoặc pin sạc.</li></ul>
+<section>
+<h2 data-page-i18n="chooseTitle">Kinh nghiệm lựa chọn cân đếm EXCELL ALH4</h2>
+<ul>
+<li data-page-i18n="choose1"><b>Mức cân tối đa:</b> chọn tải trọng phù hợp với sản phẩm.</li>
+<li data-page-i18n="choose2"><b>Bước nhảy:</b> đối chiếu với yêu cầu cân thực tế.</li>
+<li data-page-i18n="choose3"><b>Chức năng đếm:</b> xác định loại sản phẩm cần kiểm đếm.</li>
+<li data-page-i18n="choose4"><b>Nguồn điện:</b> cân nhắc điều kiện sử dụng nguồn AC hoặc pin sạc.</li>
+</ul>
 <div class="note" data-page-i18n="note">Lưu ý: Bước nhảy hiển thị không đồng nghĩa với sai số đo thực tế. Khả năng đếm còn phụ thuộc độ đồng đều sản phẩm, cách lấy mẫu và điều kiện sử dụng.</div>
 </section>
 
-<section class="cta"><h2 data-page-i18n="ctaTitle">Tư vấn và báo giá cân đếm mẫu EXCELL ALH4</h2><p data-page-i18n="ctaText">Liên hệ QTN GLOBAL để được tư vấn sản phẩm và lựa chọn mức cân phù hợp.</p>
-<a href="tel:0905913636" data-page-i18n="hotline">Hotline 0905 913 636</a><a href="https://zalo.me/0383598603">Zalo 0383 598 603</a><a href="contact.html" data-page-i18n="contactQtn">Liên hệ QTN GLOBAL</a></section>
+<section class="cta">
+<h2 data-page-i18n="ctaTitle">Tư vấn và báo giá cân đếm mẫu EXCELL ALH4</h2>
+<p data-page-i18n="ctaText">Liên hệ QTN GLOBAL để được tư vấn sản phẩm và lựa chọn mức cân phù hợp.</p>
+<a href="tel:0905913636" data-page-i18n="hotline">Hotline 0905 913 636</a>
+<a href="https://zalo.me/0383598603">Zalo 0383 598 603</a>
+<a href="contact.html" data-page-i18n="contactQtn">Liên hệ QTN GLOBAL</a>
+</section>
 </main>
 
+<!-- Popup chọn mức cân trước khi mở email -->
+<div class="quote-modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle" aria-hidden="true" onclick="if(event.target===this)closeQuotePopup()">
+<div class="quote-modal-box">
+<button class="quote-modal-close" type="button" aria-label="Close" onclick="closeQuotePopup()">&times;</button>
 
-<footer id="contactSection" class="footer"><div class="footer-container">
-<div class="footer-column footer-company"><div class="footer-logo"><img src="images/logo.png" alt="QTN GLOBAL"><div class="footer-brand"><h2>QTN GLOBAL</h2><span data-page-i18n="slogan">Chính xác trong từng giá trị</span></div></div><p data-page-i18n="footerDesc">Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.</p></div>
-<div class="footer-column"><h3 data-page-i18n="contact">Liên hệ</h3><p><a href="tel:0905913636">0905 913 636</a></p><p><a href="tel:0383598603">0383 598 603</a></p><p><a href="mailto:inforqtn@gmail.com">inforqtn@gmail.com</a></p><p><a href="https://qtn-global.com">qtn-global.com</a></p></div>
-<div class="footer-column"><h3 data-page-i18n="categories">Danh mục</h3><div class="footer-menu"><a href="index.html" data-page-i18n="home">Trang chủ</a><a href="about.html" data-page-i18n="about">Giới thiệu</a><a href="news.html" data-page-i18n="news">Tin tức</a><a href="contact.html" data-page-i18n="contact">Liên hệ</a></div></div>
-<div class="footer-column"><h3 data-page-i18n="connect">Kết nối</h3><div class="footer-social"><a href="https://www.facebook.com/QTNSCALE" target="_blank"><i class="fab fa-facebook-f"></i><span>Facebook</span></a><a href="https://zalo.me/0383598603" target="_blank"><i class="fas fa-comment-dots"></i><span>Zalo</span></a><a href="mailto:inforqtn@gmail.com"><i class="fas fa-envelope"></i><span>Gmail</span></a></div></div>
-</div><div class="footer-bottom">© 2026 QTN GLOBAL. All Rights Reserved.</div></footer>
+<h2 id="quoteModalTitle" data-page-i18n="quotePopupTitle">Chọn mức cân cần báo giá</h2>
+<p data-page-i18n="quotePopupDesc">Vui lòng chọn mức cân EXCELL ALH4 bạn quan tâm.</p>
+
+<label class="quote-modal-label" for="productSpec" data-page-i18n="quoteCapacityLabel">Mức cân</label>
+<select class="quote-modal-select" id="productSpec" required>
+<option value="" data-page-i18n="quoteSelectPlaceholder">-- Chọn mức cân --</option>
+<option value="1.5kg × 0.05g">1.5kg × 0.05g</option>
+<option value="3kg × 0.1g">3kg × 0.1g</option>
+<option value="6kg × 0.2g">6kg × 0.2g</option>
+<option value="15kg × 0.5g">15kg × 0.5g</option>
+<option value="30kg × 1g">30kg × 1g</option>
+</select>
+
+<div class="quote-modal-actions">
+<button class="quote-modal-cancel" type="button" onclick="closeQuotePopup()" data-page-i18n="quoteCancel">Hủy</button>
+<button class="quote-modal-submit" type="button" onclick="sendProductQuote()" data-page-i18n="quoteSend">Gửi yêu cầu báo giá</button>
+</div>
+</div>
+</div>
+
+<footer id="contactSection" class="footer">
+<div class="footer-container">
+<div class="footer-column footer-company">
+<div class="footer-logo">
+<img src="images/logo.png" alt="QTN GLOBAL">
+<div class="footer-brand">
+<h2>QTN GLOBAL</h2>
+<span data-page-i18n="slogan">Chính xác trong từng giá trị</span>
+</div>
+</div>
+<p data-page-i18n="footerDesc">Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.</p>
+</div>
+
+<div class="footer-column">
+<h3 data-page-i18n="contact">Liên hệ</h3>
+<p><a href="tel:0905913636">0905 913 636</a></p>
+<p><a href="tel:0383598603">0383 598 603</a></p>
+<p><a href="mailto:inforqtn@gmail.com">inforqtn@gmail.com</a></p>
+<p><a href="https://qtn-global.com">qtn-global.com</a></p>
+</div>
+
+<div class="footer-column">
+<h3 data-page-i18n="categories">Danh mục</h3>
+<div class="footer-menu">
+<a href="index.html" data-page-i18n="home">Trang chủ</a>
+<a href="about.html" data-page-i18n="about">Giới thiệu</a>
+<a href="news.html" data-page-i18n="news">Tin tức</a>
+<a href="contact.html" data-page-i18n="contact">Liên hệ</a>
+</div>
+</div>
+
+<div class="footer-column">
+<h3 data-page-i18n="connect">Kết nối</h3>
+<div class="footer-social">
+<a href="https://www.facebook.com/QTNSCALE" target="_blank"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+<a href="https://zalo.me/0383598603" target="_blank"><i class="fas fa-comment-dots"></i><span>Zalo</span></a>
+<a href="mailto:inforqtn@gmail.com"><i class="fas fa-envelope"></i><span>Gmail</span></a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">© 2026 QTN GLOBAL. All Rights Reserved.</div>
+</footer>
 
 <script>
-/* =====================================================
-   QTN GLOBAL - YÊU CẦU BÁO GIÁ QUA EMAIL
-   Dùng chung cho các trang chi tiết sản phẩm.
-   ===================================================== */
+/* Popup chọn mức cân và gửi yêu cầu báo giá */
+function openQuotePopup() {
+    const modal = document.getElementById("quoteModal");
+    const spec = document.getElementById("productSpec");
+    if (!modal || !spec) return;
+
+    spec.value = "";
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    spec.focus();
+}
+
+function closeQuotePopup() {
+    const modal = document.getElementById("quoteModal");
+    if (!modal) return;
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
+
 function sendProductQuote() {
-    const titleElement = document.querySelector("main h1");
-    const productName = titleElement
-        ? titleElement.textContent.trim()
-        : document.title;
-
     const specElement = document.getElementById("productSpec");
-    let productSpec = "";
+    const productSpec = specElement ? specElement.value : "";
 
-    if (specElement) {
-        productSpec = specElement.value || specElement.options?.[specElement.selectedIndex]?.text || "";
+    if (!productSpec) {
+        if (specElement) {
+            specElement.focus();
+            specElement.setCustomValidity("Vui lòng chọn mức cân.");
+            specElement.reportValidity();
+
+            specElement.addEventListener("change", function clearQuoteValidity() {
+                specElement.setCustomValidity("");
+                specElement.removeEventListener("change", clearQuoteValidity);
+            });
+        }
+        return;
     }
 
+    const titleElement = document.querySelector("main h1");
+    const productName = titleElement ? titleElement.textContent.trim() : document.title;
+
     const email = "inforqtn@gmail.com";
-    const subject = "Yêu cầu báo giá: " + productName;
+    const subject = "Yêu cầu báo giá: " + productName + " - " + productSpec;
+
     const body = [
         "Kính gửi QTN GLOBAL,",
         "",
         "Tôi muốn nhận báo giá sản phẩm: " + productName,
-        productSpec ? "Mức cân / Quy cách: " + productSpec : "",
+        "Mức cân lựa chọn: " + productSpec,
         "",
         "Vui lòng gửi báo giá và tư vấn thêm cho tôi.",
         "",
         "Trang sản phẩm: " + window.location.href,
         "",
+        "Thông tin khách hàng:",
+        "Họ và tên:",
+        "Số điện thoại:",
+        "",
         "Xin cảm ơn!"
-    ].filter(Boolean).join("\n");
+    ].join("\n");
 
     const mailto = "mailto:" + email
         + "?subject=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
 
+    closeQuotePopup();
     window.location.href = mailto;
 }
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeQuotePopup();
+});
 </script>
 
 <script src="products.js"></script>
 <script src="products-i18n.js"></script>
+
 <script>
 (function(){
-  // Tìm sản phẩm trong các mảng dữ liệu đang được website sử dụng.
   const pools = [window.products, window.allProductsCache, window.allProducts];
   let p = null;
+
   for (const pool of pools) {
     if (Array.isArray(pool)) {
       p = pool.find(item => Number(item.id) === 10);
@@ -233,9 +468,9 @@ function sendProductQuote() {
     }
   }
 
-  // Dữ liệu dự phòng để trang vẫn hiển thị thông tin nếu chưa tìm thấy sản phẩm trong products.js.
   if (!p) {
     console.warn("Chưa tìm thấy ID 10 trong products.js; đang dùng dữ liệu dự phòng của EXCELL ALH4.");
+
     p = {
       business: "measure",
       id: 10,
@@ -266,128 +501,230 @@ function sendProductQuote() {
     };
   }
 
-  // Giữ đúng sản phẩm hiện tại ở phạm vi toàn trang để các script dùng chung đọc được.
   window.currentProduct = typeof window.getTranslatedProduct === "function"
     ? (window.getTranslatedProduct(p) || p)
     : p;
+
   window.currentProduct.id = 10;
   console.log("EXCELL ALH4 currentProduct:", window.currentProduct);
 })();
 </script>
-<script src="js/news-data.js"></script><script src="js/news-i18n.js"></script>
-<script src="js/script-i18n.js"></script><script src="js/script-base.js"></script><script src="js/search-system.js"></script>
-<script src="js/script-init-new.js"></script><script src="js/script-home.js"></script><script src="js/script-news.js"></script>
+
+<script src="js/news-data.js"></script>
+<script src="js/news-i18n.js"></script>
+<script src="js/script-i18n.js"></script>
+<script src="js/script-base.js"></script>
+<script src="js/search-system.js"></script>
+<script src="js/script-init-new.js"></script>
+<script src="js/script-home.js"></script>
+<script src="js/script-news.js"></script>
 <script src="js/script-detail.js"></script>
-<script src="js/i18n-sync-tool.js"></script><script src="js/slider-hero.js"></script><script src="js/slider-brand.js"></script><script src="js/slider-best-seller.js"></script><script src="js/app-router.js"></script><script src="js/script-mobile-menu.js"></script><script src="js/script-admin-entry.js"></script>
+<script src="js/i18n-sync-tool.js"></script>
+<script src="js/slider-hero.js"></script>
+<script src="js/slider-brand.js"></script>
+<script src="js/slider-best-seller.js"></script>
+<script src="js/app-router.js"></script>
+<script src="js/script-mobile-menu.js"></script>
+<script src="js/script-admin-entry.js"></script>
 
 <script>
 (function(){
 const translations={
 vi:{
-requestQuote:"Yêu cầu báo giá",home:"Trang chủ",products:"Sản phẩm",platformScale:"Cân bàn điện tử",countingScale:"Cân đếm điện tử",hangingScale:"Cân treo",about:"Giới thiệu",news:"Tin tức",contact:"Liên hệ",search:"Tìm kiếm sản phẩm...",crumbProduct:"Cân điện tử đếm EXCELL ALH4",
+requestQuote:"Yêu cầu báo giá",
+quotePopupTitle:"Chọn mức cân cần báo giá",
+quotePopupDesc:"Vui lòng chọn mức cân EXCELL ALH4 bạn quan tâm.",
+quoteCapacityLabel:"Mức cân",
+quoteSelectPlaceholder:"-- Chọn mức cân --",
+quoteCancel:"Hủy",
+quoteSend:"Gửi yêu cầu báo giá",
+home:"Trang chủ",products:"Sản phẩm",platformScale:"Cân bàn điện tử",countingScale:"Cân đếm điện tử",hangingScale:"Cân treo",about:"Giới thiệu",news:"Tin tức",contact:"Liên hệ",search:"Tìm kiếm sản phẩm...",crumbProduct:"Cân điện tử đếm EXCELL ALH4",
 title:"Cân điện tử đếm EXCELL ALH4 Đài Loan chính hãng",
 introText:"Cân điện tử đếm EXCELL ALH4 xuất xứ Đài Loan, thiết kế chắc chắn, độ chính xác cao, chuyên dùng kiểm đếm linh kiện, phụ tùng, kho vận và sản xuất công nghiệp. Màn hình LCD rõ nét, thao tác đơn giản, hoạt động ổn định trong thời gian dài.",
 productName:"Cân điện tử đếm EXCELL ALH4",brand:"Thương hiệu: EXCELL",origin:"Xuất xứ: Đài Loan",category:"Cân đếm điện tử",
 summary:"EXCELL ALH4 hiển thị trọng lượng, trọng lượng mẫu và số lượng đếm trên màn hình LCD 3 cửa sổ đèn nền xanh, hỗ trợ các công việc cân và kiểm đếm trong môi trường công nghiệp.",
 bullet1:"Mức cân: 1.5kg, 1.5kg, 3kg, 6kg, 15kg và 30kg.",bullet2:"Màn hình LCD 3 cửa sổ, đèn nền xanh.",bullet3:"Có chức năng cân, đếm số lượng, kiểm tra trọng lượng và cộng dồn.",bullet4:"Cổng giao tiếp RS232 (tùy chọn).",bullet5:"Nguồn AC 220V hoặc pin sạc 6V/4Ah; thời gian sử dụng pin khoảng 110 giờ.",
-requestQuote:"Yêu cầu báo giá",consultTitle:"Tư vấn lựa chọn cân",consultText:"Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.",
+consultTitle:"Tư vấn lựa chọn cân",consultText:"Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.",
 specTitle:"Thông số kỹ thuật cân đếm mẫu EXCELL ALH4",capacity:"Mức cân",readability:"Bước nhảy",panSize:"Đĩa cân inox",dimension:"Kích thước cân",units:"Đơn vị cân",
 internalResolution:"Độ phân giải nội",accuracy:"Tiêu chuẩn chính xác",accuracyValue:"Cấp III theo OIML",stabilization:"Thời gian ổn định",stabilizationValue:"Khoảng 1 giây",display:"Màn hình",displayValue:"LCD 3 cửa sổ, đèn nền xanh",displayInfo:"Thông tin hiển thị",displayInfoValue:"Trọng lượng / trọng lượng mẫu / số lượng đếm",checkLight:"Đèn kiểm tra trọng lượng",checkLightValue:"LED 3 màu",housing:"Vỏ cân",housingValue:"Nhựa ABS công nghiệp",functions:"Chức năng",functionsValue:"Cân trọng lượng, đếm số lượng, kiểm tra trọng lượng, cộng dồn",sampling:"Lấy mẫu đếm",samplingValue:"Tự động tối ưu hóa lấy mẫu đếm",interface:"Cổng giao tiếp",power:"Nguồn điện",powerValue:"AC 220V hoặc pin sạc 6V/4Ah",battery:"Thời gian sử dụng pin",batteryValue:"Khoảng 70 giờ",temperature:"Nhiệt độ làm việc",dust:"Đặc điểm",dustValue:"Thiết kế chống bụi phù hợp môi trường công nghiệp",
 featureTitle:"Đặc điểm nổi bật của cân đếm mẫu EXCELL ALH4",feature1Title:"Hiển thị 3 cửa sổ LCD",feature1Text:"Hiển thị trọng lượng, trọng lượng mẫu và số lượng đếm trên cùng thiết bị.",feature2Title:"Nhiều mức cân lựa chọn",feature2Text:"Có các mức cân 1.5kg, 1.5kg, 3kg, 6kg, 15kg và 30kg với bước nhảy tương ứng.",feature3Title:"Hỗ trợ kiểm tra trọng lượng",feature3Text:"Tích hợp chức năng kiểm tra trọng lượng và đèn LED 3 màu.",feature4Title:"Pin sử dụng khoảng 110 giờ",feature4Text:"Có thể sử dụng nguồn AC 220V hoặc pin sạc 6V/4Ah theo thông tin sản phẩm.",
 applicationTitle:"Ứng dụng của cân đếm mẫu EXCELL ALH4",applicationIntro:"Cân phù hợp cho các công việc cân và kiểm đếm hàng hóa trong môi trường sản xuất, kho vận và kiểm kê.",application1:"Cân đếm linh kiện và chi tiết sản xuất.",application2:"Kiểm đếm hàng hóa trong kho vận.",application3:"Kiểm tra trọng lượng theo yêu cầu.",application4:"Hỗ trợ kiểm kê số lượng sản phẩm.",
 chooseTitle:"Kinh nghiệm lựa chọn cân đếm EXCELL ALH4",choose1:"<b>Mức cân tối đa:</b> chọn tải trọng phù hợp với sản phẩm.",choose2:"<b>Bước nhảy:</b> đối chiếu với yêu cầu cân thực tế.",choose3:"<b>Chức năng đếm:</b> xác định loại sản phẩm cần kiểm đếm.",choose4:"<b>Nguồn điện:</b> cân nhắc điều kiện sử dụng nguồn AC hoặc pin sạc.",note:"Lưu ý: Bước nhảy hiển thị không đồng nghĩa với sai số đo thực tế. Khả năng đếm còn phụ thuộc độ đồng đều sản phẩm, cách lấy mẫu và điều kiện sử dụng.",
 ctaTitle:"Tư vấn và báo giá cân đếm mẫu EXCELL ALH4",ctaText:"Liên hệ QTN GLOBAL để được tư vấn sản phẩm và lựa chọn mức cân phù hợp.",hotline:"Hotline 0905 913 636",contactQtn:"Liên hệ QTN GLOBAL",
-popupAddTitle:"Thêm sản phẩm vào giỏ hàng",confirmAdd:"Xác nhận thêm vào giỏ",cartTitle:"Giỏ hàng",buyTitle:"Đặt hàng / Yêu cầu báo giá",order:"Đặt hàng",quote:"Yêu cầu báo giá",customerName:"Họ và tên",customerPhone:"Số điện thoại",company:"Tên công ty",tax:"Mã số thuế",invoiceAddress:"Địa chỉ xuất hóa đơn",deliveryAddress:"Địa chỉ giao hàng",sendZalo:"Gửi yêu cầu qua Zalo",sendMessenger:"Gửi yêu cầu qua Messenger",slogan:"Chính xác trong từng giá trị",footerDesc:"Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.",categories:"Danh mục",connect:"Kết nối"
+slogan:"Chính xác trong từng giá trị",footerDesc:"Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.",categories:"Danh mục",connect:"Kết nối"
 },
+
 en:{
-requestQuote:"Request a Quote",home:"Home",products:"Products",platformScale:"Platform Scales",countingScale:"Counting Scales",hangingScale:"Crane Scales",about:"About us",news:"News",contact:"Contact",search:"Search products...",crumbProduct:"EXCELL ALH4 Sample Counting Scale",
+requestQuote:"Request a Quote",
+quotePopupTitle:"Select a capacity for quotation",
+quotePopupDesc:"Please select the EXCELL ALH4 capacity you are interested in.",
+quoteCapacityLabel:"Capacity",
+quoteSelectPlaceholder:"-- Select capacity --",
+quoteCancel:"Cancel",
+quoteSend:"Send Quotation Request",
+home:"Home",products:"Products",platformScale:"Platform Scales",countingScale:"Counting Scales",hangingScale:"Crane Scales",about:"About us",news:"News",contact:"Contact",search:"Search products...",crumbProduct:"EXCELL ALH4 Sample Counting Scale",
 title:"EXCELL ALH4 Sample Counting Scale – Made in Taiwan",
 introText:"The EXCELL ALH4 sample counting scale belongs to the EXCELL ALH4 series. It features a robust design, fast processing and high accuracy for parts counting, warehousing, production and inventory work.",
 productName:"EXCELL ALH4 Sample Counting Scale",brand:"Brand: EXCELL",origin:"Origin: Taiwan",category:"Counting Scale",
 summary:"The EXCELL ALH4 displays weight, average piece weight and piece count on a three-window LCD. It is part of the ALH4 series.",
 bullet1:"Capacities: 1.5kg, 1.5kg, 3kg, 6kg, 15kg and 30kg.",bullet2:"Three-window LCD with blue backlight.",bullet3:"Functions include weighing, parts counting, checkweighing and accumulation.",bullet4:"Optional RS232 interface.",bullet5:"AC 220V or 6V/4Ah rechargeable battery; battery life approximately 70 hours.",
-requestQuote:"Request a Quote",consultTitle:"Scale Selection Assistance",consultText:"Contact QTN GLOBAL for advice on the suitable capacity and readability.",
+consultTitle:"Scale Selection Assistance",consultText:"Contact QTN GLOBAL for advice on the suitable capacity and readability.",
 specTitle:"EXCELL ALH4 Technical Specifications",capacity:"Capacity",readability:"Readability",panSize:"Stainless Steel Pan",dimension:"Scale Dimensions",units:"Weighing Units",
 internalResolution:"Internal Resolution",accuracy:"Accuracy Class",accuracyValue:"OIML Class III",stabilization:"Stabilization Time",stabilizationValue:"Approximately 1 second",display:"Display",displayValue:"Three-window LCD with blue backlight",displayInfo:"Display Information",displayInfoValue:"Weight / average piece weight / piece count",checkLight:"Checkweighing Indicator",checkLightValue:"Three-color LED",housing:"Housing",housingValue:"Industrial ABS plastic",functions:"Functions",functionsValue:"Weighing, parts counting, checkweighing and accumulation",sampling:"Counting Sampling",samplingValue:"Automatic counting sample optimization",interface:"Interface",power:"Power Supply",powerValue:"AC 220V or 6V/4Ah rechargeable battery",battery:"Battery Life",batteryValue:"Approximately 110 hours",temperature:"Operating Temperature",dust:"Features",dustValue:"Dust-resistant design for industrial environments",
 featureTitle:"Key Features of the EXCELL ALH4",feature1Title:"Three-window LCD display",feature1Text:"Displays weight, average piece weight and piece count on one device.",feature2Title:"Multiple capacity options",feature2Text:"Available in 1.5kg, 1.5kg, 3kg, 6kg, 15kg and 30kg capacities with corresponding readability.",feature3Title:"Checkweighing support",feature3Text:"Includes a checkweighing function and a three-color LED indicator.",feature4Title:"Approximately 110-hour battery life",feature4Text:"Can operate with an AC 220V or 6V/4Ah rechargeable battery, according to the product specifications.",
 applicationTitle:"Applications of the EXCELL ALH4",applicationIntro:"Suitable for weighing and counting goods in production, warehousing and inventory environments.",application1:"Counting components and production parts.",application2:"Counting goods in warehouses and logistics.",application3:"Checking weight against requirements.",application4:"Supporting product quantity inventory.",
 chooseTitle:"How to Choose the EXCELL ALH4",choose1:"<b>Maximum capacity:</b> select a capacity suitable for the items being weighed.",choose2:"<b>Readability:</b> compare it with the requirements of your weighing task.",choose3:"<b>Counting function:</b> identify the type of items to be counted.",choose4:"<b>Power supply:</b> consider whether AC power or rechargeable battery operation suits your workplace.",note:"Note: Displayed readability is not the same as actual measurement error. Counting performance also depends on item uniformity, sampling method and operating conditions.",
 ctaTitle:"EXCELL ALH4 Consultation and Quotation",ctaText:"Contact QTN GLOBAL for product advice and help selecting a suitable capacity.",hotline:"Hotline 0905 913 636",contactQtn:"Contact QTN GLOBAL",
-popupAddTitle:"Add Product to Cart",confirmAdd:"Confirm Add to Cart",cartTitle:"Shopping Cart",buyTitle:"Order / Request a Quote",order:"Place an Order",quote:"Request a Quote",customerName:"Full Name",customerPhone:"Phone Number",company:"Company Name",tax:"Tax Code",invoiceAddress:"Invoice Address",deliveryAddress:"Delivery Address",sendZalo:"Send Request via Zalo",sendMessenger:"Send Request via Messenger",slogan:"Precision in Every Value",footerDesc:"Supplier of electronic scales, weighing indicators, load cells, measuring equipment and industrial weighing solutions.",categories:"Categories",connect:"Connect"
+slogan:"Precision in Every Value",footerDesc:"Supplier of electronic scales, weighing indicators, load cells, measuring equipment and industrial weighing solutions.",categories:"Categories",connect:"Connect"
 },
+
 zh:{
-requestQuote:"申请报价",home:"首页",products:"产品",platformScale:"台秤",countingScale:"计数秤",hangingScale:"吊秤",about:"关于我们",news:"新闻资讯",contact:"联系我们",search:"搜索产品...",crumbProduct:"EXCELL ALH4 计数秤",
+requestQuote:"申请报价",
+quotePopupTitle:"选择需要报价的量程",
+quotePopupDesc:"请选择您需要的 EXCELL ALH4 量程。",
+quoteCapacityLabel:"量程",
+quoteSelectPlaceholder:"-- 选择量程 --",
+quoteCancel:"取消",
+quoteSend:"提交报价请求",
+home:"首页",products:"产品",platformScale:"台秤",countingScale:"计数秤",hangingScale:"吊秤",about:"关于我们",news:"新闻资讯",contact:"联系我们",search:"搜索产品...",crumbProduct:"EXCELL ALH4 计数秤",
 title:"美国 EXCELL ALH4 样品计数秤",
 introText:"EXCELL ALH4 样品计数秤属于 EXCELL ALH4 系列，结构坚固、处理速度快、精度高，适用于零件计数、仓储、生产和库存盘点。",
 productName:"EXCELL ALH4 样品计数秤",brand:"品牌：EXCELL",origin:"产地：美国",category:"电子计数秤",
 summary:"EXCELL ALH4 通过三窗口 LCD 显示重量、单件重量和计数结果，属于 ALH4 系列。",
 bullet1:"称量范围：1.5kg、1.5kg、3kg、6kg、15kg 和 30kg。",bullet2:"三窗口 LCD 显示屏，蓝色背光。",bullet3:"具备称重、计数、检重和累加功能。",bullet4:"RS232（选配）。",bullet5:"AC 220V 或 6V/4Ah 充电电池供电；电池续航约 70 小时。",
-requestQuote:"申请报价",consultTitle:"称重设备选型咨询",consultText:"联系 QTN GLOBAL，获取合适量程和分度值的选型建议。",
+consultTitle:"称重设备选型咨询",consultText:"联系 QTN GLOBAL，获取合适量程和分度值的选型建议。",
 specTitle:"EXCELL ALH4 技术参数",capacity:"量程",readability:"分度值",panSize:"不锈钢秤盘",dimension:"秤体尺寸",units:"称量单位",
 internalResolution:"内部分辨率",accuracy:"准确度等级",accuracyValue:"OIML III 级",stabilization:"稳定时间",stabilizationValue:"约 1 秒",display:"显示屏",displayValue:"三窗口 LCD，蓝色背光",displayInfo:"显示内容",displayInfoValue:"重量 / 单件重量 / 计数结果",checkLight:"检重指示灯",checkLightValue:"三色 LED",housing:"外壳",housingValue:"工业 ABS 塑料",functions:"功能",functionsValue:"称重、计数、检重和累加",sampling:"计数取样",samplingValue:"自动优化计数取样",interface:"通讯接口",power:"电源",powerValue:"AC 220V 或 6V/4Ah 充电电池",battery:"电池续航时间",batteryValue:"约 70 小时",temperature:"工作温度",dust:"特点",dustValue:"防尘设计，适用于工业环境",
 featureTitle:"EXCELL ALH4 主要特点",feature1Title:"三窗口 LCD 显示",feature1Text:"在同一设备上显示重量、单件重量和计数结果。",feature2Title:"多种量程可选",feature2Text:"提供 1.5kg、1.5kg、3kg、6kg、15kg 和 30kg 量程及相应分度值。",feature3Title:"支持检重功能",feature3Text:"配备检重功能和三色 LED 指示灯。",feature4Title:"电池续航约 70 小时",feature4Text:"可根据产品配置使用 AC 220V 或 6V/4Ah 充电电池。",
 applicationTitle:"EXCELL ALH4 应用领域",applicationIntro:"适用于生产、仓储和库存管理环境中的称重与计数工作。",application1:"零部件及生产配件计数。",application2:"仓储物流货物清点。",application3:"按要求进行重量检查。",application4:"辅助产品数量盘点。",
 chooseTitle:"EXCELL ALH4 选型建议",choose1:"<b>最大量程：</b>根据待称物品选择合适量程。",choose2:"<b>分度值：</b>结合实际称重需求进行选择。",choose3:"<b>计数功能：</b>确认需要计数的产品类型。",choose4:"<b>供电方式：</b>根据工作环境考虑 AC 电源或充电电池。",note:"注意：显示分度值不等同于实际测量误差。计数效果还取决于产品的一致性、取样方法和使用条件。",
 ctaTitle:"EXCELL ALH4 产品咨询与报价",ctaText:"联系 QTN GLOBAL，获取产品咨询并选择合适的量程。",hotline:"热线 0905 913 636",contactQtn:"联系 QTN GLOBAL",
-popupAddTitle:"将产品加入购物车",confirmAdd:"确认加入购物车",cartTitle:"购物车",buyTitle:"订购 / 询价",order:"订购",quote:"申请报价",customerName:"姓名",customerPhone:"电话号码",company:"公司名称",tax:"税号",invoiceAddress:"发票地址",deliveryAddress:"收货地址",sendZalo:"通过 Zalo 发送请求",sendMessenger:"通过 Messenger 发送请求",slogan:"精准成就价值",footerDesc:"专业供应电子秤、称重仪表、称重传感器、测量设备及工业称重解决方案。",categories:"产品分类",connect:"关注我们"
+slogan:"精准成就价值",footerDesc:"专业供应电子秤、称重仪表、称重传感器、测量设备及工业称重解决方案。",categories:"产品分类",connect:"关注我们"
 }
 };
+
 function applyLanguage(lang){
  const dict=translations[lang]||translations.vi;
  document.documentElement.lang=lang;
+
  document.querySelectorAll("[data-page-i18n]").forEach(el=>{
    const key=el.getAttribute("data-page-i18n");
    if(Object.prototype.hasOwnProperty.call(dict,key)) el.innerHTML=dict[key];
  });
+
  document.querySelectorAll("[data-page-i18n-placeholder]").forEach(el=>{
    const key=el.getAttribute("data-page-i18n-placeholder");
    if(Object.prototype.hasOwnProperty.call(dict,key)) el.setAttribute("placeholder",dict[key]);
  });
 }
+
 const select=document.getElementById("languageSelect");
+
 if(select){
  const saved=localStorage.getItem("qtn_language")||localStorage.getItem("language")||"vi";
  if(["vi","en","zh"].includes(saved)) select.value=saved;
+
  applyLanguage(select.value);
+
  select.addEventListener("change",function(){
    applyLanguage(this.value);
-   try{localStorage.setItem("qtn_language",this.value);localStorage.setItem("language",this.value);}catch(e){}
+   try{
+     localStorage.setItem("qtn_language",this.value);
+     localStorage.setItem("language",this.value);
+   }catch(e){}
  });
 }
 })();
 </script>
+
 <script>
 (function(){
 function initEXCELLSlider(){
  const slider=document.querySelector(".gallery");
  if(!slider||slider.dataset.sliderReady==="true")return;
+
  const mainImage=slider.querySelector("#mainImage");
  const thumbnails=Array.from(slider.querySelectorAll(".thumb"));
- const prevButton=slider.querySelector(".prev"),nextButton=slider.querySelector(".next");
+ const prevButton=slider.querySelector(".prev");
+ const nextButton=slider.querySelector(".next");
+
  if(!mainImage||thumbnails.length===0)return;
+
  slider.dataset.sliderReady="true";
+
  let currentIndex=0,autoPlay=null,isHovering=false;
+
  function showImage(index){
   currentIndex=(index+thumbnails.length)%thumbnails.length;
-  const thumb=thumbnails[currentIndex],path=thumb.getAttribute("data-image");
+  const thumb=thumbnails[currentIndex];
+  const path=thumb.getAttribute("data-image");
+
   if(!path)return;
+
   mainImage.src=path;
+
   const image=thumb.querySelector("img");
   if(image&&image.alt)mainImage.alt=image.alt;
-  thumbnails.forEach((item,i)=>{const active=i===currentIndex;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+
+  thumbnails.forEach((item,i)=>{
+    const active=i===currentIndex;
+    item.classList.toggle("active",active);
+    item.setAttribute("aria-pressed",String(active));
+  });
  }
- function stop(){if(autoPlay!==null){clearInterval(autoPlay);autoPlay=null;}}
- function start(){stop();if(thumbnails.length<=1)return;autoPlay=setInterval(()=>{if(!isHovering&&!document.hidden)showImage(currentIndex+1);},4000);}
- thumbnails.forEach((thumb,i)=>thumb.addEventListener("click",()=>{showImage(i);start();}));
- if(prevButton)prevButton.addEventListener("click",()=>{showImage(currentIndex-1);start();});
- if(nextButton)nextButton.addEventListener("click",()=>{showImage(currentIndex+1);start();});
+
+ function stop(){
+   if(autoPlay!==null){
+     clearInterval(autoPlay);
+     autoPlay=null;
+   }
+ }
+
+ function start(){
+   stop();
+   if(thumbnails.length<=1)return;
+
+   autoPlay=setInterval(()=>{
+     if(!isHovering&&!document.hidden)showImage(currentIndex+1);
+   },4000);
+ }
+
+ thumbnails.forEach((thumb,i)=>{
+   thumb.addEventListener("click",()=>{
+     showImage(i);
+     start();
+   });
+ });
+
+ if(prevButton)prevButton.addEventListener("click",()=>{
+   showImage(currentIndex-1);
+   start();
+ });
+
+ if(nextButton)nextButton.addEventListener("click",()=>{
+   showImage(currentIndex+1);
+   start();
+ });
+
  slider.addEventListener("mouseenter",()=>isHovering=true);
  slider.addEventListener("mouseleave",()=>isHovering=false);
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
- showImage(0);start();
+
+ document.addEventListener("visibilitychange",()=>{
+   if(document.hidden)stop();
+   else start();
+ });
+
+ showImage(0);
+ start();
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initEXCELLSlider);else initEXCELLSlider();
+
+if(document.readyState==="loading"){
+ document.addEventListener("DOMContentLoaded",initEXCELLSlider);
+}else{
+ initEXCELLSlider();
+}
 })();
 </script>
+
 </body>
 </html>
