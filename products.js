@@ -1110,6 +1110,7 @@ slug: "can-dien-tu-excell-awh4",
     {
     business:"measure",
     id:13,
+slug: "can-dien-tu-excell-si-130",
 
     name:"Cân điện tử Excell SI-130",
 

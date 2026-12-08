@@ -65,7 +65,10 @@ if (Number(product.id) === 11) {
 if (Number(product.id) === 12) {
     return "can-dien-tu-excell-awh4.html";
 }
-
+// Cân điện tử Excell SI-130 - ID 13
+if (Number(product.id) === 13) {
+    return "can-dien-tu-excell-si-130.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
