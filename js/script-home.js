@@ -69,6 +69,10 @@ if (Number(product.id) === 12) {
 if (Number(product.id) === 13) {
     return "can-dien-tu-excell-si-130.html";
 }
+// Cân phân tích Excell BH - ID 14
+if (Number(product.id) === 14) {
+    return "can-phan-tich-excell-bh.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

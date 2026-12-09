@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cân phân tích Excell BH Đài Loan | QTN GLOBAL</title>
+<meta name="description" content="Cân phân tích Excell BH xuất xứ Đài Loan, hỗ trợ cân trọng lượng, cân đếm và cân phần trăm. Tìm hiểu thông số kỹ thuật, mức cân và tính năng tại QTN GLOBAL.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qtn-global.com/can-phan-tich-excell-bh.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cân phân tích Excell BH Đài Loan | QTN GLOBAL">
+<meta property="og:description" content="Thông tin và thông số kỹ thuật cân phân tích Excell BH: nhiều mức cân, xử lý tín hiệu A/D 24 bit, hiệu chuẩn kỹ thuật số và giao tiếp RS232.">
+<meta property="og:url" content="https://qtn-global.com/can-phan-tich-excell-bh.html">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://qtn-global.com/images/can-phan-tich/bh/1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cân phân tích Excell BH | QTN GLOBAL">
+<meta name="twitter:description" content="Thông số kỹ thuật và chức năng của cân phân tích Excell BH.">
+<link rel="stylesheet" href="css/style-base.css">
+<link rel="stylesheet" href="css/style-home.css">
+<link rel="stylesheet" href="css/style-detail-layout.css">
+<link rel="stylesheet" href="css/style-mobile.css">
+    <style>
+        .jwl-seo {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+            line-height: 1.8;
+            color: #333;
+            box-sizing: border-box;
+        }
+
+        .jwl-breadcrumb {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .jwl-breadcrumb a {
+            color: #174f91;
+            text-decoration: none;
+        }
+
+        .jwl-seo h1 {
+            margin: 0 0 20px;
+            line-height: 1.4;
+        }
+
+        .jwl-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .jwl-image {
+            margin: 0;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .jwl-image img {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        .jwl-image figcaption {
+            margin-top: 10px;
+            color: #666;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .jwl-seo h2 {
+            margin-top: 32px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .jwl-seo h3 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .jwl-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .jwl-seo .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .jwl-seo .spec-table th,
+        .jwl-seo .spec-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .jwl-seo .spec-table th {
+            background: #f3f4f6;
+        }
+
+        .jwl-seo .jwl-model-table th,
+        .jwl-seo .jwl-model-table td {
+            text-align: center;
+        }
+
+        .jwl-cta {
+            margin-top: 32px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        .jwl-cta a {
+            display: inline-block;
+            margin: 8px 10px 0 0;
+            padding: 10px 18px;
+            border-radius: 6px;
+            background: #174f91;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .jwl-cta a:hover {
+            opacity: 0.9;
+        }
+
+        /* Nút yêu cầu báo giá */
+        .jwl-quote-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 22px 0 12px;
+        }
+
+        .jwl-btn-quote {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            background: #174f91;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity .2s ease;
+        }
+
+        .jwl-btn-quote:hover {
+            opacity: .9;
+        }
+
+        /* Popup báo giá */
+        .jwl-quote-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            box-sizing: border-box;
+        }
+
+        .jwl-quote-modal.active {
+            display: flex;
+        }
+
+        .jwl-quote-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+        }
+
+        .jwl-quote-dialog {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            padding: 26px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+            box-sizing: border-box;
+        }
+
+        .jwl-quote-dialog h2 {
+            margin: 0 36px 10px 0;
+            color: #174f91;
+            font-size: 22px;
+        }
+
+        .jwl-quote-dialog p {
+            margin: 0 0 18px;
+            color: #555;
+        }
+
+        .jwl-quote-dialog label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .jwl-quote-dialog select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #fff;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .jwl-quote-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: #f1f3f5;
+            color: #333;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .jwl-quote-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .jwl-quote-modal-actions button {
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .jwl-quote-cancel {
+            background: #eef2f6;
+            color: #333;
+        }
+
+        .jwl-quote-confirm {
+            background: #174f91;
+            color: #fff;
+        }
+
+        body.jwl-modal-open {
+            overflow: hidden;
+        }
+
+        .jwl-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f5f5f5;
+        }
+
+        .jwl-slider > img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+        }
+
+        .jwl-slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .6);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .jwl-slider-prev {
+            left: 10px;
+        }
+
+        .jwl-slider-next {
+            right: 10px;
+        }
+
+        .jwl-slider-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .jwl-thumb {
+            width: 75px;
+            height: 60px;
+            padding: 3px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .jwl-thumb.active {
+            border-color: #c28b36;
+        }
+
+        .jwl-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .jwl-intro {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .jwl-seo {
+                padding: 18px 12px 36px;
+            }
+
+            .jwl-seo .spec-table th,
+            .jwl-seo .spec-table td {
+                padding: 9px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .jwl-slider-arrow {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .jwl-thumb {
+                width: 62px;
+                height: 50px;
+            }
+
+            .jwl-quote-dialog {
+                padding: 22px 18px;
+            }
+
+            .jwl-quote-modal-actions {
+                flex-direction: column-reverse;
+            }
+
+            .jwl-quote-modal-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+<style>
+.bh-feature-list li { margin: 7px 0; }
+.bh-note { padding: 14px 16px; background: #f8fafc; border-left: 4px solid #174f91; margin: 18px 0; }
+</style>
+</head>
+<body>
+<header class="header">
+    <div class="header-top">
+        <div class="header-top-inner">
+
+            <div class="logo-area">
+                <a href="index.html" class="brand-logo">
+                    <img src="images/logo.png" alt="QTN GLOBAL">
+                </a>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="tel:0905913636" class="header-action">
+                    <span class="header-action-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <span>
+                        <small data-i18n="headerHotline">HOTLINE</small>
+                        <strong>0905 913 636</strong>
+                    </span>
+                </a>
+
+                <a href="tel:0383598603" class="header-action">
+                    <span class="header-action-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </span>
+                    <span>
+                        <small data-i18n="headerSupport">HỖ TRỢ</small>
+                        <strong>0383 598 603</strong>
+                    </span>
+                </a>
+
+                <a href="https://zalo.me/0383598603"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="header-action header-social">
+                    <span class="header-action-icon">
+                        <span class="zalo-mark">Z</span>
+                    </span>
+                    <span>
+                        <small data-i18n="headerContact">LIÊN HỆ</small>
+                        <strong>Zalo</strong>
+                    </span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Giữ lại để tương thích với các script cũ -->
+    <div class="header-info legacy-header-info" aria-hidden="true">
+        <h2 id="headerTitle"></h2>
+        <ul id="headerList"></ul>
+    </div>
+
+    <nav class="navbar">
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open Menu"
+                data-i18n-aria-label="menuOpen">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-content" id="navContent">
+
+            <button class="menu-close"
+                    id="menuClose"
+                    aria-label="Close Menu"
+                    data-i18n-aria-label="menuClose">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <a href="index.html" class="nav-home-link">
+                <i class="fas fa-house"></i>
+                <span data-i18n="home">Trang chủ</span>
+            </a>
+
+            <div class="nav-dropdown">
+                <a href="index.html" class="nav-dropdown-toggle">
+                    <i class="fas fa-scale-balanced"></i>
+                    <span data-i18n="products">Sản phẩm</span>
+                    <i class="fas fa-chevron-down nav-chevron"></i>
+                </a>
+
+                <div class="nav-dropdown-menu">
+                    <a href="can-ban-dien-tu.html" data-i18n="catElectronicPlatform">Cân bàn điện tử</a>
+                    <a href="#" onclick="goHomeAndCategory('can-ban');return false;" data-i18n="catPlatform">Cân bàn</a>
+                    <a href="#" onclick="goHomeAndCategory('can-ban-dung');return false;" data-i18n="catStandPlatform">Cân bàn đứng</a>
+                    <a href="#" onclick="goHomeAndCategory('can-dem');return false;" data-i18n="catCountingScale">Cân đếm</a>
+                    <a href="#" onclick="goHomeAndCategory('can-treo');return false;" data-i18n="catCraneScale">Cân treo</a>
+                    <a href="#" onclick="goHomeAndCategory('dau-can-dien-tu');return false;" data-i18n="catIndicator">Đầu cân điện tử</a>
+                    <a href="#" onclick="goHomeAndCategory('can-phan-tich');return false;" data-i18n="catAnalyticalScale">Cân phân tích</a>
+                    <a href="#" onclick="goHomeAndCategory('can-chong-nuoc');return false;" data-i18n="catWaterproofScale">Cân chống nước</a>
+                    <a href="#" onclick="goHomeAndCategory('can-in-tem-ma-vach');return false;" data-i18n="catLabelScale">Cân in tem mã vạch</a>
+                    <a href="#" onclick="goHomeAndCategory('can-ghe-ngoi');return false;" data-i18n="catChairScale">Cân ghế ngồi</a>
+                    <a href="#" onclick="goHomeAndCategory('air-purifier');return false;" data-i18n="catAirPurifier">Máy lọc không khí</a>
+                    <a href="#" onclick="goHomeAndCategory('air-filter');return false;" data-i18n="catAirFilter">Phụ kiện máy lọc không khí</a>
+                    <a href="#" onclick="goHomeAndCategory('water-purifier');return false;" data-i18n="catWaterPurifier">Máy lọc nước</a>
+                    <a href="#" onclick="goHomeAndCategory('water-filter');return false;" data-i18n="catWaterFilter">Lõi lọc &amp; phụ kiện</a>
+                </div>
+            </div>
+
+            <a href="about.html">
+                <i class="fas fa-circle-info"></i>
+                <span data-i18n="about">Giới thiệu</span>
+            </a>
+
+            <a href="#"
+               onclick="document.getElementById('contactSection')?.scrollIntoView({behavior:'smooth'});return false;"
+               aria-label="Company"
+               data-i18n-aria-label="company">
+                <i class="fas fa-industry"></i>
+            </a>
+
+            <a href="news.html">
+                <i class="fas fa-newspaper"></i>
+                <span data-i18n="news">Tin tức</span>
+            </a>
+
+            <a href="#" onclick="goContact();return false;">
+                <i class="fas fa-phone"></i>
+                <span data-i18n="contact">Liên hệ</span>
+            </a>
+
+            <div class="search-box">
+                <input id="searchInput"
+                       type="text"
+                       autocomplete="off"
+                       data-i18n-placeholder="searchPlaceholder"
+                       placeholder="Tìm kiếm sản phẩm...">
+
+                <button type="button"
+                        onclick="runSearch()"
+                        aria-label="Tìm kiếm"
+                        data-i18n-aria-label="search">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="language-switcher">
+                <select id="languageSelect"
+                        aria-label="Select language"
+                        data-i18n-aria-label="selectLanguage">
+                    <option value="vi">🇻🇳 Tiếng Việt</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="zh">🇨🇳 中文</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="menu-overlay" id="menuOverlay"></div>
+    </nav>
+</header>
+<main class="jwl-seo">
+<nav class="jwl-breadcrumb" aria-label="Breadcrumb">
+<a href="index.html" data-bh="home">Trang chủ</a> / <a href="index.html?search=Excell" data-bh="category">Cân phân tích</a> / <span>Cân phân tích Excell BH</span>
+</nav>
+<h1 data-bh="h1">Cân phân tích Excell BH – Cân chính xác cho phòng thí nghiệm và kiểm tra chất lượng</h1>
+<section class="jwl-intro">
+<figure class="jwl-image">
+<div class="jwl-slider">
+<button type="button" class="jwl-slider-arrow jwl-slider-prev" aria-label="Ảnh trước">&#10094;</button>
+<img id="bhMainImage" src="images/can-phan-tich/bh/1.jpg" alt="Cân phân tích Excell BH Đài Loan" width="600" height="450" fetchpriority="high">
+<button type="button" class="jwl-slider-arrow jwl-slider-next" aria-label="Ảnh tiếp theo">&#10095;</button>
+</div>
+<div class="jwl-slider-thumbnails">
+<button type="button" class="jwl-thumb active" data-image="images/can-phan-tich/bh/1.jpg" aria-label="Xem ảnh 1"><img src="images/can-phan-tich/bh/1.jpg" alt="Cân phân tích Excell BH ảnh 1"></button>
+<button type="button" class="jwl-thumb" data-image="images/can-phan-tich/bh/2.jpg" aria-label="Xem ảnh 2"><img src="images/can-phan-tich/bh/2.jpg" alt="Cân phân tích Excell BH ảnh 2"></button>
+<button type="button" class="jwl-thumb" data-image="images/can-phan-tich/bh/3.jpg" aria-label="Xem ảnh 3"><img src="images/can-phan-tich/bh/3.jpg" alt="Cân phân tích Excell BH ảnh 3"></button>
+</div>
+<figcaption data-bh="caption">Cân phân tích Excell BH – xuất xứ Đài Loan.</figcaption>
+</figure>
+<div>
+<p data-bh="intro">Cân phân tích Excell BH là dòng cân độ chính xác cao, được thiết kế cho các ứng dụng cân chính xác, cân đếm và cân phần trăm trong phòng thí nghiệm, sản xuất và kiểm tra chất lượng.</p>
+<p data-bh="intro2">Thiết bị sử dụng công nghệ xử lý tín hiệu 24 bit, hiệu chuẩn kỹ thuật số, màn hình LCD có đèn nền LED và hỗ trợ nhiều đơn vị cân. Cân còn có chức năng tự động theo dõi điểm zero, bảo vệ quá tải kép và giao tiếp RS232 tích hợp.</p>
+<p><strong data-bh="brandLabel">Thương hiệu:</strong> Excell</p>
+<p><strong data-bh="originLabel">Xuất xứ:</strong> Đài Loan</p>
+<p><strong data-bh="capacityLabel">Mức cân:</strong> 150g – 3000g (tùy phiên bản)</p>
+<p><strong data-bh="functionLabel">Chức năng:</strong> Cân trọng lượng, cân đếm, cân phần trăm</p>
+<div class="jwl-quote-actions"><button type="button" class="jwl-btn-quote" onclick="openBhQuotePopup()" data-bh="quoteButton">Yêu cầu báo giá</button></div>
+<p><a href="index.html?search=Excell" data-bh="viewProducts">Xem sản phẩm Excell</a></p>
+</div>
+</section>
+<section>
+<h2 data-bh="specTitle">1. Thông số kỹ thuật cân phân tích Excell BH</h2>
+<div class="jwl-table-wrap"><table class="spec-table"><tbody>
+<tr><th>Thương hiệu</th><td>Excell</td></tr><tr><th>Xuất xứ</th><td>Đài Loan</td></tr>
+<tr><th>Độ phân giải hiển thị</th><td>1/30.000 hoặc 1/60.000</td></tr><tr><th>Độ phân giải nội bộ</th><td>600.000</td></tr>
+<tr><th>Xử lý tín hiệu</th><td>A/D 24 bit tốc độ cao</td></tr><tr><th>Hiệu chuẩn</th><td>Hiệu chuẩn kỹ thuật số</td></tr>
+<tr><th>Màn hình</th><td>LCD 6½ số, chiều cao số 16mm, đèn nền LED</td></tr>
+<tr><th>Giao tiếp</th><td>RS232 hai chiều tích hợp</td></tr><tr><th>Nguồn điện</th><td>Adaptor DC 12V hoặc 4 pin UM-2 1.5V</td></tr>
+<tr><th>Nhiệt độ hoạt động</th><td>5°C ~ 35°C</td></tr><tr><th>Kích thước cân</th><td>175 × 56 × 226 mm</td></tr>
+<tr><th>Đĩa cân</th><td>Đĩa tròn đường kính 116 mm; đĩa vuông 144 × 124 mm</td></tr>
+<tr><th>Phụ kiện đi kèm</th><td>Tấm chắn gió bằng nhựa</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2 data-bh="capacityTitle">2. Các mức cân và bước nhảy</h2>
+<p data-bh="capacityIntro">Excell BH có nhiều cấu hình mức cân và bước nhảy. Bảng dưới đây tổng hợp các phiên bản được cung cấp.</p>
+<div class="jwl-table-wrap"><table class="spec-table jwl-model-table"><thead><tr><th>Mức cân</th><th>Bước nhảy</th></tr></thead><tbody>
+<tr><td>150g</td><td>0.005g</td></tr><tr><td>300g</td><td>0.005g / 0.01g</td></tr><tr><td>600g</td><td>0.01g / 0.02g</td></tr><tr><td>1200g</td><td>0.02g</td></tr><tr><td>1500g</td><td>0.05g</td></tr><tr><td>3000g</td><td>0.05g / 0.1g</td></tr>
+</tbody></table></div>
+<p class="bh-note" data-bh="capacityNote">Bước nhảy có thể khác nhau theo mức cân và cấu hình. Vui lòng xác nhận đúng phiên bản cần sử dụng khi yêu cầu báo giá.</p>
+</section>
+<section>
+<h2 data-bh="featureTitle">3. Đặc điểm và chức năng nổi bật</h2>
+<ul class="bh-feature-list">
+<li>Hỗ trợ cân trọng lượng, cân đếm và cân phần trăm.</li><li>Hỗ trợ tối đa 13 đơn vị cân.</li><li>Tự động theo dõi điểm zero, tự động bù nhiệt độ và độ tuyến tính.</li><li>Bảo vệ quá tải kép và cảnh báo giới hạn trọng lượng, số lượng.</li><li>Tự động tính trọng lượng đơn vị trung bình và chức năng trừ bì trước.</li><li>Cài đặt phạm vi lấy mẫu ổn định; điều chỉnh giá trị trọng lực.</li><li>Cảnh báo pin yếu, trạng thái sạc và tự động tắt nguồn.</li><li>Giao tiếp RS232 hai chiều tích hợp.</li><li>Chân cân điều chỉnh giúp cân ổn định; có tấm chắn gió bằng nhựa đi kèm.</li>
+</ul>
+</section>
+<section>
+<h2 data-bh="applicationTitle">4. Ứng dụng của cân phân tích Excell BH</h2>
+<p data-bh="applicationText">Với các chức năng cân trọng lượng, cân đếm và cân phần trăm, Excell BH có thể được sử dụng trong phòng thí nghiệm, hoạt động sản xuất và công việc kiểm tra chất lượng theo yêu cầu cân chính xác.</p>
+</section>
+<section>
+<h2 data-bh="chooseTitle">5. Lưu ý khi lựa chọn cân Excell BH</h2>
+<ul><li>Đối chiếu mức cân tối đa với khối lượng mẫu cần cân.</li><li>Kiểm tra bước nhảy tương ứng với từng mức cân.</li><li>Xác định nhu cầu sử dụng cân trọng lượng, cân đếm hay cân phần trăm.</li><li>Trao đổi cấu hình nguồn điện và phụ kiện phù hợp trước khi đặt hàng.</li></ul>
+</section>
+<section class="jwl-cta">
+<h2 data-bh="qtnTitle">6. Tìm hiểu cân phân tích Excell BH tại QTN GLOBAL</h2>
+<p data-bh="qtnText">Liên hệ QTN GLOBAL để được tư vấn lựa chọn mức cân và bước nhảy phù hợp với nhu cầu sử dụng. Vui lòng cung cấp cấu hình mong muốn để được hỗ trợ báo giá.</p>
+<a href="index.html?search=Excell" onclick="sessionStorage.setItem('searchKeyword', 'Excell')">Xem sản phẩm Excell</a>
+<a href="index.html#contact" data-bh="contact">Liên hệ QTN GLOBAL</a>
+</section>
+</main>
+<!-- POPUP YÊU CẦU BÁO GIÁ -->
+<div id="bhQuotePopup" class="jwl-quote-modal" aria-hidden="true">
+<div class="jwl-quote-backdrop" onclick="closeBhQuotePopup()"></div>
+<div class="jwl-quote-dialog" role="dialog" aria-modal="true" aria-labelledby="bhQuoteTitle">
+<button type="button" class="jwl-quote-close" onclick="closeBhQuotePopup()" aria-label="Đóng">×</button>
+<h2 id="bhQuoteTitle">Yêu cầu báo giá cân Excell BH</h2>
+<p>Vui lòng chọn mức cân và bước nhảy cần báo giá.</p>
+<label for="bhProductSpec">Mức cân / bước nhảy</label>
+<select id="bhProductSpec" required>
+<option value="">-- Chọn mức cân --</option>
+<option>150g × 0.005g</option><option>300g × 0.005g</option><option>300g × 0.01g</option><option>600g × 0.01g</option><option>600g × 0.02g</option><option>1200g × 0.02g</option><option>1500g × 0.05g</option><option>3000g × 0.05g</option><option>3000g × 0.1g</option>
+</select>
+<div class="jwl-quote-modal-actions"><button type="button" class="jwl-quote-cancel" onclick="closeBhQuotePopup()">Hủy</button><button type="button" class="jwl-quote-confirm" onclick="sendBhQuoteRequest()">Tiếp tục gửi yêu cầu</button></div>
+</div></div>
+<footer id="contactSection" class="footer">
+    <div class="footer-container">
+
+        <div class="footer-column footer-company">
+            <div class="footer-logo">
+                <img src="images/logo.png" alt="QTN GLOBAL">
+
+                <div class="footer-brand">
+                    <h2>QTN GLOBAL</h2>
+                    <span data-i18n="footerSlogan">Chính xác trong từng giá trị</span>
+                </div>
+            </div>
+
+            <p data-jwl-i18n="footerDescription">
+                Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell,
+                thiết bị đo lường và giải pháp cân công nghiệp.
+            </p>
+
+            <p>
+                <i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="addressText"></span>
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-jwl-i18n="footerContactTitle">Liên hệ</h3>
+
+            <p>
+                <i class="fas fa-phone"></i>
+                <a href="tel:0905913636">0905 913 636</a>
+            </p>
+
+            <p>
+                <i class="fas fa-headset"></i>
+                <a href="tel:0383598603">0383 598 603</a>
+            </p>
+
+            <p>
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:inforqtn@gmail.com">inforqtn@gmail.com</a>
+            </p>
+
+            <p>
+                <i class="fas fa-globe"></i>
+                <a href="https://qtn-global.com" target="_blank" rel="noopener noreferrer">qtn-global.com</a>
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-jwl-i18n="footerCategoryTitle">Danh mục</h3>
+
+            <div class="footer-menu">
+                <a href="index.html" data-i18n="home">Trang chủ</a>
+                <a href="about.html" data-i18n="about">Giới thiệu</a>
+                <a href="news.html" data-i18n="news">Tin tức</a>
+                <a href="contact.html" data-i18n="contact">Liên hệ</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-jwl-i18n="footerConnectTitle">Kết nối</h3>
+
+            <div class="footer-social">
+                <a href="#">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+
+                <a href="https://zalo.me/0383598603" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Zalo</span>
+                </a>
+
+                <a href="mailto:inforqtn@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom" id="admin-entry">
+        © 2026 QTN GLOBAL. All Rights Reserved.
+    </div>
+</footer>
+<script src="products.js"></script>
+<script src="products-i18n.js"></script>
+<script>
+(function(){
+ const list = window.products || [];
+ const raw = list.find(p => Number(p.id) === 14);
+ if (!raw) { console.error('Không tìm thấy sản phẩm ID 14 trong products.js'); return; }
+ window.currentProduct = (typeof getTranslatedProduct === 'function' ? getTranslatedProduct(raw) : null) || raw;
+})();
+</script>
+<script src="js/news-data.js"></script><script src="js/news-i18n.js"></script>
+<script src="js/script-i18n.js"></script><script src="js/script-base.js"></script><script src="js/search-system.js"></script>
+<script src="js/script-init-new.js"></script><script src="js/script-home.js"></script><script src="js/script-news.js"></script><script src="js/script-detail.js"></script>
+<script src="js/i18n-sync-tool.js"></script><script src="js/slider-hero.js"></script><script src="js/slider-brand.js"></script><script src="js/slider-best-seller.js"></script><script src="js/app-router.js"></script><script src="js/script-mobile-menu.js"></script><script src="js/script-admin-entry.js"></script>
+<script>
+(function(){
+ function init(){
+  const box=document.querySelector('.jwl-image'); if(!box || box.dataset.ready) return; box.dataset.ready='1';
+  const main=box.querySelector('#bhMainImage'), thumbs=[...box.querySelectorAll('.jwl-thumb')];
+  const prev=box.querySelector('.jwl-slider-prev'), next=box.querySelector('.jwl-slider-next'); let index=0,timer=null,hover=false;
+  function show(i){index=(i+thumbs.length)%thumbs.length; const src=thumbs[index].dataset.image; main.src=src; thumbs.forEach((b,n)=>b.classList.toggle('active',n===index));}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function start(){stop();if(thumbs.length<2)return;timer=setInterval(()=>{if(!hover&&!document.hidden)show(index+1)},4000);}
+  thumbs.forEach((b,i)=>b.addEventListener('click',()=>{show(i);start()}));
+  prev?.addEventListener('click',()=>{show(index-1);start()}); next?.addEventListener('click',()=>{show(index+1);start()});
+  box.addEventListener('mouseenter',()=>hover=true);box.addEventListener('mouseleave',()=>hover=false);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());show(0);start();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+function openBhQuotePopup(){const p=document.getElementById('bhQuotePopup');p.classList.add('active');p.setAttribute('aria-hidden','false');document.body.classList.add('jwl-modal-open');}
+function closeBhQuotePopup(){const p=document.getElementById('bhQuotePopup');p.classList.remove('active');p.setAttribute('aria-hidden','true');document.body.classList.remove('jwl-modal-open');}
+function sendBhQuoteRequest(){const spec=document.getElementById('bhProductSpec').value;if(!spec){alert('Vui lòng chọn mức cân / bước nhảy.');return;}const subject=encodeURIComponent('Yêu cầu báo giá cân phân tích Excell BH');const body=encodeURIComponent('Tôi muốn nhận báo giá sản phẩm Cân phân tích Excell BH.\nMức cân / bước nhảy: '+spec+'\nVui lòng liên hệ tư vấn.');window.location.href='mailto:infoqtnglobal@gmail.com?subject='+subject+'&body='+body;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBhQuotePopup()});
+const bhLang={
+vi:{home:'Trang chủ',category:'Cân phân tích',h1:'Cân phân tích Excell BH – Cân chính xác cho phòng thí nghiệm và kiểm tra chất lượng',caption:'Cân phân tích Excell BH – xuất xứ Đài Loan.',intro:'Cân phân tích Excell BH là dòng cân độ chính xác cao, được thiết kế cho các ứng dụng cân chính xác, cân đếm và cân phần trăm trong phòng thí nghiệm, sản xuất và kiểm tra chất lượng.',intro2:'Thiết bị sử dụng công nghệ xử lý tín hiệu 24 bit, hiệu chuẩn kỹ thuật số, màn hình LCD có đèn nền LED và hỗ trợ nhiều đơn vị cân. Cân còn có chức năng tự động theo dõi điểm zero, bảo vệ quá tải kép và giao tiếp RS232 tích hợp.',brandLabel:'Thương hiệu:',originLabel:'Xuất xứ:',capacityLabel:'Mức cân:',functionLabel:'Chức năng:',quoteButton:'Yêu cầu báo giá',viewProducts:'Xem sản phẩm Excell',specTitle:'1. Thông số kỹ thuật cân phân tích Excell BH',capacityTitle:'2. Các mức cân và bước nhảy',capacityIntro:'Excell BH có nhiều cấu hình mức cân và bước nhảy. Bảng dưới đây tổng hợp các phiên bản được cung cấp.',capacityNote:'Bước nhảy có thể khác nhau theo mức cân và cấu hình. Vui lòng xác nhận đúng phiên bản cần sử dụng khi yêu cầu báo giá.',featureTitle:'3. Đặc điểm và chức năng nổi bật',applicationTitle:'4. Ứng dụng của cân phân tích Excell BH',applicationText:'Với các chức năng cân trọng lượng, cân đếm và cân phần trăm, Excell BH có thể được sử dụng trong phòng thí nghiệm, hoạt động sản xuất và công việc kiểm tra chất lượng theo yêu cầu cân chính xác.',chooseTitle:'5. Lưu ý khi lựa chọn cân Excell BH',qtnTitle:'6. Tìm hiểu cân phân tích Excell BH tại QTN GLOBAL',qtnText:'Liên hệ QTN GLOBAL để được tư vấn lựa chọn mức cân và bước nhảy phù hợp với nhu cầu sử dụng. Vui lòng cung cấp cấu hình mong muốn để được hỗ trợ báo giá.',contact:'Liên hệ QTN GLOBAL'},
+en:{home:'Home',category:'Analytical Scales',h1:'Excell BH Analytical Balance – Precision Weighing for Laboratories and Quality Control',caption:'Excell BH analytical balance – Made in Taiwan.',intro:'The Excell BH analytical balance is a high-precision scale designed for precision weighing, parts counting and percentage weighing in laboratories, production and quality control.',intro2:'It features 24-bit signal processing, digital calibration, an LED-backlit LCD display and support for multiple weighing units. Other functions include automatic zero tracking, dual overload protection and built-in RS232 communication.',brandLabel:'Brand:',originLabel:'Origin:',capacityLabel:'Capacity:',functionLabel:'Functions:',quoteButton:'Request a Quote',viewProducts:'View Excell Products',specTitle:'1. Excell BH Analytical Balance Specifications',capacityTitle:'2. Capacity and Readability Options',capacityIntro:'The Excell BH is available in several capacity and readability configurations. The table below lists the supplied options.',capacityNote:'Readability varies by capacity and configuration. Please confirm the required version when requesting a quotation.',featureTitle:'3. Key Features and Functions',applicationTitle:'4. Applications of the Excell BH Analytical Balance',applicationText:'With weighing, parts counting and percentage weighing functions, the Excell BH can be used in laboratories, production and quality-control tasks requiring precision weighing.',chooseTitle:'5. Considerations When Choosing the Excell BH',qtnTitle:'6. Excell BH Analytical Balance at QTN GLOBAL',qtnText:'Contact QTN GLOBAL for assistance in selecting a suitable capacity and readability. Please specify your required configuration when requesting a quotation.',contact:'Contact QTN GLOBAL'},
+zh:{home:'首页',category:'分析天平',h1:'Excell BH 分析天平 – 适用于实验室与质量检测的精密称重',caption:'Excell BH 分析天平，台湾制造。',intro:'Excell BH 分析天平是一款高精度电子天平，适用于实验室、生产及质量检测中的精密称重、计数和百分比称重。',intro2:'设备采用 24 位信号处理技术和数字校准，配备 LED 背光 LCD 显示屏，支持多种称重单位，并具有自动零点跟踪、双重过载保护及内置 RS232 通讯接口。',brandLabel:'品牌：',originLabel:'产地：',capacityLabel:'称量范围：',functionLabel:'功能：',quoteButton:'询价',viewProducts:'查看 Excell 产品',specTitle:'1. Excell BH 分析天平技术参数',capacityTitle:'2. 称量范围与分度值',capacityIntro:'Excell BH 提供多种称量范围和分度值配置。下表列出已提供的型号参数。',capacityNote:'分度值因称量范围和配置而异。询价时请确认所需型号。',featureTitle:'3. 主要特点与功能',applicationTitle:'4. Excell BH 分析天平的应用',applicationText:'Excell BH 具备重量称量、计数和百分比称量功能，可用于实验室、生产及质量检测等精密称重场景。',chooseTitle:'5. 选择 Excell BH 时的注意事项',qtnTitle:'6. QTN GLOBAL Excell BH 分析天平',qtnText:'请联系 QTN GLOBAL，获取称量范围和分度值选择建议。询价时请提供所需配置。',contact:'联系 QTN GLOBAL'}
+};
+function setBhLanguage(lang){const dict=bhLang[lang]||bhLang.vi;document.querySelectorAll('[data-bh]').forEach(el=>{const k=el.getAttribute('data-bh');if(dict[k])el.textContent=dict[k];});document.documentElement.lang=lang==='zh'?'zh-CN':lang;}
+const bhLanguageSelect=document.getElementById('languageSelect');
+if(bhLanguageSelect){bhLanguageSelect.addEventListener('change',()=>{setBhLanguage(bhLanguageSelect.value);try{localStorage.setItem('selectedLanguage',bhLanguageSelect.value)}catch(e){}});}
+let bhSavedLanguage='vi';try{bhSavedLanguage=localStorage.getItem('selectedLanguage')||'vi'}catch(e){}
+if(bhLanguageSelect){if(['vi','en','zh'].includes(bhSavedLanguage))bhLanguageSelect.value=bhSavedLanguage;setBhLanguage(bhLanguageSelect.value||'vi');}else{setBhLanguage('vi');}
+</script>
+</body></html>

@@ -1207,6 +1207,7 @@ slug: "can-dien-tu-excell-si-130",
     {
     business:"measure",
     id:14,
+slug: "can-phan-tich-excell-bh",
 
     name:"Cân phân tích Excell BH",
 

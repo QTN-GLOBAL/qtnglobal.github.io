@@ -157,4 +157,13 @@
     <priority>0.8</priority>
 </url>
 
+<!-- Cân phân tích Excell BH - ID 14 -->
+<url>
+    <loc>https://qtn-global.com/can-phan-tich-excell-bh.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+</url>
+
+
 </urlset>
