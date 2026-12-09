@@ -51,9 +51,6 @@
    <link rel="stylesheet" href="css/style-base.css">
     <link rel="stylesheet" href="css/style-home.css">
     <link rel="stylesheet" href="css/style-detail-layout.css">
-    <link rel="stylesheet" href="css/style-detail-addcart.css">
-    <link rel="stylesheet" href="css/style-detail-buynow.css">
-    <link rel="stylesheet" href="css/style-cart.css">
     <link rel="stylesheet" href="css/style-mobile.css">
     <style>
 
@@ -242,38 +239,117 @@
             margin-bottom: 7px;
         }
 
-        .vibra-buy-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
+        .vibra-quote-actions {
+            width: 100%;
             margin-top: 24px;
         }
 
-        .vibra-buy-actions button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            min-height: 46px;
-            padding: 12px 18px;
-            border: none;
+        .vibra-btn-quote {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: 0;
             border-radius: 6px;
+            background: #155e9b;
             color: #fff;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        .vibra-buy-actions .btn-addcart {
+        .vibra-btn-quote:hover {
+            background: #0e3155;
+        }
+
+        .vibra-quote-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .vibra-quote-modal.active {
+            display: flex;
+        }
+
+        .vibra-quote-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+        }
+
+        .vibra-quote-dialog {
+            position: relative;
+            width: min(100%, 480px);
+            padding: 26px;
+            border-radius: 12px;
+            background: #fff;
+            color: #333;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.25);
+        }
+
+        .vibra-quote-close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            border: 0;
+            background: transparent;
+            color: #333;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .vibra-quote-dialog h2 {
+            margin: 0 35px 12px 0;
+        }
+
+        .vibra-quote-dialog label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: 700;
+        }
+
+        .vibra-quote-dialog select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .vibra-quote-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .vibra-quote-modal-actions button {
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .vibra-quote-cancel {
+            background: #eef2f6;
+            color: #333;
+        }
+
+        .vibra-quote-confirm {
             background: #155e9b;
+            color: #fff;
         }
 
-        .vibra-buy-actions .btn-buynow {
-            background: #d97706;
-        }
-
-        .vibra-buy-actions button:hover {
-            opacity: 0.9;
+        body.vibra-quote-open {
+            overflow: hidden;
         }
 
         .vibra-note {
@@ -391,14 +467,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .vibra-buy-actions {
-                flex-direction: column;
-            }
-
-            .vibra-buy-actions button {
-                width: 100%;
-            }
-
             .vibra-cta {
                 padding: 20px 14px;
             }
@@ -461,18 +529,6 @@
                     </span>
                 </a>
 
-                <a href="javascript:void(0)"
-                   class="header-cart"
-                   onclick="openCart()">
-                    <span class="header-cart-icon">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <b id="cartCount">0</b>
-                    </span>
-                    <span>
-                        <small data-i18n="headerCartLabel">GIỎ HÀNG</small>
-                        <strong data-i18n="headerCart">Giỏ hàng</strong>
-                    </span>
-                </a>
 
             </div>
         </div>
@@ -858,30 +914,16 @@
                 </ul>
 
 
-                <div class="detail-buttons jwl-buy-actions vibra-buy-actions">
-
+                <div class="vibra-quote-actions">
                     <button
                         type="button"
-                        class="btn-addcart"
-                        onclick="openAddCartPopup()"
+                        class="vibra-btn-quote"
+                        onclick="openVibraQuotePopup()"
                     >
-                        <i class="fa fa-cart-shopping" aria-hidden="true"></i>
-                        <span data-vibra-i18n="add_cart">
-                            Thêm vào giỏ hàng
+                        <span data-vibra-i18n="quote_button">
+                            Yêu cầu báo giá
                         </span>
                     </button>
-
-                    <button
-                        type="button"
-                        class="btn-buynow"
-                        onclick="openBuyPopup()"
-                    >
-                        <i class="fa fa-bolt" aria-hidden="true"></i>
-                        <span data-vibra-i18n="order_quote">
-                            Đặt hàng / Báo giá
-                        </span>
-                    </button>
-
                 </div>
 
 
@@ -1308,206 +1350,30 @@
     </main>
 
 
-    <!-- =========================================
-     POPUP THÊM VÀO GIỎ HÀNG
-========================================= -->
-
-<div id="addCartPopup"
-     class="popup-overlay"
-     style="display:none">
-
-    <div class="popup-box">
-
-        <button type="button"
-                class="popup-close"
-                onclick="closeAddCart()"
-                aria-label="Đóng">
-            ✕
-        </button>
-
-        <h2 data-i18n="addCartTitle">
-            Thêm vào giỏ hàng
-        </h2>
-
-        <img id="popupCartImg"
-             src="images/can-dem/vibra-alc/1.jpg"
-             alt="Cân điện tử đếm Vibra ALC">
-
-        <h3 id="popupCartName">
-            Cân điện tử đếm Vibra ALC
-        </h3>
-
-        <div id="cartSpecList"></div>
-
-        <button type="button"
-                class="add-cart-btn"
-                onclick="addSelectedToCart()">
-
-            <span data-i18n="addBtn">
-                Xác nhận thêm vào giỏ
-            </span>
-
-        </button>
-
+    <!-- POPUP YÊU CẦU BÁO GIÁ -->
+    <div id="vibraQuotePopup" class="vibra-quote-modal" aria-hidden="true">
+        <div class="vibra-quote-backdrop" onclick="closeVibraQuotePopup()"></div>
+        <div class="vibra-quote-dialog" role="dialog" aria-modal="true" aria-labelledby="vibraQuoteTitle">
+            <button type="button" class="vibra-quote-close" onclick="closeVibraQuotePopup()" aria-label="Đóng">×</button>
+            <h2 id="vibraQuoteTitle" data-vibra-i18n="quote_title">Yêu cầu báo giá</h2>
+            <p data-vibra-i18n="quote_description">Vui lòng chọn mức cân và bước nhảy cần báo giá.</p>
+            <label for="vibraQuoteCapacity" data-vibra-i18n="quote_capacity_label">Mức cân / bước nhảy</label>
+            <select id="vibraQuoteCapacity" required>
+                <option value="" data-vibra-i18n="quote_select_placeholder">-- Chọn mức cân --</option>
+                <option value="1.5kg × 0.05g">1.5kg × 0.05g</option>
+                <option value="3kg × 0.1g">3kg × 0.1g</option>
+                <option value="6kg × 0.2g">6kg × 0.2g</option>
+                <option value="7.5kg × 0.5g">7.5kg × 0.5g</option>
+                <option value="15kg × 0.5g">15kg × 0.5g</option>
+                <option value="20kg × 1g">20kg × 1g</option>
+                <option value="30kg × 1g">30kg × 1g</option>
+            </select>
+            <div class="vibra-quote-modal-actions">
+                <button type="button" class="vibra-quote-cancel" onclick="closeVibraQuotePopup()" data-vibra-i18n="quote_cancel">Hủy</button>
+                <button type="button" class="vibra-quote-confirm" onclick="sendVibraQuoteRequest()" data-vibra-i18n="quote_confirm">Tiếp tục gửi yêu cầu</button>
+            </div>
+        </div>
     </div>
-
-</div>
-
-
-<!-- =========================================
-     POPUP GIỎ HÀNG
-========================================= -->
-
-<div id="cartPopup"
-     class="popup-overlay"
-     style="display:none">
-
-    <div class="popup-box">
-
-        <button type="button"
-                class="popup-close"
-                onclick="closeCart()"
-                aria-label="Đóng">
-            ✕
-        </button>
-
-        <h2 data-i18n="cartTitle">
-            Giỏ hàng
-        </h2>
-
-        <div id="cartList"></div>
-
-    </div>
-
-</div>
-
-
-<!-- =========================================
-     POPUP ĐẶT HÀNG / YÊU CẦU BÁO GIÁ
-========================================= -->
-
-<div id="buyPopup"
-     class="popup-overlay"
-     style="display:none">
-
-    <div class="popup-box">
-
-        <button type="button"
-                class="popup-close"
-                onclick="closeBuyPopup()"
-                aria-label="Đóng">
-            ✕
-        </button>
-
-        <h2 data-i18n="orderTitle">
-            Đặt hàng / Yêu cầu báo giá
-        </h2>
-
-        <div class="request-type">
-
-            <label>
-                <input type="radio"
-                       name="requestType"
-                       value="order"
-                       checked>
-
-                <span data-i18n="requestOrder">
-                    Đặt hàng
-                </span>
-            </label>
-
-            <label>
-                <input type="radio"
-                       name="requestType"
-                       value="quote">
-
-                <span data-i18n="requestQuote">
-                    Yêu cầu báo giá
-                </span>
-            </label>
-
-        </div>
-
-        <div class="buy-form-grid">
-
-            <input id="customerName"
-                   type="text"
-                   autocomplete="name"
-                   data-i18n-placeholder="customerName"
-                   placeholder="Họ và tên">
-
-            <input id="customerPhone"
-                   type="tel"
-                   autocomplete="tel"
-                   data-i18n-placeholder="customerPhone"
-                   placeholder="Số điện thoại">
-
-            <input id="customerCompany"
-                   type="text"
-                   autocomplete="organization"
-                   data-i18n-placeholder="customerCompany"
-                   placeholder="Tên công ty">
-
-            <input id="customerTax"
-                   type="text"
-                   data-i18n-placeholder="customerTax"
-                   placeholder="Mã số thuế">
-
-        </div>
-
-        <div class="buy-address-grid">
-
-            <textarea id="customerInvoice"
-                      data-i18n-placeholder="invoiceAddress"
-                      placeholder="Địa chỉ xuất hóa đơn"></textarea>
-
-            <textarea id="customerAddress"
-                      data-i18n-placeholder="shippingAddress"
-                      placeholder="Địa chỉ giao hàng"></textarea>
-
-        </div>
-
-        <div class="buy-product-info">
-
-            <img id="buyProductImg"
-                 src="images/can-ban/jwl/1.jpg"
-                 alt="Cân điện tử Jadever JWL">
-
-            <h3 id="buyProductName">
-                Cân điện tử Jadever JWL
-            </h3>
-
-        </div>
-
-        <div id="buyCapacityList"></div>
-
-        <div class="buy-buttons">
-
-            <button type="button"
-                    class="zalo-btn"
-                    onclick="sendOrderZalo()">
-
-                <span data-i18n="sendZalo">
-                    Gửi yêu cầu qua Zalo
-                </span>
-
-            </button>
-
-            <button type="button"
-                    class="mess-btn"
-                    onclick="sendOrderMessenger()">
-
-                <span data-i18n="sendMessenger">
-                    Gửi yêu cầu qua Messenger
-                </span>
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
 
 
     <!-- ========================================
@@ -1541,7 +1407,7 @@
 
         </div>
 
-        <p data-jwl-i18n="footerDescription">
+        <p data-vibra-i18n="footerDescription">
     Chuyên cung cấp cân điện tử, đầu cân điện tử,
     loadcell, thiết bị đo lường và giải pháp cân công nghiệp.
 </p>
@@ -1562,7 +1428,7 @@
 
     <div class="footer-column">
 
-       <h3 data-jwl-i18n="footerContactTitle">Liên hệ</h3>
+       <h3 data-vibra-i18n="footerContactTitle">Liên hệ</h3>
 
         <p>
             <i class="fas fa-phone"></i>
@@ -1596,7 +1462,7 @@
 
     <div class="footer-column">
 
-       <h3 data-jwl-i18n="footerCategoryTitle">Danh mục</h3>
+       <h3 data-vibra-i18n="footerCategoryTitle">Danh mục</h3>
 
         <div class="footer-menu">
 
@@ -1620,7 +1486,7 @@
 
     <div class="footer-column">
 
-       <h3 data-jwl-i18n="footerConnectTitle">Kết nối</h3>
+       <h3 data-vibra-i18n="footerConnectTitle">Kết nối</h3>
 
         <div class="footer-social">
 
@@ -1726,13 +1592,10 @@
 
     <script src="js/script-news.js"></script>
 
-    <script src="js/script-cart.js"></script>
 
     <script src="js/script-detail.js"></script>
 
-    <script src="js/script-detail-addcart.js"></script>
 
-    <script src="js/script-detail-buynow.js"></script>
 
     <script src="js/i18n-sync-tool.js"></script>
 
@@ -1992,8 +1855,19 @@
                     feature_functions: "Cân trọng lượng, đếm số lượng, trừ bì, cộng dồn và về 0.",
                     feature_power: "Nguồn điện AC 220V hoặc pin sạc 6V/4Ah.",
 
-                    add_cart: "Thêm vào giỏ hàng",
-                    order_quote: "Đặt hàng / Báo giá",
+                    quote_button: "Yêu cầu báo giá",
+                    quote_title: "Yêu cầu báo giá",
+                    quote_description: "Vui lòng chọn mức cân và bước nhảy cần báo giá.",
+                    quote_capacity_label: "Mức cân / bước nhảy",
+                    quote_select_placeholder: "-- Chọn mức cân --",
+                    quote_cancel: "Hủy",
+                    quote_confirm: "Tiếp tục gửi yêu cầu",
+                    quote_required: "Vui lòng chọn mức cân.",
+
+                    footerDescription: "Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.",
+                    footerContactTitle: "Liên hệ",
+                    footerCategoryTitle: "Danh mục",
+                    footerConnectTitle: "Kết nối",
 
                     consult_title: "Tư vấn lựa chọn cân",
                     consult_text: "Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp với nhu cầu sử dụng.",
@@ -2112,8 +1986,19 @@
                     feature_functions: "Weighing, counting, tare, accumulation and zeroing.",
                     feature_power: "AC 220V power supply or 6V/4Ah rechargeable battery.",
 
-                    add_cart: "Add to Cart",
-                    order_quote: "Order / Request a Quote",
+                    quote_button: "Request a Quote",
+                    quote_title: "Request a Quote",
+                    quote_description: "Please select the capacity and division you would like a quotation for.",
+                    quote_capacity_label: "Capacity / Division",
+                    quote_select_placeholder: "-- Select capacity --",
+                    quote_cancel: "Cancel",
+                    quote_confirm: "Continue to Email",
+                    quote_required: "Please select a capacity.",
+
+                    footerDescription: "Specializing in electronic scales, indicators, load cells, measuring equipment and industrial weighing solutions.",
+                    footerContactTitle: "Contact",
+                    footerCategoryTitle: "Categories",
+                    footerConnectTitle: "Connect",
 
                     consult_title: "Scale Selection Assistance",
                     consult_text: "Contact QTN GLOBAL for assistance in selecting the capacity and division for your application.",
@@ -2232,8 +2117,19 @@
                     feature_functions: "称重、计数、去皮、累加和置零。",
                     feature_power: "AC 220V 电源或 6V/4Ah 充电电池。",
 
-                    add_cart: "加入购物车",
-                    order_quote: "下单 / 询价",
+                    quote_button: "询价",
+                    quote_title: "询价",
+                    quote_description: "请选择需要询价的量程和分度值。",
+                    quote_capacity_label: "量程 / 分度值",
+                    quote_select_placeholder: "-- 请选择量程 --",
+                    quote_cancel: "取消",
+                    quote_confirm: "继续发送邮件",
+                    quote_required: "请选择量程。",
+
+                    footerDescription: "专业提供电子秤、称重显示器、传感器、测量设备及工业称重解决方案。",
+                    footerContactTitle: "联系",
+                    footerCategoryTitle: "分类",
+                    footerConnectTitle: "连接",
 
                     consult_title: "选型咨询",
                     consult_text: "请联系 QTN GLOBAL，以便根据使用需求选择合适的量程和分度值。",
@@ -2482,24 +2378,82 @@
     </script>
 
 
-    <!-- ========================================
-         ĐÓNG POPUP KHI BẤM RA NGOÀI
-    ======================================== -->
-
     <script>
+        function openVibraQuotePopup() {
+            const popup = document.getElementById("vibraQuotePopup");
+            if (!popup) return;
 
-        document.querySelectorAll(".popup").forEach(function (popup) {
+            popup.classList.add("active");
+            popup.setAttribute("aria-hidden", "false");
+            document.body.classList.add("vibra-quote-open");
+        }
 
-            popup.addEventListener("click", function (event) {
+        function closeVibraQuotePopup() {
+            const popup = document.getElementById("vibraQuotePopup");
+            if (!popup) return;
 
-                if (event.target === popup) {
-                    popup.style.display = "none";
+            popup.classList.remove("active");
+            popup.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("vibra-quote-open");
+        }
+
+        function sendVibraQuoteRequest() {
+            const select = document.getElementById("vibraQuoteCapacity");
+            const lang = (document.getElementById("languageSelect") || {}).value || "vi";
+
+            const requiredText = {
+                vi: "Vui lòng chọn mức cân.",
+                en: "Please select a capacity.",
+                zh: "请选择量程。"
+            };
+
+            if (!select || !select.value) {
+                if (select) {
+                    select.setCustomValidity(requiredText[lang] || requiredText.vi);
+                    select.reportValidity();
+
+                    select.addEventListener("change", function clearValidity() {
+                        select.setCustomValidity("");
+                        select.removeEventListener("change", clearValidity);
+                    });
                 }
+                return;
+            }
 
-            });
+            const productName = "Cân điện tử đếm Vibra ALC";
+            const capacity = select.value;
+            const subject = "Yêu cầu báo giá: " + productName + " - " + capacity;
+            const body = [
+                "Kính gửi QTN GLOBAL,",
+                "",
+                "Tôi muốn nhận báo giá sản phẩm: " + productName,
+                "Mức cân / bước nhảy lựa chọn: " + capacity,
+                "",
+                "Vui lòng gửi báo giá và tư vấn thêm cho tôi.",
+                "",
+                "Trang sản phẩm: " + window.location.href,
+                "",
+                "Thông tin khách hàng:",
+                "Họ và tên:",
+                "Số điện thoại:",
+                "Tên công ty:",
+                "",
+                "Xin cảm ơn!"
+            ].join("\n");
 
+            const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1"
+                + "&to=inforqtn@gmail.com"
+                + "&su=" + encodeURIComponent(subject)
+                + "&body=" + encodeURIComponent(body);
+
+            window.location.href = gmailUrl;
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeVibraQuotePopup();
+            }
         });
-
     </script>
 
 </body>
