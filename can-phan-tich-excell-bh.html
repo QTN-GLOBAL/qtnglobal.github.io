@@ -614,19 +614,59 @@
 </section>
 </main>
 <!-- POPUP YÊU CẦU BÁO GIÁ -->
-<div id="bhQuotePopup" class="jwl-quote-modal" aria-hidden="true">
-<div class="jwl-quote-backdrop" onclick="closeBhQuotePopup()"></div>
-<div class="jwl-quote-dialog" role="dialog" aria-modal="true" aria-labelledby="bhQuoteTitle">
-<button type="button" class="jwl-quote-close" onclick="closeBhQuotePopup()" aria-label="Đóng">×</button>
-<h2 id="bhQuoteTitle">Yêu cầu báo giá cân Excell BH</h2>
-<p>Vui lòng chọn mức cân và bước nhảy cần báo giá.</p>
-<label for="bhProductSpec">Mức cân / bước nhảy</label>
-<select id="bhProductSpec" required>
-<option value="">-- Chọn mức cân --</option>
-<option>150g × 0.005g</option><option>300g × 0.005g</option><option>300g × 0.01g</option><option>600g × 0.01g</option><option>600g × 0.02g</option><option>1200g × 0.02g</option><option>1500g × 0.05g</option><option>3000g × 0.05g</option><option>3000g × 0.1g</option>
-</select>
-<div class="jwl-quote-modal-actions"><button type="button" class="jwl-quote-cancel" onclick="closeBhQuotePopup()">Hủy</button><button type="button" class="jwl-quote-confirm" onclick="sendBhQuoteRequest()">Tiếp tục gửi yêu cầu</button></div>
-</div></div>
+<div id="jwlQuotePopup"
+     class="jwl-quote-modal"
+     aria-hidden="true">
+
+    <div class="jwl-quote-backdrop"
+         onclick="closeJwlQuotePopup()"></div>
+
+    <div class="jwl-quote-dialog"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="jwlQuoteTitle">
+
+        <button type="button"
+                class="jwl-quote-close"
+                onclick="closeJwlQuotePopup()"
+                aria-label="Đóng">
+            ×
+        </button>
+
+        <h2 id="jwlQuoteTitle" data-jwl-i18n="quoteTitle">
+            Yêu cầu báo giá
+        </h2>
+
+        <p data-jwl-i18n="quoteDescription">
+            Vui lòng chọn mức cân và bước nhảy cần báo giá.
+        </p>
+
+        <label for="jwlProductSpec" data-jwl-i18n="quoteCapacityLabel">
+            Mức cân / bước nhảy
+        </label>
+
+        <select id="jwlProductSpec" required>
+            <option value="" data-jwl-i18n="quoteSelectPlaceholder">-- Chọn mức cân --</option>
+            <option>150g × 0.005g</option><option>300g × 0.005g</option><option>300g × 0.01g</option><option>600g × 0.01g</option><option>600g × 0.02g</option><option>1200g × 0.02g</option><option>1500g × 0.05g</option><option>3000g × 0.05g</option><option>3000g × 0.1g</option>
+        </select>
+
+        <div class="jwl-quote-modal-actions">
+            <button type="button"
+                    class="jwl-quote-cancel"
+                    onclick="closeJwlQuotePopup()"
+                    data-jwl-i18n="quoteCancel">
+                Hủy
+            </button>
+
+            <button type="button"
+                    class="jwl-quote-confirm"
+                    onclick="sendJwlQuoteRequest()"
+                    data-jwl-i18n="quoteConfirm">
+                Tiếp tục gửi yêu cầu
+            </button>
+        </div>
+    </div>
+</div>
 <footer id="contactSection" class="footer">
     <div class="footer-container">
 
