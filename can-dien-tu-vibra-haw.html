@@ -558,14 +558,12 @@
                 <p><strong data-haw-i18n="capacityLabel">Mức cân:</strong> 1,5kg / 3kg / 6kg / 10kg / 15kg / 30kg</p>
                 <p><strong data-haw-i18n="functionsLabel">Chức năng:</strong> <span data-haw-i18n="functions">Cân trọng lượng, trừ bì, đếm số lượng, cộng dồn</span></p>
 
-                <div class="detail-buttons jwl-buy-actions">
-                    <button type="button" class="btn-addcart" onclick="openAddCartPopup()">
-                        <i class="fa fa-cart-shopping"></i>
-                        <span data-haw-i18n="addCart">Thêm vào giỏ hàng</span>
-                    </button>
-                    <button type="button" class="btn-buynow" onclick="openHawQuotePopup()">
-                        <i class="fa fa-bolt"></i>
-                        <span data-haw-i18n="buyNow">Mua ngay / Báo giá</span>
+                <div class="jwl-quote-actions">
+                    <button type="button"
+                            class="btn-buynow jwl-btn-quote"
+                            onclick="openHawQuotePopup()"
+                            data-haw-i18n="quoteButton">
+                        Yêu cầu báo giá
                     </button>
                 </div>
 
@@ -1097,7 +1095,7 @@
                 intro1:"Cân điện tử VIBRA HAW sử dụng cảm biến tuning fork độc quyền của Shinko Denshi Nhật Bản, hướng đến độ chính xác cao và hoạt động ổn định.",
                 intro2:"Dòng sản phẩm có các mức cân từ 1,5kg đến 30kg, hỗ trợ cân trọng lượng, trừ bì, đếm số lượng và cộng dồn. Việc chọn phiên bản cần căn cứ vào tải trọng và bước nhảy phù hợp.",
                 brandLabel:"Thương hiệu:", originLabel:"Xuất xứ:", origin:"Nhật Bản", capacityLabel:"Mức cân:",
-                functionsLabel:"Chức năng:", functions:"Cân trọng lượng, trừ bì, đếm số lượng, cộng dồn", addCart:"Thêm vào giỏ hàng", buyNow:"Mua ngay / Báo giá", viewProducts:"Xem sản phẩm Vibra",
+                functionsLabel:"Chức năng:", functions:"Cân trọng lượng, trừ bì, đếm số lượng, cộng dồn", quoteButton:"Yêu cầu báo giá", viewProducts:"Xem sản phẩm Vibra",
                 specTitle:"1. Thông số kỹ thuật cân điện tử VIBRA HAW", capacityHead:"Mức cân", divisionHead:"Bước nhảy", plateHead:"Kích thước đĩa cân", sizeHead:"Kích thước cân", unitsHead:"Đơn vị cân",
                 resolution:"Độ phân giải nội", accuracy:"Tiêu chuẩn chính xác", classIII:"Cấp III theo OIML", sensor:"Cảm biến", sensorValue:"Cảm biến lực tuning fork Vibra Nhật Bản", display:"Màn hình", displayValue:"LCD đèn nền xanh; chiều cao số hiển thị 30mm", pan:"Mặt bàn cân", panValue:"Inox chống gỉ", housing:"Vỏ cân", housingValue:"Nhựa ABS công nghiệp", functionsHead:"Chức năng", functionsValue:"Cân trọng lượng, trừ bì, đếm số lượng, cộng dồn", zero:"Chế độ zero", zeroValue:"Tự động về zero", overload:"Cảnh báo", overloadValue:"Cảnh báo quá tải", powerSave:"Tiết kiệm năng lượng", powerSaveValue:"Tự động tắt nguồn", interface:"Cổng giao tiếp", interfaceValue:"RS232 (tùy chọn)", power:"Nguồn điện", powerValue:"AC 220V hoặc pin sạc 6V/4Ah", battery:"Thời gian sử dụng pin", batteryValue:"Khoảng 72–80 giờ", temperature:"Nhiệt độ hoạt động", protection:"Thiết kế", protectionValue:"Thiết kế chống bụi, phù hợp môi trường công nghiệp", note:"Lưu ý: Cổng RS232 là tùy chọn. Vui lòng xác nhận cấu hình thực tế của phiên bản trước khi đặt hàng.",
                 capacityTitle:"2. Các mức cân VIBRA HAW", capacityIntro:"VIBRA HAW có sáu mức cân. Bước nhảy thay đổi theo từng mức như bảng thông số ở trên.", capacity1:"Mức cân 1,5kg, bước nhảy 0,05g.", capacity2:"Mức cân 3kg, bước nhảy 0,1g.", capacity3:"Mức cân 6kg, bước nhảy 0,2g.", capacity4:"Mức cân 10kg, bước nhảy 0,5g.", capacity5:"Mức cân 15kg, bước nhảy 0,5g.", capacity6:"Mức cân 30kg, bước nhảy 1g.",
@@ -1111,7 +1109,7 @@
                 imageCaption:"VIBRA HAW electronic scale by Japanese brand Vibra.",
                 intro1:"The VIBRA HAW electronic scale uses Shinko Denshi’s proprietary tuning-fork sensor from Japan and is designed for high accuracy and stable operation.",
                 intro2:"The series is available in capacities from 1.5kg to 30kg and supports weighing, tare, counting and accumulation. Select a model according to the required capacity and readability.",
-                brandLabel:"Brand:", originLabel:"Origin:", origin:"Japan", capacityLabel:"Capacity:", functionsLabel:"Functions:", functions:"Weighing, tare, counting and accumulation", addCart:"Add to cart", buyNow:"Buy now / Get a quote", viewProducts:"View Vibra products",
+                brandLabel:"Brand:", originLabel:"Origin:", origin:"Japan", capacityLabel:"Capacity:", functionsLabel:"Functions:", functions:"Weighing, tare, counting and accumulation", quoteButton:"Request a quote", viewProducts:"View Vibra products",
                 specTitle:"1. VIBRA HAW Technical Specifications", capacityHead:"Capacity", divisionHead:"Readability", plateHead:"Weighing pan size", sizeHead:"Scale dimensions", unitsHead:"Weighing units",
                 resolution:"Internal resolution", accuracy:"Accuracy class", classIII:"Class III according to OIML", sensor:"Sensor", sensorValue:"Japanese Vibra tuning-fork load sensor", display:"Display", displayValue:"LCD with blue backlight; 30mm digit height", pan:"Weighing pan", panValue:"Rust-resistant stainless steel", housing:"Housing", housingValue:"Industrial ABS plastic", functionsHead:"Functions", functionsValue:"Weighing, tare, counting and accumulation", zero:"Zero mode", zeroValue:"Automatic zero tracking", overload:"Warning", overloadValue:"Overload warning", powerSave:"Power saving", powerSaveValue:"Automatic power-off", interface:"Interface", interfaceValue:"RS232 (optional)", power:"Power supply", powerValue:"AC 220V or 6V/4Ah rechargeable battery", battery:"Battery runtime", batteryValue:"Approximately 72–80 hours", temperature:"Operating temperature", protection:"Design", protectionValue:"Dust-resistant design for industrial environments", note:"Note: RS232 is optional. Please confirm the actual configuration of the selected model before ordering.",
                 capacityTitle:"2. VIBRA HAW Capacity Options", capacityIntro:"VIBRA HAW is available in six capacity options. Readability varies by capacity as listed above.", capacity1:"1.5kg capacity, 0.05g readability.", capacity2:"3kg capacity, 0.1g readability.", capacity3:"6kg capacity, 0.2g readability.", capacity4:"10kg capacity, 0.5g readability.", capacity5:"15kg capacity, 0.5g readability.", capacity6:"30kg capacity, 1g readability.",
@@ -1126,7 +1124,7 @@
                 intro1:"VIBRA HAW电子秤采用日本Shinko Denshi独有的音叉式传感器，旨在实现高精度和稳定运行。",
                 intro2:"该系列提供1.5kg至30kg的多个量程，支持称重、去皮、计数和累加功能。选择型号时，请根据所需量程和分度值进行确认。",
                 brandLabel:"品牌：", originLabel:"产地：", origin:"日本", capacityLabel:"量程：",
-                functionsLabel:"功能：", functions:"称重、去皮、计数、累加", addCart:"加入购物车", buyNow:"立即购买 / 获取报价", viewProducts:"查看Vibra产品",
+                functionsLabel:"功能：", functions:"称重、去皮、计数、累加", quoteButton:"请求报价", viewProducts:"查看Vibra产品",
                 specTitle:"1. VIBRA HAW电子秤技术参数", capacityHead:"量程", divisionHead:"分度值", plateHead:"秤盘尺寸", sizeHead:"秤体尺寸", unitsHead:"称重单位",
                 resolution:"内部分辨率", accuracy:"准确度等级", classIII:"符合OIML III级", sensor:"传感器", sensorValue:"日本Vibra音叉式称重传感器", display:"显示屏", displayValue:"蓝色背光LCD显示屏；数字高度30mm", pan:"秤盘", panValue:"防锈不锈钢", housing:"外壳", housingValue:"工业级ABS塑料", functionsHead:"功能", functionsValue:"称重、去皮、计数、累加", zero:"零点模式", zeroValue:"自动归零", overload:"警报", overloadValue:"过载警报", powerSave:"节能功能", powerSaveValue:"自动关机", interface:"通信接口", interfaceValue:"RS232（选配）", power:"电源", powerValue:"AC 220V或6V/4Ah可充电电池", battery:"电池使用时间", batteryValue:"约72–80小时", temperature:"工作温度", protection:"设计特点", protectionValue:"防尘设计，适用于工业环境", note:"注意：RS232接口为选配。订购前请确认所选型号的实际配置。",
                 capacityTitle:"2. VIBRA HAW量程选项", capacityIntro:"VIBRA HAW提供六种量程，各量程对应的分度值请参阅上方参数表。", capacity1:"量程1.5kg，分度值0.05g。", capacity2:"量程3kg，分度值0.1g。", capacity3:"量程6kg，分度值0.2g。", capacity4:"量程10kg，分度值0.5g。", capacity5:"量程15kg，分度值0.5g。", capacity6:"量程30kg，分度值1g。",
