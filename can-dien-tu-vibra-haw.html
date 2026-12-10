@@ -192,6 +192,88 @@
         @media (max-width: 768px) {
             .haw-seo .spec-table th, .haw-seo .spec-table td { min-width: 95px; }
         }
+
+        /* POPUP YÊU CẦU BÁO GIÁ - VIBRA HAW */
+        .haw-quote-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            box-sizing: border-box;
+        }
+        .haw-quote-modal.active { display: flex; }
+        .haw-quote-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+        }
+        .haw-quote-dialog {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            padding: 26px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+            box-sizing: border-box;
+        }
+        .haw-quote-dialog h2 {
+            margin: 0 36px 10px 0;
+            color: #174f91;
+            font-size: 22px;
+        }
+        .haw-quote-dialog p { margin: 0 0 18px; color: #555; }
+        .haw-quote-dialog label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .haw-quote-dialog select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #fff;
+            font: inherit;
+            box-sizing: border-box;
+        }
+        .haw-quote-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: #f1f3f5;
+            color: #333;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .haw-quote-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        .haw-quote-modal-actions button {
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .haw-quote-cancel { background: #eef2f6; color: #333; }
+        .haw-quote-confirm { background: #174f91; color: #fff; }
+        body.haw-modal-open { overflow: hidden; }
     </style>
 </head>
 
@@ -481,7 +563,7 @@
                         <i class="fa fa-cart-shopping"></i>
                         <span data-haw-i18n="addCart">Thêm vào giỏ hàng</span>
                     </button>
-                    <button type="button" class="btn-buynow" onclick="openBuyPopup()">
+                    <button type="button" class="btn-buynow" onclick="openHawQuotePopup()">
                         <i class="fa fa-bolt"></i>
                         <span data-haw-i18n="buyNow">Mua ngay / Báo giá</span>
                     </button>
@@ -583,6 +665,37 @@
             <a href="contact.html" data-haw-i18n="contactButton">Liên hệ QTN GLOBAL</a>
         </section>
     </main>
+
+
+    <!-- POPUP YÊU CẦU BÁO GIÁ VIBRA HAW - theo mẫu Jadever JWL -->
+    <div id="hawQuotePopup" class="haw-quote-modal" aria-hidden="true">
+        <div class="haw-quote-backdrop" onclick="closeHawQuotePopup()"></div>
+        <div class="haw-quote-dialog" role="dialog" aria-modal="true" aria-labelledby="hawQuoteTitle">
+            <button type="button" class="haw-quote-close"
+                    onclick="closeHawQuotePopup()" aria-label="Đóng">×</button>
+
+            <h2 id="hawQuoteTitle" data-haw-i18n="quoteTitle">Yêu cầu báo giá</h2>
+            <p data-haw-i18n="quoteDescription">Vui lòng chọn mức cân và bước nhảy cần báo giá.</p>
+
+            <label for="hawProductSpec" data-haw-i18n="quoteCapacityLabel">Mức cân / bước nhảy</label>
+            <select id="hawProductSpec" required>
+                <option value="" data-haw-i18n="quoteSelectPlaceholder">-- Chọn mức cân --</option>
+                <option value="1,5kg × 0,05g">1,5kg × 0,05g</option>
+                <option value="3kg × 0,1g">3kg × 0,1g</option>
+                <option value="6kg × 0,2g">6kg × 0,2g</option>
+                <option value="10kg × 0,5g">10kg × 0,5g</option>
+                <option value="15kg × 0,5g">15kg × 0,5g</option>
+                <option value="30kg × 1g">30kg × 1g</option>
+            </select>
+
+            <div class="haw-quote-modal-actions">
+                <button type="button" class="haw-quote-cancel"
+                        onclick="closeHawQuotePopup()" data-haw-i18n="quoteCancel">Hủy</button>
+                <button type="button" class="haw-quote-confirm"
+                        onclick="sendHawQuoteRequest()" data-haw-i18n="quoteConfirm">Tiếp tục gửi yêu cầu</button>
+            </div>
+        </div>
+    </div>
 
     <!-- POPUP GIỎ HÀNG VÀ ĐẶT HÀNG -->
 <div id="addCartPopup"
@@ -1022,6 +1135,31 @@
                 chooseTitle:"5. 如何选择合适的VIBRA HAW量程", chooseIntro:"选择型号前，请确定常用的最大称重负载、所需分度值以及使用环境。", choose1:"根据实际称重需求选择六种量程之一。", choose2:"确认所选量程对应的分度值。", choose3:"确认是否需要选配RS232通信接口。", qtnTitle:"6. 在QTN GLOBAL了解VIBRA HAW电子秤", qtnText:"QTN GLOBAL提供产品信息，并协助客户根据使用需求核对参数。订购前请确认量程、分度值和选配配置。", viewProducts2:"查看Vibra产品", contactButton:"联系QTN GLOBAL"
             }
         };
+        Object.assign(hawTranslations.vi, {
+            quoteTitle:"Yêu cầu báo giá",
+            quoteDescription:"Vui lòng chọn mức cân và bước nhảy cần báo giá.",
+            quoteCapacityLabel:"Mức cân / bước nhảy",
+            quoteSelectPlaceholder:"-- Chọn mức cân --",
+            quoteCancel:"Hủy",
+            quoteConfirm:"Tiếp tục gửi yêu cầu"
+        });
+        Object.assign(hawTranslations.en, {
+            quoteTitle:"Request a quote",
+            quoteDescription:"Please select the capacity and readability you need a quote for.",
+            quoteCapacityLabel:"Capacity / readability",
+            quoteSelectPlaceholder:"-- Select capacity --",
+            quoteCancel:"Cancel",
+            quoteConfirm:"Continue"
+        });
+        Object.assign(hawTranslations.zh, {
+            quoteTitle:"申请报价",
+            quoteDescription:"请选择需要报价的量程和分度值。",
+            quoteCapacityLabel:"量程 / 分度值",
+            quoteSelectPlaceholder:"-- 选择量程 --",
+            quoteCancel:"取消",
+            quoteConfirm:"继续提交"
+        });
+
         function setHawLanguage(lang) {
             const dict = hawTranslations[lang];
             if (!dict) return;
@@ -1100,6 +1238,89 @@
 <script src="js/app-router.js"></script>
 <script src="js/script-mobile-menu.js"></script>
 <script src="js/script-admin-entry.js"></script>
+
+
+<script>
+/* VIBRA HAW: popup chọn mức cân và chuyển sang Gmail giống luồng Jadever JWL */
+function openHawQuotePopup() {
+    const popup = document.getElementById("hawQuotePopup");
+    if (!popup) return;
+    popup.classList.add("active");
+    popup.setAttribute("aria-hidden", "false");
+    document.body.classList.add("haw-modal-open");
+    const select = document.getElementById("hawProductSpec");
+    if (select) {
+        select.setCustomValidity("");
+        select.focus();
+    }
+}
+
+function closeHawQuotePopup() {
+    const popup = document.getElementById("hawQuotePopup");
+    if (!popup) return;
+    popup.classList.remove("active");
+    popup.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("haw-modal-open");
+}
+
+function sendHawQuoteRequest() {
+    const select = document.getElementById("hawProductSpec");
+    if (!select || !select.value) {
+        if (select) {
+            const lang = (document.documentElement.lang || "vi").slice(0, 2);
+            const messages = {
+                vi: "Vui lòng chọn mức cân trước khi tiếp tục.",
+                en: "Please select a capacity before continuing.",
+                zh: "请先选择量程，然后继续。"
+            };
+            select.setCustomValidity(messages[lang] || messages.vi);
+            select.reportValidity();
+            select.addEventListener("change", function clearHawQuoteValidity() {
+                select.setCustomValidity("");
+                select.removeEventListener("change", clearHawQuoteValidity);
+            });
+        }
+        return;
+    }
+
+    const productName = "Cân điện tử Nhật Bản VIBRA HAW";
+    const productSpec = select.value;
+    const subject = "Yêu cầu báo giá: " + productName + " - " + productSpec;
+    const body = [
+        "Kính gửi QTN GLOBAL,",
+        "",
+        "Tôi muốn nhận báo giá sản phẩm: " + productName,
+        "Mức cân lựa chọn: " + productSpec,
+        "",
+        "Vui lòng gửi báo giá và tư vấn thêm cho tôi.",
+        "",
+        "Trang sản phẩm: " + window.location.href,
+        "",
+        "Thông tin khách hàng:",
+        "Họ và tên:",
+        "Số điện thoại:",
+        "Tên công ty:",
+        "",
+        "Xin cảm ơn!"
+    ].join("\\n");
+
+    const gmailUrl =
+        "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=infoqtnglobal@gmail.com" +
+        "&su=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = gmailUrl;
+}
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeHawQuotePopup();
+});
+
+document.addEventListener("click", function (event) {
+    if (event.target && event.target.id === "hawQuotePopup") closeHawQuotePopup();
+});
+</script>
 
 </body>
 </html>
