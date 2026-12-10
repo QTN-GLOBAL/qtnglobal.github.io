@@ -16,9 +16,6 @@
 <link rel="stylesheet" href="css/style-base.css">
 <link rel="stylesheet" href="css/style-home.css">
 <link rel="stylesheet" href="css/style-detail-layout.css">
-<link rel="stylesheet" href="css/style-detail-addcart.css">
-<link rel="stylesheet" href="css/style-detail-buynow.css">
-<link rel="stylesheet" href="css/style-cart.css">
 <link rel="stylesheet" href="css/style-mobile.css">
 <style>
 .p{max-width:1200px;margin:auto;padding:24px 18px 50px;line-height:1.75;color:#333}
@@ -38,9 +35,22 @@
 .thumb.active{border-color:#155e9b}
 .thumb img{display:block;width:100%;height:80px;object-fit:contain}
 .tag{display:inline-block;background:#edf4fa;color:#214f76;padding:5px 10px;border-radius:5px;margin:3px;font-size:13px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-.actions button{padding:12px 18px;border:0;border-radius:6px;color:white;font-weight:bold;cursor:pointer}
-.btn-addcart{background:#155e9b}.btn-buynow{background:#d97706}
+.jwl-quote-actions{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 12px}
+.jwl-btn-quote{width:100%;min-height:48px;padding:12px 20px;border:0;border-radius:7px;background:#174f91;color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:opacity .2s ease}
+.jwl-btn-quote:hover{opacity:.9}
+.jwl-quote-modal{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.jwl-quote-modal.active{display:flex}
+.jwl-quote-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.jwl-quote-dialog{position:relative;z-index:1;width:100%;max-width:480px;padding:26px;border-radius:12px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.2);box-sizing:border-box}
+.jwl-quote-dialog h2{margin:0 36px 10px 0;color:#174f91;font-size:22px}
+.jwl-quote-dialog p{margin:0 0 18px;color:#555}
+.jwl-quote-dialog label{display:block;margin-bottom:8px;font-weight:700}
+.jwl-quote-dialog select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #d1d5db;border-radius:6px;background:#fff;font:inherit;box-sizing:border-box}
+.jwl-quote-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#f1f3f5;color:#333;font-size:22px;cursor:pointer}
+.jwl-quote-modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jwl-quote-modal-actions button{min-height:42px;padding:10px 16px;border:0;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer}
+.jwl-quote-cancel{background:#eef2f6;color:#333}.jwl-quote-confirm{background:#174f91;color:#fff}
+body.jwl-modal-open{overflow:hidden}
 .note{background:#f2f7fb;border-left:4px solid #155e9b;padding:14px;margin-top:18px}
 .table-wrap{overflow-x:auto;margin:16px 0}
 .spec{width:100%;min-width:650px;border-collapse:collapse}
@@ -50,7 +60,7 @@
 .feature{border:1px solid #e0e7ed;border-radius:9px;padding:16px}
 .cta{text-align:center;background:#edf4fa;border-radius:10px;padding:22px;margin-top:30px}
 .cta a{display:inline-block;background:#155e9b;color:white;text-decoration:none;padding:10px 16px;margin:5px;border-radius:5px}
-@media(max-width:768px){.intro{grid-template-columns:1fr;gap:24px}.main-img{height:310px}.thumb img{height:62px}.grid{grid-template-columns:1fr}.actions{flex-direction:column}.actions button{width:100%}}
+@media(max-width:768px){.intro{grid-template-columns:1fr;gap:24px}.main-img{height:310px}.thumb img{height:62px}.grid{grid-template-columns:1fr}.jwl-quote-actions{grid-template-columns:1fr}.jwl-quote-dialog{padding:22px}}
 </style>
 </head>
 <body>
@@ -60,7 +70,7 @@
 <a class="header-action" href="tel:0905913636"><small>HOTLINE</small><strong>0905 913 636</strong></a>
 <a class="header-action" href="tel:0383598603"><small>HỖ TRỢ</small><strong>0383 598 603</strong></a>
 <a class="header-action" href="https://zalo.me/0383598603">Zalo</a>
-<a class="header-cart" href="javascript:void(0)" onclick="openCart()"><span class="header-cart-icon"><i class="fa-solid fa-cart-shopping"></i><b id="cartCount">0</b></span><strong data-page-i18n="cart">Giỏ hàng</strong></a>
+
 </div></div></div>
 <div class="header-info legacy-header-info" aria-hidden="true"><h2 id="headerTitle"></h2><ul id="headerList"></ul></div>
 <nav class="navbar">
@@ -105,9 +115,8 @@
 <li data-page-i18n="bullet4">Cổng giao tiếp RS232 tiêu chuẩn.</li>
 <li data-page-i18n="bullet5">Nguồn AC Adapter hoặc pin sạc; thời gian sử dụng pin khoảng 110 giờ.</li>
 </ul>
-<div class="actions detail-buttons">
-<button class="btn-addcart" type="button" onclick="openAddCartPopup()"><i class="fa fa-cart-shopping"></i> <span data-page-i18n="addCart">Thêm vào giỏ hàng</span></button>
-<button class="btn-buynow" type="button" onclick="openBuyPopup()"><i class="fa fa-bolt"></i> <span data-page-i18n="orderQuote">Mua ngay / Báo giá</span></button>
+<div class="jwl-quote-actions">
+<button class="jwl-btn-quote" type="button" onclick="openOhausQuotePopup()" data-page-i18n="quoteButton">Yêu cầu báo giá</button>
 </div>
 <div class="note"><strong data-page-i18n="consultTitle">Tư vấn lựa chọn cân</strong><p data-page-i18n="consultText">Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.</p><p>Hotline: <a href="tel:0905913636">0905 913 636</a> | <a href="tel:0383598603">0383 598 603</a></p></div>
 </div></section>
@@ -158,34 +167,27 @@
 <a href="tel:0905913636" data-page-i18n="hotline">Hotline 0905 913 636</a><a href="https://zalo.me/0383598603">Zalo 0383 598 603</a><a href="contact.html" data-page-i18n="contactQtn">Liên hệ QTN GLOBAL</a></section>
 </main>
 
-<div id="addCartPopup" class="popup-overlay" style="display:none"><div class="popup-box">
-<button class="popup-close" type="button" onclick="closeAddCart()">✕</button>
-<h2 data-page-i18n="popupAddTitle">Thêm sản phẩm vào giỏ hàng</h2>
-<img id="popupCartImg" src="images/can-dem/rc21p/main.jpg" alt="Ohaus RC21P">
-<h3 id="popupCartName">Cân đếm mẫu Ohaus RC21P</h3>
-<div id="cartSpecList"></div>
-<button class="add-cart-btn" type="button" onclick="addSelectedToCart()" data-page-i18n="confirmAdd">Xác nhận thêm vào giỏ</button>
-</div></div>
-<div id="cartPopup" class="popup-overlay" style="display:none"><div class="popup-box">
-<button class="popup-close" type="button" onclick="closeCart()">✕</button><h2 data-page-i18n="cartTitle">Giỏ hàng</h2><div id="cartList"></div>
-</div></div>
-<div id="buyPopup" class="popup-overlay" style="display:none"><div class="popup-box">
-<button class="popup-close" type="button" onclick="closeBuyPopup()">✕</button><h2 data-page-i18n="buyTitle">Đặt hàng / Yêu cầu báo giá</h2>
-<div class="request-type"><label><input type="radio" name="requestType" value="order" checked> <span data-page-i18n="order">Đặt hàng</span></label> <label><input type="radio" name="requestType" value="quote"> <span data-page-i18n="quote">Yêu cầu báo giá</span></label></div>
-<div class="buy-form-grid">
-<input id="customerName" placeholder="Họ và tên" data-page-i18n-placeholder="customerName">
-<input id="customerPhone" placeholder="Số điện thoại" data-page-i18n-placeholder="customerPhone">
-<input id="customerCompany" placeholder="Tên công ty" data-page-i18n-placeholder="company">
-<input id="customerTax" placeholder="Mã số thuế" data-page-i18n-placeholder="tax">
+<!-- POPUP YÊU CẦU BÁO GIÁ -->
+<div id="ohausQuotePopup" class="jwl-quote-modal" aria-hidden="true">
+  <div class="jwl-quote-backdrop" onclick="closeOhausQuotePopup()"></div>
+  <div class="jwl-quote-dialog" role="dialog" aria-modal="true" aria-labelledby="ohausQuoteTitle">
+    <button type="button" class="jwl-quote-close" onclick="closeOhausQuotePopup()" aria-label="Close">×</button>
+    <h2 id="ohausQuoteTitle" data-page-i18n="quoteTitle">Yêu cầu báo giá</h2>
+    <p data-page-i18n="quoteDescription">Vui lòng chọn mức cân và bước nhảy cần báo giá.</p>
+    <label for="ohausProductSpec" data-page-i18n="quoteCapacityLabel">Mức cân / bước nhảy</label>
+    <select id="ohausProductSpec" required>
+      <option value="" data-page-i18n="quoteSelectPlaceholder">-- Chọn mức cân --</option>
+      <option value="3kg × 0.1g">3kg × 0.1g</option>
+      <option value="6kg × 0.2g">6kg × 0.2g</option>
+      <option value="15kg × 0.5g">15kg × 0.5g</option>
+      <option value="30kg × 1g">30kg × 1g</option>
+    </select>
+    <div class="jwl-quote-modal-actions">
+      <button type="button" class="jwl-quote-cancel" onclick="closeOhausQuotePopup()" data-page-i18n="quoteCancel">Hủy</button>
+      <button type="button" class="jwl-quote-confirm" onclick="sendOhausQuoteRequest()" data-page-i18n="quoteConfirm">Tiếp tục gửi yêu cầu</button>
+    </div>
+  </div>
 </div>
-<div class="buy-address-grid">
-<textarea id="customerInvoice" placeholder="Địa chỉ xuất hóa đơn" data-page-i18n-placeholder="invoiceAddress"></textarea>
-<textarea id="customerAddress" placeholder="Địa chỉ giao hàng" data-page-i18n-placeholder="deliveryAddress"></textarea>
-</div>
-<div class="buy-product-info"><img id="buyProductImg" src="images/can-dem/rc21p/main.jpg" alt="Ohaus RC21P"><h3 id="buyProductName">Cân đếm mẫu Ohaus RC21P</h3></div>
-<div id="buyCapacityList"></div>
-<div class="buy-buttons"><button class="zalo-btn" type="button" onclick="sendOrderZalo()" data-page-i18n="sendZalo">Gửi yêu cầu qua Zalo</button><button class="mess-btn" type="button" onclick="sendOrderMessenger()" data-page-i18n="sendMessenger">Gửi yêu cầu qua Messenger</button></div>
-</div></div>
 
 <footer id="contactSection" class="footer"><div class="footer-container">
 <div class="footer-column footer-company"><div class="footer-logo"><img src="images/logo.png" alt="QTN GLOBAL"><div class="footer-brand"><h2>QTN GLOBAL</h2><span data-page-i18n="slogan">Chính xác trong từng giá trị</span></div></div><p data-page-i18n="footerDesc">Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.</p></div>
@@ -216,7 +218,7 @@
       business: "measure",
       id: 8,
       name: "Cân đếm mẫu Ohaus RC21P",
-      slug: "can-dem-mau-ohaus-rc21p.html",
+      slug: "can-dem-mau-ohaus-rc21p",
       category: "can-dem",
       folder: "rc21p",
       brand: "Ohaus",
@@ -253,59 +255,59 @@
 <script src="js/news-data.js"></script><script src="js/news-i18n.js"></script>
 <script src="js/script-i18n.js"></script><script src="js/script-base.js"></script><script src="js/search-system.js"></script>
 <script src="js/script-init-new.js"></script><script src="js/script-home.js"></script><script src="js/script-news.js"></script>
-<script src="js/script-cart.js"></script><script src="js/script-detail.js"></script><script src="js/script-detail-addcart.js"></script><script src="js/script-detail-buynow.js"></script>
+<script src="js/script-detail.js"></script>
 <script src="js/i18n-sync-tool.js"></script><script src="js/slider-hero.js"></script><script src="js/slider-brand.js"></script><script src="js/slider-best-seller.js"></script><script src="js/app-router.js"></script><script src="js/script-mobile-menu.js"></script><script src="js/script-admin-entry.js"></script>
 
 <script>
 (function(){
 const translations={
 vi:{
-cart:"Giỏ hàng",home:"Trang chủ",products:"Sản phẩm",platformScale:"Cân bàn điện tử",countingScale:"Cân đếm điện tử",hangingScale:"Cân treo",about:"Giới thiệu",news:"Tin tức",contact:"Liên hệ",search:"Tìm kiếm sản phẩm...",crumbProduct:"Cân đếm mẫu Ohaus RC21P",
+home:"Trang chủ",products:"Sản phẩm",platformScale:"Cân bàn điện tử",countingScale:"Cân đếm điện tử",hangingScale:"Cân treo",about:"Giới thiệu",news:"Tin tức",contact:"Liên hệ",search:"Tìm kiếm sản phẩm...",crumbProduct:"Cân đếm mẫu Ohaus RC21P",
 title:"Cân đếm mẫu Ohaus RC21P Mỹ chính hãng",
 introText:"Cân đếm mẫu Ohaus RC21P thuộc dòng Ranger Count 2000 của Ohaus, thiết kế chắc chắn, tốc độ xử lý nhanh, độ chính xác cao, phù hợp kiểm đếm linh kiện, kho vận, sản xuất và kiểm kê hàng hóa.",
 productName:"Cân đếm mẫu Ohaus RC21P",brand:"Thương hiệu: Ohaus",origin:"Xuất xứ: Mỹ",category:"Cân đếm điện tử",
 summary:"Ohaus RC21P hỗ trợ hiển thị trọng lượng, trọng lượng mẫu và số lượng đếm trên màn hình LCD 3 cửa sổ. Sản phẩm thuộc dòng Ranger Count 2000.",
 bullet1:"Mức cân: 3kg, 6kg, 15kg và 30kg.",bullet2:"Màn hình LCD 3 cửa sổ, đèn nền trắng.",bullet3:"Có chức năng cân, đếm số lượng, kiểm tra trọng lượng và cộng dồn.",bullet4:"Cổng giao tiếp RS232 tiêu chuẩn.",bullet5:"Nguồn AC Adapter hoặc pin sạc; thời gian sử dụng pin khoảng 110 giờ.",
-addCart:"Thêm vào giỏ hàng",orderQuote:"Mua ngay / Báo giá",consultTitle:"Tư vấn lựa chọn cân",consultText:"Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.",
+quoteButton:"Yêu cầu báo giá",quoteTitle:"Yêu cầu báo giá",quoteDescription:"Vui lòng chọn mức cân và bước nhảy cần báo giá.",quoteCapacityLabel:"Mức cân / bước nhảy",quoteSelectPlaceholder:"-- Chọn mức cân --",quoteCancel:"Hủy",quoteConfirm:"Tiếp tục gửi yêu cầu",quoteRequired:"Vui lòng chọn mức cân.",consultTitle:"Tư vấn lựa chọn cân",consultText:"Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.",
 specTitle:"Thông số kỹ thuật cân đếm mẫu Ohaus RC21P",capacity:"Mức cân",readability:"Bước nhảy",panSize:"Đĩa cân inox",dimension:"Kích thước cân",units:"Đơn vị cân",
 internalResolution:"Độ phân giải nội",accuracy:"Tiêu chuẩn chính xác",accuracyValue:"Cấp III theo OIML",stabilization:"Thời gian ổn định",stabilizationValue:"Khoảng 1 giây",display:"Màn hình",displayValue:"LCD 3 cửa sổ, đèn nền trắng",displayInfo:"Thông tin hiển thị",displayInfoValue:"Trọng lượng / trọng lượng mẫu / số lượng đếm",checkLight:"Đèn kiểm tra trọng lượng",checkLightValue:"LED 3 màu",housing:"Vỏ cân",housingValue:"Nhựa ABS công nghiệp",functions:"Chức năng",functionsValue:"Cân trọng lượng, đếm số lượng, kiểm tra trọng lượng, cộng dồn",sampling:"Lấy mẫu đếm",samplingValue:"Tự động tối ưu hóa lấy mẫu đếm",interface:"Cổng giao tiếp",power:"Nguồn điện",powerValue:"AC Adapter hoặc pin sạc",battery:"Thời gian sử dụng pin",batteryValue:"Khoảng 110 giờ",temperature:"Nhiệt độ làm việc",dust:"Đặc điểm",dustValue:"Thiết kế chống bụi phù hợp môi trường công nghiệp",
 featureTitle:"Đặc điểm nổi bật của cân đếm mẫu Ohaus RC21P",feature1Title:"Hiển thị 3 cửa sổ LCD",feature1Text:"Hiển thị trọng lượng, trọng lượng mẫu và số lượng đếm trên cùng thiết bị.",feature2Title:"Nhiều mức cân lựa chọn",feature2Text:"Có các mức cân 3kg, 6kg, 15kg và 30kg với bước nhảy tương ứng.",feature3Title:"Hỗ trợ kiểm tra trọng lượng",feature3Text:"Tích hợp chức năng kiểm tra trọng lượng và đèn LED 3 màu.",feature4Title:"Pin sử dụng khoảng 110 giờ",feature4Text:"Có thể sử dụng nguồn AC Adapter hoặc pin sạc theo thông tin sản phẩm.",
 applicationTitle:"Ứng dụng của cân đếm mẫu Ohaus RC21P",applicationIntro:"Cân phù hợp cho các công việc cân và kiểm đếm hàng hóa trong môi trường sản xuất, kho vận và kiểm kê.",application1:"Cân đếm linh kiện và chi tiết sản xuất.",application2:"Kiểm đếm hàng hóa trong kho vận.",application3:"Kiểm tra trọng lượng theo yêu cầu.",application4:"Hỗ trợ kiểm kê số lượng sản phẩm.",
 chooseTitle:"Kinh nghiệm lựa chọn cân đếm Ohaus RC21P",choose1:"<b>Mức cân tối đa:</b> chọn tải trọng phù hợp với sản phẩm.",choose2:"<b>Bước nhảy:</b> đối chiếu với yêu cầu cân thực tế.",choose3:"<b>Chức năng đếm:</b> xác định loại sản phẩm cần kiểm đếm.",choose4:"<b>Nguồn điện:</b> cân nhắc điều kiện sử dụng nguồn AC hoặc pin sạc.",note:"Lưu ý: Bước nhảy hiển thị không đồng nghĩa với sai số đo thực tế. Khả năng đếm còn phụ thuộc độ đồng đều sản phẩm, cách lấy mẫu và điều kiện sử dụng.",
 ctaTitle:"Tư vấn và báo giá cân đếm mẫu Ohaus RC21P",ctaText:"Liên hệ QTN GLOBAL để được tư vấn sản phẩm và lựa chọn mức cân phù hợp.",hotline:"Hotline 0905 913 636",contactQtn:"Liên hệ QTN GLOBAL",
-popupAddTitle:"Thêm sản phẩm vào giỏ hàng",confirmAdd:"Xác nhận thêm vào giỏ",cartTitle:"Giỏ hàng",buyTitle:"Đặt hàng / Yêu cầu báo giá",order:"Đặt hàng",quote:"Yêu cầu báo giá",customerName:"Họ và tên",customerPhone:"Số điện thoại",company:"Tên công ty",tax:"Mã số thuế",invoiceAddress:"Địa chỉ xuất hóa đơn",deliveryAddress:"Địa chỉ giao hàng",sendZalo:"Gửi yêu cầu qua Zalo",sendMessenger:"Gửi yêu cầu qua Messenger",slogan:"Chính xác trong từng giá trị",footerDesc:"Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.",categories:"Danh mục",connect:"Kết nối"
+slogan:"Chính xác trong từng giá trị",footerDesc:"Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.",categories:"Danh mục",connect:"Kết nối"
 },
 en:{
-cart:"Cart",home:"Home",products:"Products",platformScale:"Platform Scales",countingScale:"Counting Scales",hangingScale:"Crane Scales",about:"About us",news:"News",contact:"Contact",search:"Search products...",crumbProduct:"Ohaus RC21P Sample Counting Scale",
+home:"Home",products:"Products",platformScale:"Platform Scales",countingScale:"Counting Scales",hangingScale:"Crane Scales",about:"About us",news:"News",contact:"Contact",search:"Search products...",crumbProduct:"Ohaus RC21P Sample Counting Scale",
 title:"Ohaus RC21P Sample Counting Scale – Made in USA",
 introText:"The Ohaus RC21P sample counting scale belongs to the Ohaus Ranger Count 2000 series. It features a robust design, fast processing and high accuracy for parts counting, warehousing, production and inventory work.",
 productName:"Ohaus RC21P Sample Counting Scale",brand:"Brand: Ohaus",origin:"Origin: USA",category:"Counting Scale",
 summary:"The Ohaus RC21P displays weight, average piece weight and piece count on a three-window LCD. It is part of the Ranger Count 2000 series.",
 bullet1:"Capacities: 3kg, 6kg, 15kg and 30kg.",bullet2:"Three-window LCD with white backlight.",bullet3:"Functions include weighing, parts counting, checkweighing and accumulation.",bullet4:"Standard RS232 interface.",bullet5:"AC adapter or rechargeable battery; battery life approximately 110 hours.",
-addCart:"Add to Cart",orderQuote:"Order Now / Request a Quote",consultTitle:"Scale Selection Assistance",consultText:"Contact QTN GLOBAL for advice on the suitable capacity and readability.",
+quoteButton:"Request a Quote",quoteTitle:"Request a Quote",quoteDescription:"Please select the capacity and readability you would like a quote for.",quoteCapacityLabel:"Capacity / readability",quoteSelectPlaceholder:"-- Select capacity --",quoteCancel:"Cancel",quoteConfirm:"Continue to Email",quoteRequired:"Please select a capacity.",consultTitle:"Scale Selection Assistance",consultText:"Contact QTN GLOBAL for advice on the suitable capacity and readability.",
 specTitle:"Ohaus RC21P Technical Specifications",capacity:"Capacity",readability:"Readability",panSize:"Stainless Steel Pan",dimension:"Scale Dimensions",units:"Weighing Units",
 internalResolution:"Internal Resolution",accuracy:"Accuracy Class",accuracyValue:"OIML Class III",stabilization:"Stabilization Time",stabilizationValue:"Approximately 1 second",display:"Display",displayValue:"Three-window LCD with white backlight",displayInfo:"Display Information",displayInfoValue:"Weight / average piece weight / piece count",checkLight:"Checkweighing Indicator",checkLightValue:"Three-color LED",housing:"Housing",housingValue:"Industrial ABS plastic",functions:"Functions",functionsValue:"Weighing, parts counting, checkweighing and accumulation",sampling:"Counting Sampling",samplingValue:"Automatic counting sample optimization",interface:"Interface",power:"Power Supply",powerValue:"AC adapter or rechargeable battery",battery:"Battery Life",batteryValue:"Approximately 110 hours",temperature:"Operating Temperature",dust:"Features",dustValue:"Dust-resistant design for industrial environments",
 featureTitle:"Key Features of the Ohaus RC21P",feature1Title:"Three-window LCD display",feature1Text:"Displays weight, average piece weight and piece count on one device.",feature2Title:"Multiple capacity options",feature2Text:"Available in 3kg, 6kg, 15kg and 30kg capacities with corresponding readability.",feature3Title:"Checkweighing support",feature3Text:"Includes a checkweighing function and a three-color LED indicator.",feature4Title:"Approximately 110-hour battery life",feature4Text:"Can operate with an AC adapter or rechargeable battery, according to the product specifications.",
 applicationTitle:"Applications of the Ohaus RC21P",applicationIntro:"Suitable for weighing and counting goods in production, warehousing and inventory environments.",application1:"Counting components and production parts.",application2:"Counting goods in warehouses and logistics.",application3:"Checking weight against requirements.",application4:"Supporting product quantity inventory.",
 chooseTitle:"How to Choose the Ohaus RC21P",choose1:"<b>Maximum capacity:</b> select a capacity suitable for the items being weighed.",choose2:"<b>Readability:</b> compare it with the requirements of your weighing task.",choose3:"<b>Counting function:</b> identify the type of items to be counted.",choose4:"<b>Power supply:</b> consider whether AC power or rechargeable battery operation suits your workplace.",note:"Note: Displayed readability is not the same as actual measurement error. Counting performance also depends on item uniformity, sampling method and operating conditions.",
 ctaTitle:"Ohaus RC21P Consultation and Quotation",ctaText:"Contact QTN GLOBAL for product advice and help selecting a suitable capacity.",hotline:"Hotline 0905 913 636",contactQtn:"Contact QTN GLOBAL",
-popupAddTitle:"Add Product to Cart",confirmAdd:"Confirm Add to Cart",cartTitle:"Shopping Cart",buyTitle:"Order / Request a Quote",order:"Place an Order",quote:"Request a Quote",customerName:"Full Name",customerPhone:"Phone Number",company:"Company Name",tax:"Tax Code",invoiceAddress:"Invoice Address",deliveryAddress:"Delivery Address",sendZalo:"Send Request via Zalo",sendMessenger:"Send Request via Messenger",slogan:"Precision in Every Value",footerDesc:"Supplier of electronic scales, weighing indicators, load cells, measuring equipment and industrial weighing solutions.",categories:"Categories",connect:"Connect"
+slogan:"Precision in Every Value",footerDesc:"Supplier of electronic scales, weighing indicators, load cells, measuring equipment and industrial weighing solutions.",categories:"Categories",connect:"Connect"
 },
 zh:{
-cart:"购物车",home:"首页",products:"产品",platformScale:"台秤",countingScale:"计数秤",hangingScale:"吊秤",about:"关于我们",news:"新闻资讯",contact:"联系我们",search:"搜索产品...",crumbProduct:"Ohaus RC21P 计数秤",
+home:"首页",products:"产品",platformScale:"台秤",countingScale:"计数秤",hangingScale:"吊秤",about:"关于我们",news:"新闻资讯",contact:"联系我们",search:"搜索产品...",crumbProduct:"Ohaus RC21P 计数秤",
 title:"美国 Ohaus RC21P 样品计数秤",
 introText:"Ohaus RC21P 样品计数秤属于 Ohaus Ranger Count 2000 系列，结构坚固、处理速度快、精度高，适用于零件计数、仓储、生产和库存盘点。",
 productName:"Ohaus RC21P 样品计数秤",brand:"品牌：Ohaus",origin:"产地：美国",category:"电子计数秤",
 summary:"Ohaus RC21P 通过三窗口 LCD 显示重量、单件重量和计数结果，属于 Ranger Count 2000 系列。",
 bullet1:"称量范围：3kg、6kg、15kg 和 30kg。",bullet2:"三窗口 LCD 显示屏，白色背光。",bullet3:"具备称重、计数、检重和累加功能。",bullet4:"标准 RS232 通讯接口。",bullet5:"AC 适配器或充电电池供电；电池续航约 110 小时。",
-addCart:"加入购物车",orderQuote:"立即订购 / 询价",consultTitle:"称重设备选型咨询",consultText:"联系 QTN GLOBAL，获取合适量程和分度值的选型建议。",
+quoteButton:"申请报价",quoteTitle:"申请报价",quoteDescription:"请选择需要报价的量程和分度值。",quoteCapacityLabel:"量程 / 分度值",quoteSelectPlaceholder:"-- 请选择量程 --",quoteCancel:"取消",quoteConfirm:"继续发送请求",quoteRequired:"请选择量程。",consultTitle:"称重设备选型咨询",consultText:"联系 QTN GLOBAL，获取合适量程和分度值的选型建议。",
 specTitle:"Ohaus RC21P 技术参数",capacity:"量程",readability:"分度值",panSize:"不锈钢秤盘",dimension:"秤体尺寸",units:"称量单位",
 internalResolution:"内部分辨率",accuracy:"准确度等级",accuracyValue:"OIML III 级",stabilization:"稳定时间",stabilizationValue:"约 1 秒",display:"显示屏",displayValue:"三窗口 LCD，白色背光",displayInfo:"显示内容",displayInfoValue:"重量 / 单件重量 / 计数结果",checkLight:"检重指示灯",checkLightValue:"三色 LED",housing:"外壳",housingValue:"工业 ABS 塑料",functions:"功能",functionsValue:"称重、计数、检重和累加",sampling:"计数取样",samplingValue:"自动优化计数取样",interface:"通讯接口",power:"电源",powerValue:"AC 适配器或充电电池",battery:"电池续航时间",batteryValue:"约 110 小时",temperature:"工作温度",dust:"特点",dustValue:"防尘设计，适用于工业环境",
 featureTitle:"Ohaus RC21P 主要特点",feature1Title:"三窗口 LCD 显示",feature1Text:"在同一设备上显示重量、单件重量和计数结果。",feature2Title:"多种量程可选",feature2Text:"提供 3kg、6kg、15kg 和 30kg 量程及相应分度值。",feature3Title:"支持检重功能",feature3Text:"配备检重功能和三色 LED 指示灯。",feature4Title:"电池续航约 110 小时",feature4Text:"可根据产品配置使用 AC 适配器或充电电池。",
 applicationTitle:"Ohaus RC21P 应用领域",applicationIntro:"适用于生产、仓储和库存管理环境中的称重与计数工作。",application1:"零部件及生产配件计数。",application2:"仓储物流货物清点。",application3:"按要求进行重量检查。",application4:"辅助产品数量盘点。",
 chooseTitle:"Ohaus RC21P 选型建议",choose1:"<b>最大量程：</b>根据待称物品选择合适量程。",choose2:"<b>分度值：</b>结合实际称重需求进行选择。",choose3:"<b>计数功能：</b>确认需要计数的产品类型。",choose4:"<b>供电方式：</b>根据工作环境考虑 AC 电源或充电电池。",note:"注意：显示分度值不等同于实际测量误差。计数效果还取决于产品的一致性、取样方法和使用条件。",
 ctaTitle:"Ohaus RC21P 产品咨询与报价",ctaText:"联系 QTN GLOBAL，获取产品咨询并选择合适的量程。",hotline:"热线 0905 913 636",contactQtn:"联系 QTN GLOBAL",
-popupAddTitle:"将产品加入购物车",confirmAdd:"确认加入购物车",cartTitle:"购物车",buyTitle:"订购 / 询价",order:"订购",quote:"申请报价",customerName:"姓名",customerPhone:"电话号码",company:"公司名称",tax:"税号",invoiceAddress:"发票地址",deliveryAddress:"收货地址",sendZalo:"通过 Zalo 发送请求",sendMessenger:"通过 Messenger 发送请求",slogan:"精准成就价值",footerDesc:"专业供应电子秤、称重仪表、称重传感器、测量设备及工业称重解决方案。",categories:"产品分类",connect:"关注我们"
+slogan:"精准成就价值",footerDesc:"专业供应电子秤、称重仪表、称重传感器、测量设备及工业称重解决方案。",categories:"产品分类",connect:"关注我们"
 }
 };
 function applyLanguage(lang){
@@ -365,5 +367,60 @@ function initOhausSlider(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initOhausSlider);else initOhausSlider();
 })();
 </script>
+
+<script>
+function openOhausQuotePopup(){
+  const popup=document.getElementById("ohausQuotePopup");
+  if(!popup)return;
+  popup.classList.add("active");
+  popup.setAttribute("aria-hidden","false");
+  document.body.classList.add("jwl-modal-open");
+  const select=document.getElementById("ohausProductSpec");
+  if(select)select.focus();
+}
+function closeOhausQuotePopup(){
+  const popup=document.getElementById("ohausQuotePopup");
+  if(!popup)return;
+  popup.classList.remove("active");
+  popup.setAttribute("aria-hidden","true");
+  document.body.classList.remove("jwl-modal-open");
+}
+function sendOhausQuoteRequest(){
+  const select=document.getElementById("ohausProductSpec");
+  const lang=(document.documentElement.lang||"vi").slice(0,2);
+  const messages={vi:"Vui lòng chọn mức cân.",en:"Please select a capacity.",zh:"请选择量程。"};
+  if(!select||!select.value){
+    if(select){select.setCustomValidity(messages[lang]||messages.vi);select.reportValidity();select.addEventListener("change",function clearValidity(){select.setCustomValidity("");select.removeEventListener("change",clearValidity);});}
+    return;
+  }
+  const productName="Cân đếm mẫu Ohaus RC21P";
+  const productSpec=select.value;
+  const subject="Yêu cầu báo giá: "+productName+" - "+productSpec;
+  const body=[
+    "Kính gửi QTN GLOBAL,",
+    "",
+    "Tôi muốn nhận báo giá sản phẩm: "+productName,
+    "Mức cân lựa chọn: "+productSpec,
+    "",
+    "Vui lòng gửi báo giá và tư vấn thêm cho tôi.",
+    "",
+    "Trang sản phẩm: "+window.location.href,
+    "",
+    "Thông tin khách hàng:",
+    "Họ và tên:",
+    "Số điện thoại:",
+    "Tên công ty:",
+    "",
+    "Xin cảm ơn!"
+  ].join("\n");
+  const gmailUrl="https://mail.google.com/mail/?view=cm&fs=1"+
+    "&to=inforqtn@gmail.com"+
+    "&su="+encodeURIComponent(subject)+
+    "&body="+encodeURIComponent(body);
+  window.location.href=gmailUrl;
+}
+document.addEventListener("keydown",function(event){if(event.key==="Escape")closeOhausQuotePopup();});
+</script>
+
 </body>
 </html>
