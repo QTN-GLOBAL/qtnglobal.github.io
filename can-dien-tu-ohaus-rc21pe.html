@@ -54,18 +54,16 @@
 .rc-field{display:grid;gap:6px;margin:12px 0;font-size:14px;font-weight:600}
 .rc-field input,.rc-field textarea,.rc-field select{width:100%;box-sizing:border-box;border:1px solid #cfd4dc;border-radius:7px;padding:11px;font:inherit;font-weight:400}
 .rc-field textarea{min-height:80px;resize:vertical}
-.rc-capacity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 16px}
-.rc-capacity label{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #e1e5ea;border-radius:7px;cursor:pointer;font-size:14px}
-.rc-capacity label:has(input:checked){border-color:#087f5b;background:#f0fdf7}
 .rc-required{color:#dc2626}
 .rc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .rc-actions button{border:0;border-radius:7px;padding:12px 16px;font-weight:700;cursor:pointer}
-.rc-email{background:#087f5b;color:#fff}.rc-zalo{background:#0877e8;color:#fff}.rc-cancel{background:#e5e7eb;color:#222}
+.rc-email{background:#087f5b;color:#fff}.rc-cancel{background:#e5e7eb;color:#222}
 .rc-note{font-size:12px;color:#666;line-height:1.5;margin:12px 0 0}
-.rc-status{font-size:13px;color:#087f5b;margin-top:10px;min-height:18px}
-.rc-invalid{border:2px solid #dc2626!important}
+.rc-status{font-size:13px;color:#dc2626;margin-top:10px;min-height:18px}
+.rc-field select{background:#fff}
+
 @media(max-width:768px){.jwl-intro{grid-template-columns:1fr;gap:18px}.jwl-seo{padding:18px 12px 36px}.jwl-seo .spec-table th,.jwl-seo .spec-table td{padding:9px;font-size:14px}}
-@media(max-width:520px){.rc-modal{padding:16px}.rc-modal-head h2{font-size:19px}.rc-capacity{grid-template-columns:1fr}.rc-actions button{width:100%}}
+@media(max-width:520px){.rc-modal{padding:16px}.rc-modal-head h2{font-size:19px}.rc-actions button{width:100%}}
 </style>
 </head>
 <body>
@@ -108,7 +106,7 @@
       <a href="news.html"><i class="fas fa-newspaper"></i><span data-i18n="news">Tin tức</span></a>
       <a href="#" onclick="goContact();return false;"><i class="fas fa-phone"></i><span data-i18n="contact">Liên hệ</span></a>
       <div class="search-box"><input id="searchInput" type="text" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Tìm kiếm sản phẩm..."><button type="button" onclick="runSearch()" aria-label="Tìm kiếm" data-i18n-aria-label="search"><i class="fas fa-search"></i></button></div>
-      <div class="language-switcher"><select id="languageSelect" aria-label="Select language" data-i18n-aria-label="selectLanguage"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option></select></div>
+      <div class="language-switcher"><select id="languageSelect" aria-label="Select language" data-i18n-aria-label="selectLanguage"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="zh">🇨🇳 中文</option></select></div>
     </div>
     <div class="menu-overlay" id="menuOverlay"></div>
   </nav>
@@ -180,44 +178,41 @@
  <div class="footer-container">
   <div class="footer-column footer-company">
    <div class="footer-logo"><img src="images/logo.png" alt="QTN GLOBAL"><div class="footer-brand"><h2>QTN GLOBAL</h2><span data-i18n="footerSlogan">Chính xác trong từng giá trị</span></div></div>
-   <p>Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.</p>
+   <p data-ohaus-i18n="footerDescription">Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.</p>
    <p><i class="fas fa-map-marker-alt"></i> <span data-i18n="addressText"></span></p>
   </div>
-  <div class="footer-column"><h3>Liên hệ</h3>
+  <div class="footer-column"><h3 data-ohaus-i18n="footerContact">Liên hệ</h3>
    <p><i class="fas fa-phone"></i> <a href="tel:0905913636">0905 913 636</a></p>
    <p><i class="fas fa-headset"></i> <a href="tel:0383598603">0383 598 603</a></p>
    <p><i class="fas fa-envelope"></i> <a href="mailto:inforqtn@gmail.com">inforqtn@gmail.com</a></p>
    <p><i class="fas fa-globe"></i> <a href="https://qtn-global.com" target="_blank" rel="noopener noreferrer">qtn-global.com</a></p>
   </div>
-  <div class="footer-column"><h3>Danh mục</h3><div class="footer-menu"><a href="index.html" data-i18n="home">Trang chủ</a><a href="about.html" data-i18n="about">Giới thiệu</a><a href="news.html" data-i18n="news">Tin tức</a><a href="contact.html" data-i18n="contact">Liên hệ</a></div></div>
-  <div class="footer-column"><h3>Kết nối</h3><div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i><span>Facebook</span></a><a href="https://zalo.me/0383598603" target="_blank" rel="noopener noreferrer"><i class="fas fa-comment-dots"></i><span>Zalo</span></a><a href="mailto:inforqtn@gmail.com"><i class="fas fa-envelope"></i><span>Email</span></a></div></div>
+  <div class="footer-column"><h3 data-ohaus-i18n="footerCategories">Danh mục</h3><div class="footer-menu"><a href="index.html" data-i18n="home">Trang chủ</a><a href="about.html" data-i18n="about">Giới thiệu</a><a href="news.html" data-i18n="news">Tin tức</a><a href="contact.html" data-i18n="contact">Liên hệ</a></div></div>
+  <div class="footer-column"><h3 data-ohaus-i18n="footerConnect">Kết nối</h3><div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i><span>Facebook</span></a><a href="https://zalo.me/0383598603" target="_blank" rel="noopener noreferrer"><i class="fas fa-comment-dots"></i><span>Zalo</span></a><a href="mailto:inforqtn@gmail.com"><i class="fas fa-envelope"></i><span>Email</span></a></div></div>
  </div>
  <div class="footer-bottom" id="admin-entry">© 2026 QTN GLOBAL. All Rights Reserved.</div>
 </footer>
 
 <!-- POPUP YÊU CẦU BÁO GIÁ -->
-<div id="rcQuotePopup" class="rc-overlay" role="dialog" aria-modal="true" aria-labelledby="rcQuoteTitle">
+<div id="rcQuotePopup" class="rc-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="rcQuoteTitle">
  <div class="rc-modal">
-  <div class="rc-modal-head"><h2 id="rcQuoteTitle" data-ohaus-i18n="popupTitle">Yêu cầu báo giá Ohaus RC21PE</h2><button type="button" class="rc-close" onclick="closeRcQuote()" aria-label="Close">&times;</button></div>
-  <div class="rc-product"><img src="images/can-ban/rc21pe/1.jpg" alt="Ohaus RC21PE"><strong>Cân điện tử Ohaus RC21PE – Ranger Count 2000</strong></div>
-  <div><strong data-ohaus-i18n="selectCapacity">Chọn mức cân cần báo giá</strong><span class="rc-required"> *</span></div>
-  <div class="rc-capacity">
-   <label><input type="radio" name="rcCapacity" value="3kg × 0.1g"> 3kg × 0.1g</label>
-   <label><input type="radio" name="rcCapacity" value="6kg × 0.2g"> 6kg × 0.2g</label>
-   <label><input type="radio" name="rcCapacity" value="15kg × 0.5g"> 15kg × 0.5g</label>
-   <label><input type="radio" name="rcCapacity" value="30kg × 1g"> 30kg × 1g</label>
-  </div>
-  <label class="rc-field"><span data-ohaus-i18n="customerNameLabel">Họ và tên</span> <span class="rc-required">*</span><input id="rcCustomerName" type="text" autocomplete="name" placeholder="Nhập họ và tên" data-ohaus-placeholder="customerNamePlaceholder"></label>
-  <label class="rc-field"><span data-ohaus-i18n="customerPhoneLabel">Số điện thoại</span> <span class="rc-required">*</span><input id="rcCustomerPhone" type="tel" autocomplete="tel" placeholder="Nhập số điện thoại" data-ohaus-placeholder="customerPhonePlaceholder"></label>
-  <label class="rc-field"><span data-ohaus-i18n="companyLabel">Công ty (nếu có)</span><input id="rcCustomerCompany" type="text" autocomplete="organization" placeholder="Tên công ty"></label>
-  <label class="rc-field"><span data-ohaus-i18n="messageLabel">Nội dung cần tư vấn</span><textarea id="rcCustomerMessage" placeholder="Số lượng, mục đích sử dụng hoặc yêu cầu khác..."></textarea></label>
+  <div class="rc-modal-head"><h2 id="rcQuoteTitle" data-ohaus-i18n="popupTitle">Yêu cầu báo giá Ohaus RC21PE</h2><button type="button" class="rc-close" onclick="closeRcQuote()" aria-label="Close" data-ohaus-i18n-aria-label="close">&times;</button></div>
+  <div class="rc-product"><img src="images/can-ban/rc21pe/1.jpg" alt="Ohaus RC21PE"><strong data-ohaus-i18n="popupProduct">Cân điện tử Ohaus RC21PE – Ranger Count 2000</strong></div>
+  <label class="rc-field" for="rcProductSpec"><span data-ohaus-i18n="selectCapacity">Chọn mức cân cần báo giá</span><span class="rc-required"> *</span>
+   <select id="rcProductSpec" required>
+    <option value="" data-ohaus-i18n="selectPlaceholder">-- Chọn mức cân --</option>
+    <option value="3kg × 0.1g">3kg × 0.1g</option>
+    <option value="6kg × 0.2g">6kg × 0.2g</option>
+    <option value="15kg × 0.5g">15kg × 0.5g</option>
+    <option value="30kg × 1g">30kg × 1g</option>
+   </select>
+  </label>
   <div class="rc-actions">
-   <button type="button" class="rc-zalo" onclick="sendRcQuoteZalo()" data-ohaus-i18n="sendZalo">Gửi yêu cầu qua Zalo</button>
-   <button type="button" class="rc-email" onclick="sendRcQuoteEmail()" data-ohaus-i18n="sendEmail">Gửi yêu cầu qua Email</button>
+   <button type="button" class="rc-email" onclick="sendRcQuoteEmail()" data-ohaus-i18n="sendEmail">Tiếp tục gửi yêu cầu</button>
    <button type="button" class="rc-cancel" onclick="closeRcQuote()" data-ohaus-i18n="close">Đóng</button>
   </div>
-  <p class="rc-note" data-ohaus-i18n="popupNote">Khi chọn Zalo, nội dung yêu cầu sẽ được sao chép. Bạn chỉ cần dán vào khung trò chuyện để gửi. Khi bấm Tiếp tục gửi yêu cầu, Gmail sẽ mở thư mới với nội dung báo giá đã điền sẵn.</p>
-  <div id="rcQuoteStatus" class="rc-status" aria-live="polite"></div>
+  <p class="rc-note" data-ohaus-i18n="popupNote">Chọn mức cân cần báo giá, sau đó bấm “Tiếp tục gửi yêu cầu”. Gmail sẽ mở thư mới với nội dung đã điền sẵn để bạn kiểm tra và gửi.</p>
+  <p id="rcQuoteStatus" class="rc-status" aria-live="polite"></p>
  </div>
 </div>
 
@@ -262,7 +257,7 @@ featureTitle:"3. Đặc điểm của cân điện tử Ohaus RC21PE",feature1Ti
 applicationTitle:"4. Ứng dụng của cân điện tử Ohaus RC21PE",applicationIntro:"Dựa trên mô tả sản phẩm và các chức năng được cung cấp, cân phù hợp để cân nhắc sử dụng trong:",application1:"Cân đếm linh kiện và vật phẩm.",application2:"Kho vận và kiểm kê hàng hóa.",application3:"Cân và kiểm tra trọng lượng trong sản xuất.",application4:"Công việc cần hiển thị trọng lượng mẫu và số lượng đếm.",
 chooseTitle:"5. Cách lựa chọn mức cân Ohaus RC21PE",choose1:"Xác định khối lượng lớn nhất của hàng hóa cần cân.",choose2:"Đối chiếu bước nhảy của từng mức cân với yêu cầu thực tế.",choose3:"Xác định nhu cầu sử dụng chức năng cân đếm hoặc kiểm tra trọng lượng.",choose4:"Xác nhận nguồn điện và nhu cầu sử dụng pin trước khi đặt hàng.",
 qtnTitle:"6. Tìm hiểu cân điện tử Ohaus tại QTN GLOBAL",qtnText:"QTN GLOBAL cung cấp thông tin để khách hàng tìm hiểu thông số và lựa chọn cân theo nhu cầu sử dụng. Vui lòng xác nhận mức cân và yêu cầu sử dụng trước khi đặt hàng.",viewAll:"Xem sản phẩm cân điện tử Ohaus",contact:"Liên hệ QTN GLOBAL",
-popupTitle:"Yêu cầu báo giá Ohaus RC21PE",selectCapacity:"Chọn mức cân cần báo giá",customerNameLabel:"Họ và tên",customerPhoneLabel:"Số điện thoại",companyLabel:"Công ty (nếu có)",messageLabel:"Nội dung cần tư vấn",sendZalo:"Gửi yêu cầu qua Zalo",sendEmail:"Tiếp tục gửi yêu cầu",close:"Đóng",popupNote:"Khi chọn Zalo, nội dung yêu cầu sẽ được sao chép. Bạn chỉ cần dán vào khung trò chuyện để gửi. Khi bấm Tiếp tục gửi yêu cầu, Gmail sẽ mở thư mới với nội dung báo giá đã điền sẵn.",customerNamePlaceholder:"Nhập họ và tên",customerPhonePlaceholder:"Nhập số điện thoại",requiredError:"Vui lòng chọn mức cân, nhập họ tên và số điện thoại.",copySuccess:"Đã sao chép nội dung. Hãy dán vào cuộc trò chuyện Zalo để gửi."
+popupTitle:"Yêu cầu báo giá Ohaus RC21PE",selectCapacity:"Chọn mức cân cần báo giá",customerNameLabel:"Họ và tên",customerPhoneLabel:"Số điện thoại",companyLabel:"Công ty (nếu có)",messageLabel:"Nội dung cần tư vấn",sendZalo:"Gửi yêu cầu qua Zalo",sendEmail:"Tiếp tục gửi yêu cầu",close:"Đóng",popupNote:"Khi chọn Zalo, nội dung yêu cầu sẽ được sao chép. Bạn chỉ cần dán vào khung trò chuyện để gửi. Khi bấm Tiếp tục gửi yêu cầu, Gmail sẽ mở thư mới với nội dung báo giá đã điền sẵn.",customerNamePlaceholder:"Nhập họ và tên",customerPhonePlaceholder:"Nhập số điện thoại",requiredError:"Vui lòng chọn mức cân, nhập họ tên và số điện thoại.",copySuccess:"Đã sao chép nội dung. Hãy dán vào cuộc trò chuyện Zalo để gửi.",requiredError:"Vui lòng chọn mức cân cần báo giá.",popupProduct:"Cân điện tử Ohaus RC21PE – Ranger Count 2000",selectPlaceholder:"-- Chọn mức cân --",popupNote:"Chọn mức cân cần báo giá, sau đó bấm “Tiếp tục gửi yêu cầu”. Gmail sẽ mở thư mới với nội dung đã điền sẵn để bạn kiểm tra và gửi.",footerSlogan:"Chính xác trong từng giá trị",footerDescription:"Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.",footerContact:"Liên hệ",footerCategories:"Danh mục",footerConnect:"Kết nối",menuOpen:"Mở menu",menuClose:"Đóng menu",products:"Sản phẩm",about:"Giới thiệu",news:"Tin tức",searchPlaceholder:"Tìm kiếm sản phẩm...",search:"Tìm kiếm",selectLanguage:"Chọn ngôn ngữ",headerHotline:"HOTLINE",headerSupport:"HỖ TRỢ",headerContact:"LIÊN HỆ",catElectronicPlatform:"Cân bàn điện tử",catPlatform:"Cân bàn",catStandPlatform:"Cân bàn đứng",catCountingScale:"Cân đếm",catCraneScale:"Cân treo",catIndicator:"Đầu cân điện tử",catAnalyticalScale:"Cân phân tích",catWaterproofScale:"Cân chống nước",catLabelScale:"Cân in tem mã vạch",catChairScale:"Cân ghế ngồi",catAirPurifier:"Máy lọc không khí",catAirFilter:"Phụ kiện máy lọc không khí",catWaterPurifier:"Máy lọc nước",catWaterFilter:"Lõi lọc & phụ kiện"
 },
 en:{
 home:"Home",brandLink:"Ohaus electronic scales",breadcrumb:"Ohaus RC21PE electronic scale",h1:"Ohaus RC21PE Electronic Scale – Ranger Count 2000",imageCaption:"Ohaus RC21PE electronic scale.",
@@ -275,90 +270,52 @@ featureTitle:"3. Ohaus RC21PE Features",feature1Title:"Three-window LCD display"
 applicationTitle:"4. Applications of the Ohaus RC21PE",applicationIntro:"Based on the supplied product description and functions, the scale may be considered for:",application1:"Component and item counting.",application2:"Warehousing and inventory checks.",application3:"Weighing and weight checks in production.",application4:"Tasks that require gross weight, sample weight and counting quantity to be displayed.",
 chooseTitle:"5. How to Choose an Ohaus RC21PE Capacity",choose1:"Determine the maximum weight to be measured.",choose2:"Compare each capacity's division with your actual requirements.",choose3:"Identify whether counting or checkweighing is required.",choose4:"Confirm the power supply and battery needs before ordering.",
 qtnTitle:"6. Ohaus Electronic Scales at QTN GLOBAL",qtnText:"QTN GLOBAL provides product information to help customers review specifications and choose a scale for their needs. Confirm the capacity and application requirements before ordering.",viewAll:"View Ohaus electronic scales",contact:"Contact QTN GLOBAL",
-popupTitle:"Request a quote for Ohaus RC21PE",selectCapacity:"Select required capacity",customerNameLabel:"Full name",customerPhoneLabel:"Phone number",companyLabel:"Company (optional)",messageLabel:"Additional requirements",sendZalo:"Send via Zalo",sendEmail:"Continue to send request",close:"Close",popupNote:"When you choose Zalo, the request will be copied. Paste it into the chat to send. Continue to send request opens a pre-filled Gmail compose window.",customerNamePlaceholder:"Enter your full name",customerPhonePlaceholder:"Enter your phone number",requiredError:"Please select a capacity and enter your name and phone number.",copySuccess:"Request copied. Paste it into your Zalo chat to send."
+popupTitle:"Request a quote for Ohaus RC21PE",selectCapacity:"Select required capacity",customerNameLabel:"Full name",customerPhoneLabel:"Phone number",companyLabel:"Company (optional)",messageLabel:"Additional requirements",sendZalo:"Send via Zalo",sendEmail:"Continue to send request",close:"Close",popupNote:"When you choose Zalo, the request will be copied. Paste it into the chat to send. Continue to send request opens a pre-filled Gmail compose window.",customerNamePlaceholder:"Enter your full name",customerPhonePlaceholder:"Enter your phone number",requiredError:"Please select a capacity and enter your name and phone number.",copySuccess:"Request copied. Paste it into your Zalo chat to send.",requiredError:"Please select a capacity.",popupProduct:"Ohaus RC21PE Electronic Scale – Ranger Count 2000",selectPlaceholder:"-- Select capacity --",popupNote:"Select the required capacity, then click “Continue to send request”. Gmail will open a pre-filled email for you to review and send.",footerSlogan:"Precision in every value",footerDescription:"Supplier of electronic scales, weighing indicators, load cells, measuring equipment and industrial weighing solutions.",footerContact:"Contact",footerCategories:"Categories",footerConnect:"Connect",menuOpen:"Open menu",menuClose:"Close menu",products:"Products",about:"About",news:"News",searchPlaceholder:"Search products...",search:"Search",selectLanguage:"Select language",headerHotline:"HOTLINE",headerSupport:"SUPPORT",headerContact:"CONTACT",catElectronicPlatform:"Electronic bench scales",catPlatform:"Bench scales",catStandPlatform:"Floor platform scales",catCountingScale:"Counting scales",catCraneScale:"Crane scales",catIndicator:"Weighing indicators",catAnalyticalScale:"Analytical scales",catWaterproofScale:"Waterproof scales",catLabelScale:"Label printing scales",catChairScale:"Chair scales",catAirPurifier:"Air purifiers",catAirFilter:"Air purifier accessories",catWaterPurifier:"Water purifiers",catWaterFilter:"Water filters & accessories"
+}
+,
+zh:{
+home:"首页",brandLink:"Ohaus电子秤",breadcrumb:"Ohaus RC21PE电子秤",h1:"Ohaus RC21PE电子秤 – Ranger Count 2000系列",imageCaption:"Ohaus RC21PE电子秤。",intro1:"Ohaus RC21PE属于Ranger Count 2000系列，结构坚固、处理速度快、精度高，适用于零件计数、重量检查、仓储、生产及库存盘点。",intro2:"该产品提供四种量程：3kg、6kg、15kg和30kg，对应分度值分别为0.1g、0.2g、0.5g和1g。请根据实际用途选择合适型号。",brandLabel:"品牌：",originLabel:"产地：",origin:"美国",capacityLabel:"量程：",functionLabel:"功能：",functions:"称重、计数、检重和累计",quoteButton:"申请报价",viewProducts:"查看Ohaus产品",specTitle:"1. Ohaus RC21PE电子秤技术参数",specBrand:"品牌",specModel:"产品系列",specOrigin:"产地",specResolution:"内部分辨率",specAccuracy:"准确度等级",accuracy:"符合OIML III级",specStabilization:"稳定时间",stabilization:"约1秒",specDisplay:"显示屏",display:"带背光三窗口LCD显示屏",specIndicator:"检重指示灯",indicator:"三色LED",specPlate:"秤盘尺寸",specSize:"秤体尺寸",specUnits:"称重单位",specFunctions:"功能",specInterface:"通讯接口",specCounting:"样品计数优化",counting:"自动优化样品计数",specPower:"电源",power:"AC 220V或可充电电池",specBattery:"电池使用时间",battery:"约110小时",specTemperature:"工作温度",specDesign:"设计",design:"防尘设计；防锈不锈钢秤盘；工业级ABS塑料外壳",capacityTitle:"2. 量程与分度值",capacityIntro:"Ohaus RC21PE提供四种量程。下表根据产品资料列出相应量程和分度值。",capacityHead:"量程",divisionHead:"分度值",capacityAdvice:"选择时请根据最大称量重量和工作所需分度值进行判断。下单前请确认具体量程版本。",featureTitle:"3. Ohaus RC21PE电子秤特点",feature1Title:"三窗口LCD显示",feature1Text:"带背光LCD可同时显示总重量、样品重量和计数数量。",feature2Title:"支持零件计数",feature2Text:"称重、计数、检重和累计功能可用于物品清点及货物管理。",feature3Title:"三色LED检重指示灯",feature3Text:"三色LED指示灯帮助用户查看检重状态。",feature4Title:"适用于工业环境的设计",feature4Text:"根据产品资料，秤盘采用防锈不锈钢，外壳为工业级ABS塑料，并采用防尘设计。",feature5Title:"处理速度与电池",feature5Text:"稳定时间约1秒；资料所列电池使用时间约110小时。",applicationTitle:"4. Ohaus RC21PE电子秤的应用",applicationIntro:"根据所提供的产品描述和功能，该秤可考虑用于：",application1:"零件及物品计数。",application2:"仓储物流和库存盘点。",application3:"生产过程中的称重和重量检查。",application4:"需要同时显示样品重量和计数数量的工作。",chooseTitle:"5. 如何选择Ohaus RC21PE量程",choose1:"确定需要称量货物的最大重量。",choose2:"根据实际需求比较各量程的分度值。",choose3:"确认是否需要计数或检重功能。",choose4:"下单前确认电源及电池使用需求。",qtnTitle:"6. QTN GLOBAL Ohaus电子秤信息",qtnText:"QTN GLOBAL提供产品资料，帮助客户了解参数并根据使用需求选择电子秤。下单前请确认量程及具体使用要求。",viewAll:"查看Ohaus电子秤",contact:"联系QTN GLOBAL",popupTitle:"Ohaus RC21PE报价申请",requiredError:"请选择需要报价的量程。",selectCapacity:"请选择需要报价的量程",sendEmail:"继续发送请求",close:"关闭",popupProduct:"Ohaus RC21PE电子秤 – Ranger Count 2000系列",selectPlaceholder:"-- 选择量程 --",popupNote:"选择所需量程，然后点击“继续发送请求”。Gmail将打开已填写内容的新邮件，供您检查并发送。",footerSlogan:"精准体现每一份价值",footerDescription:"专业提供电子秤、称重显示器、称重传感器、测量设备及工业称重解决方案。",footerContact:"联系方式",footerCategories:"产品分类",footerConnect:"关注我们",menuOpen:"打开菜单",menuClose:"关闭菜单",products:"产品",about:"关于我们",news:"新闻资讯",searchPlaceholder:"搜索产品...",search:"搜索",selectLanguage:"选择语言",headerHotline:"热线电话",headerSupport:"技术支持",headerContact:"联系我们",catElectronicPlatform:"电子台秤",catPlatform:"台秤",catStandPlatform:"落地台秤",catCountingScale:"计数秤",catCraneScale:"吊秤",catIndicator:"称重显示器",catAnalyticalScale:"分析天平",catWaterproofScale:"防水秤",catLabelScale:"标签打印秤",catChairScale:"座椅秤",catAirPurifier:"空气净化器",catAirFilter:"空气净化器配件",catWaterPurifier:"净水器",catWaterFilter:"滤芯及配件"
 }
 };
+
 function setOhausLanguage(lang){
- const selected=lang==="en"?"en":"vi",dict=ohausTranslations[selected];
+ const selected=["vi","en","zh"].includes(lang)?lang:"vi";
+ const dict=ohausTranslations[selected];
  document.documentElement.lang=selected;
  document.querySelectorAll("[data-ohaus-i18n]").forEach(el=>{const key=el.getAttribute("data-ohaus-i18n");if(Object.prototype.hasOwnProperty.call(dict,key))el.textContent=dict[key];});
  document.querySelectorAll("[data-ohaus-placeholder]").forEach(el=>{const key=el.getAttribute("data-ohaus-placeholder");if(dict[key])el.placeholder=dict[key];});
- const img=document.querySelector(".jwl-image img");if(img)img.alt=selected==="en"?"Ohaus RC21PE electronic scale, Ranger Count 2000 series":"Cân điện tử Ohaus RC21PE dòng Ranger Count 2000";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.getAttribute("data-i18n");if(Object.prototype.hasOwnProperty.call(dict,key))el.textContent=dict[key];});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const key=el.getAttribute("data-i18n-placeholder");if(dict[key])el.placeholder=dict[key];});
+ document.querySelectorAll("[data-i18n-aria-label], [data-ohaus-i18n-aria-label]").forEach(el=>{const key=el.getAttribute("data-i18n-aria-label")||el.getAttribute("data-ohaus-i18n-aria-label");if(dict[key])el.setAttribute("aria-label",dict[key]);});
+ const img=document.querySelector(".jwl-image img");if(img)img.alt=selected==="en"?"Ohaus RC21PE electronic scale, Ranger Count 2000 series":selected==="zh"?"Ohaus RC21PE电子秤，Ranger Count 2000系列":"Cân điện tử Ohaus RC21PE dòng Ranger Count 2000";
  const sel=document.getElementById("languageSelect");if(sel&&sel.value!==selected)sel.value=selected;
  try{sessionStorage.setItem("ohausSeoLanguage",selected);}catch(e){}
 }
 const ohausLanguageSelect=document.getElementById("languageSelect");
 if(ohausLanguageSelect)ohausLanguageSelect.addEventListener("change",function(){setOhausLanguage(this.value);});
-document.addEventListener("DOMContentLoaded",()=>{let lang="vi";try{lang=sessionStorage.getItem("ohausSeoLanguage")||"vi";}catch(e){}setOhausLanguage(lang);});
-function openRcQuote(){const popup=document.getElementById("rcQuotePopup");popup.classList.add("is-open");document.body.style.overflow="hidden";}
-function closeRcQuote(){document.getElementById("rcQuotePopup").classList.remove("is-open");document.body.style.overflow="";}
-document.getElementById("rcQuotePopup").addEventListener("click",function(e){if(e.target===this)closeRcQuote();});
+function initializeOhausLanguage(){let lang="vi";try{lang=sessionStorage.getItem("ohausSeoLanguage")||"vi";}catch(e){}setOhausLanguage(lang);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initializeOhausLanguage);else initializeOhausLanguage();
+function openRcQuote(){const popup=document.getElementById("rcQuotePopup");if(!popup)return;popup.classList.add("is-open");popup.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";const spec=document.getElementById("rcProductSpec");if(spec)spec.focus();}
+function closeRcQuote(){const popup=document.getElementById("rcQuotePopup");if(!popup)return;popup.classList.remove("is-open");popup.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+const rcPopup=document.getElementById("rcQuotePopup");
+if(rcPopup)rcPopup.addEventListener("click",function(e){if(e.target===this)closeRcQuote();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRcQuote();});
-function getRcQuoteText(){
- const lang=document.documentElement.lang==="en"?"en":"vi",d=ohausTranslations[lang];
- const capacity=document.querySelector('input[name="rcCapacity"]:checked');
- const name=document.getElementById("rcCustomerName"),phone=document.getElementById("rcCustomerPhone");
- [name,phone].forEach(el=>el.classList.remove("rc-invalid"));
- if(!capacity||!name.value.trim()||!phone.value.trim()){
-  if(!name.value.trim())name.classList.add("rc-invalid");
-  if(!phone.value.trim())phone.classList.add("rc-invalid");
-  document.getElementById("rcQuoteStatus").textContent=d.requiredError;
-  return null;
- }
- const company=document.getElementById("rcCustomerCompany").value.trim();
- const message=document.getElementById("rcCustomerMessage").value.trim();
- return (lang==="en"?"PRODUCT QUOTE REQUEST":"YÊU CẦU BÁO GIÁ SẢN PHẨM")+
- "\n"+(lang==="en"?"Product":"Sản phẩm")+": Ohaus RC21PE – Ranger Count 2000"+
- "\n"+(lang==="en"?"Capacity":"Mức cân")+": "+capacity.value+
- "\n"+(lang==="en"?"Name":"Họ tên")+": "+name.value.trim()+
- "\n"+(lang==="en"?"Phone":"Điện thoại")+": "+phone.value.trim()+
- "\n"+(lang==="en"?"Company":"Công ty")+": "+(company||"-")+
- "\n"+(lang==="en"?"Requirements":"Nội dung tư vấn")+": "+(message||"-")+
- "\nWebsite: https://qtn-global.com";
-}
-async function sendRcQuoteZalo(){
- const content=getRcQuoteText();if(!content)return;
- try{
-  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(content);
-  else{const ta=document.createElement("textarea");ta.value=content;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
-  const lang=document.documentElement.lang==="en"?"en":"vi";
-  document.getElementById("rcQuoteStatus").textContent=ohausTranslations[lang].copySuccess;
-  window.open("https://zalo.me/0383598603","_blank","noopener,noreferrer");
- }catch(err){document.getElementById("rcQuoteStatus").textContent=content;}
-}
 function sendRcQuoteEmail(){
- const content=getRcQuoteText();
- if(!content)return;
-
- const lang=document.documentElement.lang==="en"?"en":"vi";
- const capacity=document.querySelector('input[name="rcCapacity"]:checked');
- const subject=(lang==="en"?"Quote request: Ohaus RC21PE - ":"Yêu cầu báo giá: Cân Ohaus RC21PE - ")+(capacity ? capacity.value : "");
- const body=[
-  lang==="en"?"Dear QTN GLOBAL,":"Kính gửi QTN GLOBAL,",
-  "",
-  lang==="en"?"I would like to request a quotation for: Ohaus RC21PE – Ranger Count 2000":"Tôi muốn nhận báo giá sản phẩm: Cân điện tử Ohaus RC21PE – Ranger Count 2000",
-  (lang==="en"?"Selected capacity / division: ":"Mức cân / bước nhảy lựa chọn: ")+(capacity ? capacity.value : ""),
-  "",
-  lang==="en"?"Please send me a quotation and further consultation.":"Vui lòng gửi báo giá và tư vấn thêm cho tôi.",
-  "",
-  lang==="en"?"Customer information:":"Thông tin khách hàng:",
-  (lang==="en"?"Full name: ":"Họ và tên: ")+document.getElementById("rcCustomerName").value.trim(),
-  (lang==="en"?"Phone: ":"Số điện thoại: ")+document.getElementById("rcCustomerPhone").value.trim(),
-  (lang==="en"?"Company: ":"Tên công ty: ")+(document.getElementById("rcCustomerCompany").value.trim()||"-"),
-  (lang==="en"?"Additional requirements: ":"Nội dung cần tư vấn: ")+(document.getElementById("rcCustomerMessage").value.trim()||"-"),
-  "",
-  (lang==="en"?"Product page: ":"Trang sản phẩm: ")+window.location.href,
-  "",
-  lang==="en"?"Thank you!":"Xin cảm ơn!"
- ].join("\\n");
-
- const gmailUrl="https://mail.google.com/mail/?view=cm&fs=1"
-  +"&to=inforqtn@gmail.com"
-  +"&su="+encodeURIComponent(subject)
-  +"&body="+encodeURIComponent(body);
-
- window.location.href=gmailUrl;
+ const lang=["vi","en","zh"].includes(document.documentElement.lang)?document.documentElement.lang:"vi";
+ const capacity=document.getElementById("rcProductSpec");
+ const status=document.getElementById("rcQuoteStatus");
+ if(!capacity||!capacity.value){if(status)status.textContent=ohausTranslations[lang].requiredError||({vi:"Vui lòng chọn mức cân cần báo giá.",en:"Please select a capacity.",zh:"请选择需要报价的量程。"}[lang]);if(capacity)capacity.focus();return;}
+ const labels={
+  vi:{subject:"Yêu cầu báo giá: Cân Ohaus RC21PE - ",greeting:"Kính gửi QTN GLOBAL,",request:"Tôi muốn nhận báo giá sản phẩm: Cân điện tử Ohaus RC21PE – Ranger Count 2000",capacity:"Mức cân / bước nhảy lựa chọn: ",ask:"Vui lòng gửi báo giá và tư vấn thêm cho tôi.",page:"Trang sản phẩm: ",thanks:"Xin cảm ơn!"},
+  en:{subject:"Quote request: Ohaus RC21PE - ",greeting:"Dear QTN GLOBAL,",request:"I would like to request a quotation for: Ohaus RC21PE Electronic Scale – Ranger Count 2000",capacity:"Selected capacity / division: ",ask:"Please send me a quotation and further information.",page:"Product page: ",thanks:"Thank you!"},
+  zh:{subject:"报价申请：Ohaus RC21PE - ",greeting:"尊敬的QTN GLOBAL：",request:"我希望咨询以下产品的价格：Ohaus RC21PE电子秤 – Ranger Count 2000系列",capacity:"所选量程 / 分度值：",ask:"请提供报价及进一步的产品咨询。",page:"产品页面：",thanks:"谢谢！"}
+ }[lang];
+ const subject=labels.subject+capacity.value;
+ const body=[labels.greeting,"",labels.request,labels.capacity+capacity.value,"",labels.ask,"",labels.page+window.location.href,"",labels.thanks].join("\n");
+ const gmailUrl="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("inforqtn@gmail.com")+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+ window.open(gmailUrl,"_blank","noopener,noreferrer");
 }
+
 </script>
 </body>
 </html>
