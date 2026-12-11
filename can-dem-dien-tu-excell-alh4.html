@@ -417,7 +417,7 @@ function sendProductQuote() {
         }
         return;
     }
-alert("Đã chọn mức cân: " + productSpec);
+
     const titleElement = document.querySelector("main h1");
     const productName = titleElement
         ? titleElement.textContent.trim()
@@ -448,15 +448,9 @@ alert("Đã chọn mức cân: " + productSpec);
         + "&su=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
 
-    const newWindow = window.open(gmailUrl, "_blank");
-
-    if (!newWindow) {
-        alert("Trình duyệt đang chặn cửa sổ bật lên. Vui lòng cho phép mở cửa sổ bật lên để tiếp tục gửi yêu cầu.");
-        return;
-    }
-
-    closeQuotePopup();
+    window.location.href = gmailUrl;
 }
+
 
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") closeQuotePopup();
