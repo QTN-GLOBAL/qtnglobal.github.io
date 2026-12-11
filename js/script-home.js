@@ -73,6 +73,10 @@ if (Number(product.id) === 13) {
 if (Number(product.id) === 14) {
     return "can-phan-tich-excell-bh.html";
 }
+// Cân điện tử kỹ thuật Excell KPS - ID 15
+if (Number(product.id) === 15) {
+    return "can-dien-tu-ky-thuat-excell-kps.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

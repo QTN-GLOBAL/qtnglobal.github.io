@@ -1325,6 +1325,7 @@ slug: "can-phan-tich-excell-bh",
     {
     business:"measure",
     id:15,
+slug: "can-dien-tu-ky-thuat-excell-kps",
 
     name:"Cân điện tử kỹ thuật Excell KPS",
 
