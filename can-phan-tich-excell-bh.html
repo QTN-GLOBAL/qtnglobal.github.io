@@ -614,59 +614,19 @@
 </section>
 </main>
 <!-- POPUP YÊU CẦU BÁO GIÁ -->
-<div id="jwlQuotePopup"
-     class="jwl-quote-modal"
-     aria-hidden="true">
-
-    <div class="jwl-quote-backdrop"
-         onclick="closeJwlQuotePopup()"></div>
-
-    <div class="jwl-quote-dialog"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="jwlQuoteTitle">
-
-        <button type="button"
-                class="jwl-quote-close"
-                onclick="closeJwlQuotePopup()"
-                aria-label="Đóng">
-            ×
-        </button>
-
-        <h2 id="jwlQuoteTitle" data-jwl-i18n="quoteTitle">
-            Yêu cầu báo giá
-        </h2>
-
-        <p data-jwl-i18n="quoteDescription">
-            Vui lòng chọn mức cân và bước nhảy cần báo giá.
-        </p>
-
-        <label for="jwlProductSpec" data-jwl-i18n="quoteCapacityLabel">
-            Mức cân / bước nhảy
-        </label>
-
-        <select id="jwlProductSpec" required>
-            <option value="" data-jwl-i18n="quoteSelectPlaceholder">-- Chọn mức cân --</option>
-            <option>150g × 0.005g</option><option>300g × 0.005g</option><option>300g × 0.01g</option><option>600g × 0.01g</option><option>600g × 0.02g</option><option>1200g × 0.02g</option><option>1500g × 0.05g</option><option>3000g × 0.05g</option><option>3000g × 0.1g</option>
-        </select>
-
-        <div class="jwl-quote-modal-actions">
-            <button type="button"
-                    class="jwl-quote-cancel"
-                    onclick="closeJwlQuotePopup()"
-                    data-jwl-i18n="quoteCancel">
-                Hủy
-            </button>
-
-            <button type="button"
-                    class="jwl-quote-confirm"
-                    onclick="sendJwlQuoteRequest()"
-                    data-jwl-i18n="quoteConfirm">
-                Tiếp tục gửi yêu cầu
-            </button>
-        </div>
-    </div>
-</div>
+<div id="bhQuotePopup" class="jwl-quote-modal" aria-hidden="true">
+<div class="jwl-quote-backdrop" onclick="closeBhQuotePopup()"></div>
+<div class="jwl-quote-dialog" role="dialog" aria-modal="true" aria-labelledby="bhQuoteTitle">
+<button type="button" class="jwl-quote-close" onclick="closeBhQuotePopup()" aria-label="Đóng">×</button>
+<h2 id="bhQuoteTitle">Yêu cầu báo giá cân Excell BH</h2>
+<p>Vui lòng chọn mức cân và bước nhảy cần báo giá.</p>
+<label for="bhProductSpec">Mức cân / bước nhảy</label>
+<select id="bhProductSpec" required>
+<option value="">-- Chọn mức cân --</option>
+<option>150g × 0.005g</option><option>300g × 0.005g</option><option>300g × 0.01g</option><option>600g × 0.01g</option><option>600g × 0.02g</option><option>1200g × 0.02g</option><option>1500g × 0.05g</option><option>3000g × 0.05g</option><option>3000g × 0.1g</option>
+</select>
+<div class="jwl-quote-modal-actions"><button type="button" class="jwl-quote-cancel" onclick="closeBhQuotePopup()">Hủy</button><button type="button" class="jwl-quote-confirm" onclick="sendBhQuoteRequest()">Tiếp tục gửi yêu cầu</button></div>
+</div></div>
 <footer id="contactSection" class="footer">
     <div class="footer-container">
 
@@ -782,68 +742,77 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-function openBhQuotePopup(){const p=document.getElementById('bhQuotePopup');p.classList.add('active');p.setAttribute('aria-hidden','false');document.body.classList.add('jwl-modal-open');}
-function closeBhQuotePopup(){const p=document.getElementById('bhQuotePopup');p.classList.remove('active');p.setAttribute('aria-hidden','true');document.body.classList.remove('jwl-modal-open');}
-function sendProductQuote() {
-    const specElement = document.getElementById("productSpec");
-    const productSpec = specElement ? specElement.value : "";
+function openBhQuotePopup(){
+    const popup = document.getElementById('bhQuotePopup');
+    if (!popup) return;
+    popup.classList.add('active');
+    popup.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('jwl-modal-open');
+    const select = document.getElementById('bhProductSpec');
+    if (select) select.focus();
+}
 
-    if (!productSpec) {
+function closeBhQuotePopup(){
+    const popup = document.getElementById('bhQuotePopup');
+    if (!popup) return;
+    popup.classList.remove('active');
+    popup.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('jwl-modal-open');
+}
+
+function sendBhQuoteRequest(){
+    const specElement = document.getElementById('bhProductSpec');
+    if (!specElement || !specElement.value) {
         if (specElement) {
-            specElement.focus();
-            specElement.setCustomValidity("Vui lòng chọn mức cân.");
+            specElement.setCustomValidity('Vui lòng chọn mức cân và bước nhảy.');
             specElement.reportValidity();
-
-            specElement.addEventListener("change", function clearQuoteValidity() {
-                specElement.setCustomValidity("");
-                specElement.removeEventListener("change", clearQuoteValidity);
+            specElement.addEventListener('change', function clearBhSpecValidity(){
+                specElement.setCustomValidity('');
+                specElement.removeEventListener('change', clearBhSpecValidity);
             });
         }
         return;
     }
-alert("Đã chọn mức cân: " + productSpec);
-    const titleElement = document.querySelector("main h1");
-    const productName = titleElement
-        ? titleElement.textContent.trim()
-        : document.title;
 
-    const email = "inforqtn@gmail.com";
-    const subject = "Yêu cầu báo giá: " + productName + " - " + productSpec;
-
+    const productName = 'Cân phân tích Excell BH';
+    const productSpec = specElement.value;
+    const email = 'inforqtn@gmail.com';
+    const subject = 'Yêu cầu báo giá: ' + productName + ' - ' + productSpec;
     const body = [
-        "Kính gửi QTN GLOBAL,",
-        "",
-        "Tôi muốn nhận báo giá sản phẩm: " + productName,
-        "Mức cân lựa chọn: " + productSpec,
-        "",
-        "Vui lòng gửi báo giá và tư vấn thêm cho tôi.",
-        "",
-        "Trang sản phẩm: " + window.location.href,
-        "",
-        "Thông tin khách hàng:",
-        "Họ và tên:",
-        "Số điện thoại:",
-        "",
-        "Xin cảm ơn!"
-    ].join("\n");
+        'Kính gửi QTN GLOBAL,',
+        '',
+        'Tôi muốn nhận báo giá sản phẩm: ' + productName,
+        'Thương hiệu: Excell',
+        'Xuất xứ: Đài Loan',
+        'Mức cân lựa chọn: ' + productSpec,
+        '',
+        'Vui lòng gửi báo giá và tư vấn thêm cho tôi.',
+        '',
+        'Trang sản phẩm: ' + window.location.href,
+        '',
+        'THÔNG TIN KHÁCH HÀNG:',
+        'Họ và tên:',
+        'Số điện thoại:',
+        'Email:',
+        '',
+        'Xin cảm ơn!'
+    ].join('\n');
 
-    const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1"
-        + "&to=" + encodeURIComponent(email)
-        + "&su=" + encodeURIComponent(subject)
-        + "&body=" + encodeURIComponent(body);
+    const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
+        + '&to=' + encodeURIComponent(email)
+        + '&su=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
 
-    const newWindow = window.open(gmailUrl, "_blank");
-
-    if (!newWindow) {
-        alert("Trình duyệt đang chặn cửa sổ bật lên. Vui lòng cho phép mở cửa sổ bật lên để tiếp tục gửi yêu cầu.");
-        return;
+    const composeWindow = window.open(gmailUrl, '_blank');
+    if (composeWindow) {
+        closeBhQuotePopup();
+    } else {
+        window.location.href = gmailUrl;
     }
-
-    closeQuotePopup();
 }
 
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") closeQuotePopup();
+document.addEventListener('keydown', function(event){
+    if (event.key === 'Escape') closeBhQuotePopup();
 });
 const bhLang={
 vi:{home:'Trang chủ',category:'Cân phân tích',h1:'Cân phân tích Excell BH – Cân chính xác cho phòng thí nghiệm và kiểm tra chất lượng',caption:'Cân phân tích Excell BH – xuất xứ Đài Loan.',intro:'Cân phân tích Excell BH là dòng cân độ chính xác cao, được thiết kế cho các ứng dụng cân chính xác, cân đếm và cân phần trăm trong phòng thí nghiệm, sản xuất và kiểm tra chất lượng.',intro2:'Thiết bị sử dụng công nghệ xử lý tín hiệu 24 bit, hiệu chuẩn kỹ thuật số, màn hình LCD có đèn nền LED và hỗ trợ nhiều đơn vị cân. Cân còn có chức năng tự động theo dõi điểm zero, bảo vệ quá tải kép và giao tiếp RS232 tích hợp.',brandLabel:'Thương hiệu:',originLabel:'Xuất xứ:',capacityLabel:'Mức cân:',functionLabel:'Chức năng:',quoteButton:'Yêu cầu báo giá',viewProducts:'Xem sản phẩm Excell',specTitle:'1. Thông số kỹ thuật cân phân tích Excell BH',capacityTitle:'2. Các mức cân và bước nhảy',capacityIntro:'Excell BH có nhiều cấu hình mức cân và bước nhảy. Bảng dưới đây tổng hợp các phiên bản được cung cấp.',capacityNote:'Bước nhảy có thể khác nhau theo mức cân và cấu hình. Vui lòng xác nhận đúng phiên bản cần sử dụng khi yêu cầu báo giá.',featureTitle:'3. Đặc điểm và chức năng nổi bật',applicationTitle:'4. Ứng dụng của cân phân tích Excell BH',applicationText:'Với các chức năng cân trọng lượng, cân đếm và cân phần trăm, Excell BH có thể được sử dụng trong phòng thí nghiệm, hoạt động sản xuất và công việc kiểm tra chất lượng theo yêu cầu cân chính xác.',chooseTitle:'5. Lưu ý khi lựa chọn cân Excell BH',qtnTitle:'6. Tìm hiểu cân phân tích Excell BH tại QTN GLOBAL',qtnText:'Liên hệ QTN GLOBAL để được tư vấn lựa chọn mức cân và bước nhảy phù hợp với nhu cầu sử dụng. Vui lòng cung cấp cấu hình mong muốn để được hỗ trợ báo giá.',contact:'Liên hệ QTN GLOBAL'},
