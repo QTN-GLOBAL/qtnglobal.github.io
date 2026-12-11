@@ -978,38 +978,50 @@ function openAWH4QuotePopup(){
 function closeAWH4QuotePopup(){
   document.getElementById("awh4QuotePopup").classList.remove("show");
 }
+
 function sendAWH4QuoteRequest(){
-  const select=document.getElementById("awh4QuoteCapacity");
-  const index=Number(select.value);
-  if(!Number.isInteger(index)||!awh4Product.capacities[index]){
+  const select = document.getElementById("awh4QuoteCapacity");
+  const index = Number(select.value);
+
+  if (!Number.isInteger(index) || !awh4Product.capacities[index]) {
     alert("Vui lòng chọn mức cân cần báo giá.");
     return;
   }
-  const capacity=awh4Product.capacities[index];
-  const subject="Yêu cầu báo giá cân điện tử EXCELL AWH4";
-  const body=[
+
+  const capacity = awh4Product.capacities[index];
+  const subject = "Yêu cầu báo giá cân điện tử EXCELL AWH4";
+
+  const body = [
     "Kính gửi QTN GLOBAL,",
     "",
     "Tôi muốn nhận báo giá sản phẩm:",
+    "",
     "Sản phẩm: Cân điện tử EXCELL AWH4",
     "Thương hiệu: EXCELL",
     "Xuất xứ: Đài Loan",
-    "Mức cân yêu cầu: "+capacity,
-    "Trang sản phẩm: "+window.location.href,
+    "Mức cân yêu cầu: " + capacity,
+    "Trang sản phẩm: " + window.location.href,
     "",
-    "Thông tin khách hàng:",
+    "THÔNG TIN KHÁCH HÀNG",
+    "",
     "Họ và tên: ................................",
     "Số điện thoại: ............................",
     "Tên công ty (nếu có): .....................",
     "Nội dung cần tư vấn: ......................",
     "",
     "Trân trọng."
-  ].join("\\n");
-  const gmailUrl="https://mail.google.com/mail/?view=cm&fs=1&to=infoqtnglobal@gmail.com&su="+
-    encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  window.open(gmailUrl,"_blank","noopener");
+  ].join("\n");
+
+  const gmailUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1&to=infoqtnglobal@gmail.com&su=" +
+    encodeURIComponent(subject) +
+    "&body=" +
+    encodeURIComponent(body);
+
+  window.open(gmailUrl, "_blank", "noopener");
   closeAWH4QuotePopup();
 }
+
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape")closeAWH4QuotePopup();
 });
