@@ -344,6 +344,62 @@
                 padding: 7px 4px;
             }
         }
+
+        .awh4-quote-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            background: rgba(0,0,0,.6);
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .awh4-quote-popup.show { display: flex; }
+        .awh4-quote-content {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding: 25px;
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 10px 35px rgba(0,0,0,.2);
+        }
+        .awh4-quote-content h2 { margin: 0 35px 12px 0; color: #0759a5; }
+        .awh4-quote-content select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        .awh4-quote-close {
+            position: absolute;
+            top: 8px;
+            right: 13px;
+            border: 0;
+            background: transparent;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .awh4-quote-submit {
+            width: 100%;
+            border: 0;
+            border-radius: 5px;
+            padding: 13px 16px;
+            background: #0759a5;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .awh4-quote-submit:hover { background: #06477f; }
+
     </style>
 
     <!-- Dữ liệu cấu trúc sản phẩm -->
@@ -657,8 +713,7 @@
       <p><strong data-awh4-i18n="selectedCapacity">Mức cân đang chọn:</strong> <span id="awh4SelectedCapacity">1.5kg – 0.05g</span></p>
 
       <div class="fj5-actions">
-        <button class="fj5-add-btn" onclick="openAddCartPopup()" data-awh4-i18n="addCart">Thêm giỏ hàng</button>
-        <button class="fj5-buy-btn" onclick="openBuyPopup()" data-awh4-i18n="buyNow">Mua ngay</button>
+        <button class="awh4-quote-submit" type="button" onclick="openAWH4QuotePopup()" data-awh4-i18n="quoteRequest">Yêu cầu báo giá</button>
       </div>
       <div class="note">
         <strong data-awh4-i18n="consultTitle">Tư vấn lựa chọn cân</strong>
@@ -877,36 +932,15 @@
 </div>
 
 </footer>
-<div class="fj5-popup" id="addCartPopup"><div class="fj5-popup-content">
-  <button class="fj5-popup-close" onclick="closeAddCart()">×</button>
-  <h2 data-awh4-i18n="addCartHeading">Thêm sản phẩm vào giỏ hàng</h2>
-  <p><strong>Cân điện tử EXCELL AWH4</strong></p>
-  <div id="cartSpecList"></div>
-  <button class="submit-btn" onclick="awh4AddToCart()" data-awh4-i18n="confirmAdd">Xác nhận thêm vào giỏ</button>
-</div></div>
-<div class="fj5-popup" id="cartPopup"><div class="fj5-popup-content">
-  <button class="fj5-popup-close" onclick="closeCart()">×</button>
-  <h2 data-awh4-i18n="cartHeading">Giỏ hàng</h2>
-  <div id="awh4CartMessage"></div>
-  <button class="submit-btn" onclick="openBuyPopup()" data-awh4-i18n="continueOrder">Tiến hành đặt hàng</button>
-</div></div>
-<div class="fj5-popup" id="buyPopup"><div class="fj5-popup-content">
-  <button class="fj5-popup-close" onclick="closeBuyPopup()">×</button>
-  <h2 data-awh4-i18n="buyHeading">Thông tin đặt hàng / báo giá</h2>
-  <form id="awh4BuyForm" onsubmit="awh4SubmitOrder(event)">
-    <label data-awh4-i18n="customerName">Họ và tên *</label><input type="text" id="customerName" required>
-    <label data-awh4-i18n="customerPhone">Số điện thoại *</label><input type="tel" id="customerPhone" required>
-    <label data-awh4-i18n="customerCompany">Tên công ty</label><input type="text" id="customerCompany">
-    <label data-awh4-i18n="customerTax">Mã số thuế</label><input type="text" id="customerTax">
-    <label data-awh4-i18n="customerInvoice">Thông tin xuất hóa đơn</label><input type="text" id="customerInvoice">
-    <label data-awh4-i18n="customerAddress">Địa chỉ</label><input type="text" id="customerAddress">
-    <label data-awh4-i18n="capacity">Mức cân</label><select id="buyCapacityList"></select>
-    <p><strong data-awh4-i18n="requestType">Nhu cầu</strong></p>
-    <label><input type="radio" name="requestType" value="Đặt mua" checked><span data-awh4-i18n="orderOption">Đặt mua sản phẩm</span></label>
-    <label><input type="radio" name="requestType" value="Yêu cầu báo giá"><span data-awh4-i18n="quoteOption">Yêu cầu báo giá</span></label>
-    <button type="submit" class="submit-btn" data-awh4-i18n="sendOrder">Gửi yêu cầu</button>
-  </form>
-</div></div>
+<div class="awh4-quote-popup" id="awh4QuotePopup" role="dialog" aria-modal="true" aria-labelledby="awh4QuoteTitle" onclick="if(event.target===this)closeAWH4QuotePopup()">
+  <div class="awh4-quote-content">
+    <button class="awh4-quote-close" type="button" aria-label="Close" onclick="closeAWH4QuotePopup()">×</button>
+    <h2 id="awh4QuoteTitle" data-awh4-i18n="quoteHeading">Yêu cầu báo giá cân EXCELL AWH4</h2>
+    <p data-awh4-i18n="quoteInstruction">Vui lòng chọn mức cân cần báo giá:</p>
+    <select id="awh4QuoteCapacity" aria-label="Chọn mức cân"></select>
+    <button class="awh4-quote-submit" type="button" onclick="sendAWH4QuoteRequest()" data-awh4-i18n="continueQuote">Tiếp tục gửi yêu cầu</button>
+  </div>
+</div>
 <script>
 const awh4Product = {
   business:"measure", id:12, slug:"can-dien-tu-excell-awh4",
@@ -932,45 +966,58 @@ function awh4SelectImage(index){
 }
 function awh4ChangeImage(direction){awh4SelectImage((awh4ImageIndex+direction+awh4Product.images.length)%awh4Product.images.length);}
 function awh4StartSlider(){clearInterval(awh4SliderTimer);awh4SliderTimer=setInterval(()=>awh4ChangeImage(1),4000);}
-function awh4ShowPopup(id){document.getElementById(id)?.classList.add("show");}
-function awh4HidePopup(id){document.getElementById(id)?.classList.remove("show");}
-function openAddCartPopup(){
-  const list=document.getElementById("cartSpecList");
-  list.innerHTML=awh4Product.capacities.map((v,i)=>`<label class="fj5-cart-option"><input type="radio" name="awh4CartCapacity" value="${i}" ${i===window.awh4SelectedIndex?"checked":""}> ${v}</label>`).join("");
-  awh4ShowPopup("addCartPopup");
+function openAWH4QuotePopup(){
+  const select=document.getElementById("awh4QuoteCapacity");
+  if(!select.options.length){
+    select.innerHTML=awh4Product.capacities.map((capacity,index)=>
+      `<option value="${index}">${capacity}</option>`).join("");
+  }
+  select.value=String(window.awh4SelectedIndex);
+  document.getElementById("awh4QuotePopup").classList.add("show");
 }
-function closeAddCart(){awh4HidePopup("addCartPopup");}
-function openBuyPopup(){document.getElementById("buyCapacityList").value=String(window.awh4SelectedIndex);awh4HidePopup("cartPopup");awh4ShowPopup("buyPopup");}
-function closeBuyPopup(){awh4HidePopup("buyPopup");}
-function openCart(){awh4ShowPopup("cartPopup");}
-function closeCart(){awh4HidePopup("cartPopup");}
-function awh4AddToCart(){
-  const picked=document.querySelector('input[name="awh4CartCapacity"]:checked');
-  const index=picked?Number(picked.value):window.awh4SelectedIndex;
-  const item={...awh4Product,id:12,name:"Cân điện tử EXCELL AWH4 - "+awh4Product.capacities[index],capacity:awh4Product.capacities[index],quantity:1};
-  let cart=[];try{cart=JSON.parse(localStorage.getItem("qtn_cart")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
-  cart.push(item);localStorage.setItem("qtn_cart",JSON.stringify(cart));
-  document.getElementById("awh4CartMessage").innerHTML="<p>Đã thêm "+item.name+" vào giỏ hàng.</p>";
-  const count=document.getElementById("cartCount");if(count)count.textContent=cart.reduce((n,x)=>n+(Number(x.quantity)||1),0);
-  closeAddCart();openCart();
+function closeAWH4QuotePopup(){
+  document.getElementById("awh4QuotePopup").classList.remove("show");
 }
-function awh4SubmitOrder(event){
-  event.preventDefault();
-  const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim();
-  if(!name||!phone){alert("Vui lòng nhập họ tên và số điện thoại.");return;}
-  const index=Number(document.getElementById("buyCapacityList").value);
-  const requestType=document.querySelector('input[name="requestType"]:checked').value;
-  const message="YÊU CẦU "+requestType+"\nSản phẩm: Cân điện tử EXCELL AWH4\nMức cân: "+awh4Product.capacities[index]+
-    "\nHọ tên: "+name+"\nĐiện thoại: "+phone+"\nCông ty: "+document.getElementById("customerCompany").value.trim()+
-    "\nMã số thuế: "+document.getElementById("customerTax").value.trim()+"\nThông tin hóa đơn: "+document.getElementById("customerInvoice").value.trim()+
-    "\nĐịa chỉ: "+document.getElementById("customerAddress").value.trim();
-  window.open("https://zalo.me/0383598603?text="+encodeURIComponent(message),"_blank");
+function sendAWH4QuoteRequest(){
+  const select=document.getElementById("awh4QuoteCapacity");
+  const index=Number(select.value);
+  if(!Number.isInteger(index)||!awh4Product.capacities[index]){
+    alert("Vui lòng chọn mức cân cần báo giá.");
+    return;
+  }
+  const capacity=awh4Product.capacities[index];
+  const subject="Yêu cầu báo giá cân điện tử EXCELL AWH4";
+  const body=[
+    "Kính gửi QTN GLOBAL,",
+    "",
+    "Tôi muốn nhận báo giá sản phẩm:",
+    "Sản phẩm: Cân điện tử EXCELL AWH4",
+    "Thương hiệu: EXCELL",
+    "Xuất xứ: Đài Loan",
+    "Mức cân yêu cầu: "+capacity,
+    "Trang sản phẩm: "+window.location.href,
+    "",
+    "Thông tin khách hàng:",
+    "Họ và tên: ................................",
+    "Số điện thoại: ............................",
+    "Tên công ty (nếu có): .....................",
+    "Nội dung cần tư vấn: ......................",
+    "",
+    "Trân trọng."
+  ].join("\\n");
+  const gmailUrl="https://mail.google.com/mail/?view=cm&fs=1&to=infoqtnglobal@gmail.com&su="+
+    encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  window.open(gmailUrl,"_blank","noopener");
+  closeAWH4QuotePopup();
 }
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeAWH4QuotePopup();
+});
 const awh4Translations={
 vi:{
 category:"Cân bàn",productTitle:"Cân điện tử EXCELL AWH4",
 intro:"Cân điện tử EXCELL AWH4 xuất xứ Đài Loan, là dòng cân kỹ thuật có độ chính xác cao, thiết kế chắc chắn và dễ sử dụng. Sản phẩm phù hợp cho cân kiểm tra trọng lượng, sản xuất, kho vận, đóng gói và các ứng dụng công nghiệp.",
-brand:"Thương hiệu:",origin:"Xuất xứ:",model:"Model:",capacityTitle:"Lựa chọn mức cân:",selectedCapacity:"Mức cân đang chọn:",addCart:"Thêm giỏ hàng",buyNow:"Mua ngay",
+brand:"Thương hiệu:",origin:"Xuất xứ:",model:"Model:",capacityTitle:"Lựa chọn mức cân:",selectedCapacity:"Mức cân đang chọn:",quoteRequest:"Yêu cầu báo giá",quoteHeading:"Yêu cầu báo giá cân EXCELL AWH4",quoteInstruction:"Vui lòng chọn mức cân cần báo giá:",continueQuote:"Tiếp tục gửi yêu cầu",
 consultTitle:"Tư vấn lựa chọn cân",consultNote:"Liên hệ QTN GLOBAL để được tư vấn mức cân phù hợp.",
 introHeading:"Giới thiệu cân điện tử EXCELL AWH4",introDetail:"EXCELL AWH4 là dòng cân kỹ thuật có độ chính xác cao, thiết kế chắc chắn và dễ sử dụng. Thiết bị có màn hình LCD 6 chữ số, độ phân giải 1/30.000, tốc độ xử lý cao và hỗ trợ hiệu chuẩn kỹ thuật số.",introDetail2:"Cân có nhiều mức tải trọng từ 1.5kg đến 30kg, đáp ứng các nhu cầu cân trọng lượng, cân đếm số lượng và kiểm tra trọng lượng trong sản xuất, kho vận và đóng gói.",
 specHeading:"Thông số kỹ thuật cân điện tử EXCELL AWH4",capacity:"Mức cân",division:"Bước nhảy",panSize:"Kích thước đĩa cân",scaleSize:"Kích thước cân",otherSpecs:"Thông số và tính năng khác",
@@ -980,7 +1027,7 @@ consultHeading:"Mua cân điện tử EXCELL AWH4 tại QTN GLOBAL",consultText:
 addCartHeading:"Thêm sản phẩm vào giỏ hàng",confirmAdd:"Xác nhận thêm vào giỏ",cartHeading:"Giỏ hàng",continueOrder:"Tiến hành đặt hàng",buyHeading:"Thông tin đặt hàng / báo giá",customerName:"Họ và tên *",customerPhone:"Số điện thoại *",customerCompany:"Tên công ty",customerTax:"Mã số thuế",customerInvoice:"Thông tin xuất hóa đơn",customerAddress:"Địa chỉ",requestType:"Nhu cầu",orderOption:"Đặt mua sản phẩm",quoteOption:"Yêu cầu báo giá",sendOrder:"Gửi yêu cầu"},
 en:{
 category:"Platform Scales",productTitle:"EXCELL AWH4 Electronic Scale",intro:"The EXCELL AWH4 electronic scale is made in Taiwan. This high-accuracy weighing scale features a sturdy, user-friendly design for weight checking, manufacturing, warehousing, packaging and industrial applications.",
-brand:"Brand:",origin:"Origin:",model:"Model:",capacityTitle:"Select capacity:",selectedCapacity:"Selected capacity:",addCart:"Add to cart",buyNow:"Buy now",consultTitle:"Scale consultation",consultNote:"Contact QTN GLOBAL for advice on selecting a suitable capacity.",
+brand:"Brand:",origin:"Origin:",model:"Model:",capacityTitle:"Select capacity:",selectedCapacity:"Selected capacity:",quoteRequest:"Request a quote",quoteHeading:"Request a quote for EXCELL AWH4",quoteInstruction:"Please select the capacity you need a quote for:",continueQuote:"Continue to send request",consultTitle:"Scale consultation",consultNote:"Contact QTN GLOBAL for advice on selecting a suitable capacity.",
 introHeading:"Introduction to the EXCELL AWH4 electronic scale",introDetail:"The EXCELL AWH4 is a high-accuracy technical scale with a sturdy, user-friendly design. It features a 6-digit LCD, 1/30,000 resolution, high-speed processing and digital calibration support.",introDetail2:"Available capacities range from 1.5kg to 30kg for weighing, parts counting and weight checking in manufacturing, warehousing and packaging.",
 specHeading:"EXCELL AWH4 technical specifications",capacity:"Capacity",division:"Graduation",panSize:"Weighing pan size",scaleSize:"Scale dimensions",otherSpecs:"Other specifications and functions",
 spec1:"Resolution: 1/30,000.",spec2:"High reading speed, 24-bit signal processing.",spec3:"Digital calibration.",spec4:"6-digit LCD display.",spec5:"Stainless steel weighing pan, 280 × 230 mm.",spec6:"Weighing function.",spec7:"Tare and zero functions.",spec8:"Parts counting function.",spec9:"Weight checking with HI-OK-LO alerts.",spec10:"Low-battery and full-charge alerts.",spec11:"Automatic stability indication.",spec12:"AC 110V/220V power and DC 6V/4Ah rechargeable battery.",spec13:"Operating temperature: 0°C ~ 40°C.",spec14:"Optional RS232 interface.",spec15:"OIML R76 accuracy standard.",spec16:"Designed for manufacturing, warehousing and packaging.",
@@ -989,7 +1036,7 @@ consultHeading:"Buy the EXCELL AWH4 electronic scale at QTN GLOBAL",consultText:
 addCartHeading:"Add product to cart",confirmAdd:"Confirm add to cart",cartHeading:"Shopping cart",continueOrder:"Proceed to order",buyHeading:"Order / quotation information",customerName:"Full name *",customerPhone:"Phone number *",customerCompany:"Company name",customerTax:"Tax code",customerInvoice:"Invoice information",customerAddress:"Address",requestType:"Request type",orderOption:"Place an order",quoteOption:"Request a quotation",sendOrder:"Submit request"},
 zh:{
 category:"台秤",productTitle:"EXCELL AWH4电子秤",intro:"EXCELL AWH4电子秤产自台湾，具有高精度、坚固耐用和操作简便等特点，适用于重量检查、生产、仓储、包装及工业应用。",
-brand:"品牌：",origin:"产地：",model:"型号：",capacityTitle:"选择量程：",selectedCapacity:"当前选择量程：",addCart:"加入购物车",buyNow:"立即购买",consultTitle:"选型咨询",consultNote:"请联系QTN GLOBAL获取合适量程的选型建议。",
+brand:"品牌：",origin:"产地：",model:"型号：",capacityTitle:"选择量程：",selectedCapacity:"当前选择量程：",quoteRequest:"申请报价",quoteHeading:"申请EXCELL AWH4电子秤报价",quoteInstruction:"请选择需要报价的量程：",continueQuote:"继续发送请求",consultTitle:"选型咨询",consultNote:"请联系QTN GLOBAL获取合适量程的选型建议。",
 introHeading:"EXCELL AWH4电子秤介绍",introDetail:"EXCELL AWH4是一款高精度技术秤，结构坚固且易于使用。配备6位LCD显示屏，分辨率为1/30,000，具有高速处理和数字校准功能。",introDetail2:"提供1.5kg至30kg多种量程，可用于生产、仓储和包装中的称重、计数及重量检查。",
 specHeading:"EXCELL AWH4技术参数",capacity:"量程",division:"分度值",panSize:"秤盘尺寸",scaleSize:"秤体尺寸",otherSpecs:"其他参数与功能",
 spec1:"分辨率：1/30,000。",spec2:"高速读取，24位信号处理。",spec3:"数字校准。",spec4:"6位LCD显示屏。",spec5:"不锈钢秤盘，尺寸280 × 230毫米。",spec6:"称重功能。",spec7:"去皮和置零功能。",spec8:"计数功能。",spec9:"重量检查及HI-OK-LO提示。",spec10:"低电量及充满电提示。",spec11:"自动稳定指示。",spec12:"AC 110V/220V电源及DC 6V/4Ah充电电池。",spec13:"工作温度：0°C ~ 40°C。",spec14:"可选RS232接口。",spec15:"OIML R76准确度标准。",spec16:"适用于生产、仓储和包装。",
