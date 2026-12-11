@@ -81,6 +81,12 @@ if (Number(product.id) === 15) {
 if (Number(product.id) === 16) {
     return "can-ban-ky-thuat-excell-si-132.html";
 }
+
+// Cân bàn điện tử Excell X4252 + FB530 - ID 17
+if (Number(product.id) === 17) {
+    return "can-ban-dien-tu-excell-x4252-fb530.html";
+}
+
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

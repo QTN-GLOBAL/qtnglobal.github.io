@@ -1504,7 +1504,7 @@ slug: "can-ban-ky-thuat-excell-si-132.html",
   {
     business:"measure",
     id:17,
-
+slug:"can-ban-dien-tu-excell-x4252-fb530",
     name:"Cân bàn điện tử Excell X4252 + FB530",
 
     category:"can-ban-dung",
