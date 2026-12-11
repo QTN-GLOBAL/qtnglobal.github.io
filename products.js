@@ -1402,7 +1402,7 @@ slug: "can-dien-tu-ky-thuat-excell-kps",
   {
     business:"measure",
     id:16,
-
+slug: "can-ban-ky-thuat-excell-si-132.html",
     name:"Cân bàn kỹ thuật Excell SI-132",
 
     category:"can-ban",

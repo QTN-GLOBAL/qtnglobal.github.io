@@ -77,6 +77,10 @@ if (Number(product.id) === 14) {
 if (Number(product.id) === 15) {
     return "can-dien-tu-ky-thuat-excell-kps.html";
 }
+// Cân bàn kỹ thuật Excell SI-132 - ID 16
+if (Number(product.id) === 16) {
+    return "can-ban-ky-thuat-excell-si-132.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
