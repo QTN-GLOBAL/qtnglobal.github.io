@@ -15,7 +15,7 @@
     <meta property="og:title" content="Cân bàn điện tử Excell X4252 + FB530 | QTN GLOBAL">
     <meta property="og:description" content="Bộ cân bàn công nghiệp Excell X4252 + FB530, mức cân 75kg–300kg, bàn cân 420 × 520mm, đầu cân LCD và pin sạc tích hợp.">
     <meta property="og:url" content="https://qtn-global.com/can-ban-dien-tu-excell-x4252-fb530.html">
-    <meta property="og:image" content="https://qtn-global.com/images/can-ban/fb530/main.jpg">
+    <meta property="og:image" content="https://qtn-global.com/images/can-ban-dung/fb530/main.jpg">
 
     <link rel="icon" href="images/favicon.png">
 
@@ -572,7 +572,7 @@
 </div>
             </div>
 
-            <div class="fj5-roduct-info">
+            <div class="fj5-product-info">
                 <h1 data-i18n="productTitle">Cân bàn điện tử Excell X4252 + FB530</h1>
                 <p data-i18n="intro">Cân bàn điện tử Excell X4252 + FB530 là bộ cân bàn công nghiệp sử dụng bàn cân X4252 kết hợp đầu cân FB530, phù hợp cho cân hàng hóa, sản xuất, kho vận và kiểm tra trọng lượng. Hệ thống hỗ trợ độ phân giải cao, cân trọng lượng, trừ bì, cộng dồn, cân kiểm tra HI-OK-LO, cân động vật, giữ trọng lượng và in dữ liệu.</p>
                 <div class="fj5-meta">
@@ -827,7 +827,13 @@
             name: "Cân bàn điện tử Excell X4252 + FB530", category: "can-ban-dung", folder: "fb530",
             brand: "Excell", origin: "Đài Loan",
             description: "Cân bàn điện tử Excell X4252 + FB530 là bộ cân bàn công nghiệp sử dụng bàn cân X4252 kết hợp đầu cân FB530, phù hợp cho cân hàng hóa, sản xuất, kho vận và kiểm tra trọng lượng.",
-            images: ["images/can-ban/fb530/main.jpg", "images/can-ban/fb530/1.jpg", "images/can-ban/fb530/2.jpg", "images/can-ban/fb530/3.jpg"],
+            images: [
+                "images/can-ban-dung/fb530/main.jpg",
+                "images/can-ban-dung/fb530/1.jpg",
+                "images/can-ban-dung/fb530/2.jpg",
+                "images/can-ban-dung/fb530/3.jpg",
+                "images/can-ban-dung/fb530/4.jpg"
+            ],
             capacities: ["75kg × 5g", "100kg × 10g", "150kg × 10g", "200kg × 20g", "300kg × 20g"]
         };
         window.currentProduct = fb530Product;
@@ -854,6 +860,25 @@
             fb530ImageIndex = (fb530ImageIndex + direction + fb530Product.images.length) % fb530Product.images.length;
             fb530SelectImage(fb530ImageIndex);
         }
+
+        // Tự động chuyển lần lượt 5 ảnh, mỗi 3 giây
+        let fb530AutoSlide = setInterval(function () {
+            fb530ChangeImage(1);
+        }, 3000);
+
+        // Dừng tự động khi người dùng chủ động chọn ảnh; tiếp tục chạy sau đó
+        function fb530RestartAutoSlide() {
+            clearInterval(fb530AutoSlide);
+            fb530AutoSlide = setInterval(function () {
+                fb530ChangeImage(1);
+            }, 3000);
+        }
+
+        const fb530OriginalSelectImage = fb530SelectImage;
+        fb530SelectImage = function(index) {
+            fb530OriginalSelectImage(index);
+            fb530RestartAutoSlide();
+        };
 
         function openFb530QuotePopup() {
             const popup = document.getElementById("fb530QuotePopup");
