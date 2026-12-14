@@ -86,7 +86,10 @@ if (Number(product.id) === 16) {
 if (Number(product.id) === 17) {
     return "can-ban-dien-tu-excell-x4252-fb530.html";
 }
-
+// Cân bàn điện tử Excell F60x60-KC3 - ID 18
+if (Number(product.id) === 18) {
+    return "can-ban-dien-tu-excell-f60x60-kc3.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

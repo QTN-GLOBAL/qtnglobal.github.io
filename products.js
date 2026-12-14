@@ -1605,6 +1605,7 @@ slug:"can-ban-dien-tu-excell-x4252-fb530",
 },{
     business:"measure",
     id:18,
+slug: "can-ban-dien-tu-excell-f60x60-kc3",
 
     name:"Cân bàn điện tử Excell F60x60-KC3",
 
