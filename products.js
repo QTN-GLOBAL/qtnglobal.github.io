@@ -2194,7 +2194,7 @@ slug: "can-dien-tu-chong-nuoc-hai-san-hz-8x",
 {
 business:"measure",
     id:24,
-
+slug: "can-dien-tu-chong-nuoc-man-super-ss",
     name:"Cân điện tử chống nước mặn SUPER SS",
 
     category:"can-chong-nuoc",
