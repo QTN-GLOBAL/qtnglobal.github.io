@@ -91,7 +91,7 @@ if (Number(product.id) === 18) {
     return "can-ban-dien-tu-excell-f60x60-kc3.html";
 }
 // Cân điện tử Excell AWH4 + Đèn cảnh báo 3 màu - ID 19
-if (Number(product.id) === 18) {
+if (Number(product.id) === 19) {
     return "can-dien-tu-excell-awh4-den-canh-bao-3-mau.html";
 }
     // Amway
