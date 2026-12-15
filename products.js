@@ -2005,7 +2005,7 @@ slug: "can-dien-tu-shinko-gs",
 {
 business:"measure",
     id:22,
-
+slug: "can-ky-thuat-oks-dj",
     name:"Cân kỹ thuật OKS – DJ",
 
     category:"can-phan-tich",

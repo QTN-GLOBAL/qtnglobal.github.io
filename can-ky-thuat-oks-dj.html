@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cân kỹ thuật OKS – DJ Đài Loan | QTN GLOBAL</title>
+
+    <meta name="description" content="Cân kỹ thuật OKS – DJ xuất xứ Đài Loan, gồm 7 model từ 320g đến 5200g, độ chia 0.01g. Tìm hiểu thông số và ứng dụng tại QTN GLOBAL.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://qtn-global.com/can-ky-thuat-oks-dj.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Cân kỹ thuật OKS – DJ Đài Loan | QTN GLOBAL">
+    <meta property="og:description" content="Tìm hiểu cân kỹ thuật OKS – DJ với 7 model, độ chia 0.01g, phù hợp phòng thí nghiệm và sản xuất.">
+    <meta property="og:url" content="https://qtn-global.com/can-ky-thuat-oks-dj.html">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:image" content="https://qtn-global.com/images/can-phan-tich/oks-dj/main.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cân kỹ thuật OKS – DJ | QTN GLOBAL">
+    <meta name="twitter:description" content="Thông số kỹ thuật và ứng dụng của cân kỹ thuật OKS – DJ.">
+
+    <link rel="stylesheet" href="css/style-base.css">
+    <link rel="stylesheet" href="css/style-home.css">
+    <link rel="stylesheet" href="css/style-detail-layout.css">
+    <link rel="stylesheet" href="css/style-mobile.css">
+
+    <style>
+        .oks-seo {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+            line-height: 1.8;
+            color: #333;
+            box-sizing: border-box;
+        }
+
+        .oks-breadcrumb {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .oks-breadcrumb a {
+            color: #174f91;
+            text-decoration: none;
+        }
+
+        .oks-seo h1 {
+            margin: 0 0 20px;
+            line-height: 1.4;
+        }
+
+        .oks-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .oks-image {
+            margin: 0;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .oks-image img {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        .oks-image figcaption {
+            margin-top: 10px;
+            color: #666;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .oks-seo h2 {
+            margin-top: 32px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .oks-seo h3 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .oks-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .oks-seo .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .oks-seo .spec-table th,
+        .oks-seo .spec-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .oks-seo .spec-table th {
+            background: #f3f4f6;
+        }
+
+        .oks-seo .oks-model-table th,
+        .oks-seo .oks-model-table td {
+            text-align: center;
+        }
+
+        .oks-cta {
+            margin-top: 32px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #f8fafc;
+        }
+
+        .oks-cta a {
+            display: inline-block;
+            margin: 8px 10px 0 0;
+            padding: 10px 18px;
+            border-radius: 6px;
+            background: #174f91;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .oks-cta a:hover {
+            opacity: 0.9;
+        }
+
+        /* Nút yêu cầu báo giá */
+        .oks-quote-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 22px 0 12px;
+        }
+
+        .oks-btn-quote {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            background: #174f91;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity .2s ease;
+        }
+
+        .oks-btn-quote:hover {
+            opacity: .9;
+        }
+
+        /* Popup báo giá */
+        .oks-quote-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            box-sizing: border-box;
+        }
+
+        .oks-quote-modal.active {
+            display: flex;
+        }
+
+        .oks-quote-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+        }
+
+        .oks-quote-dialog {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            padding: 26px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .2);
+            box-sizing: border-box;
+        }
+
+        .oks-quote-dialog h2 {
+            margin: 0 36px 10px 0;
+            color: #174f91;
+            font-size: 22px;
+        }
+
+        .oks-quote-dialog p {
+            margin: 0 0 18px;
+            color: #555;
+        }
+
+        .oks-quote-dialog label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .oks-quote-dialog select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #fff;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .oks-quote-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: #f1f3f5;
+            color: #333;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .oks-quote-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .oks-quote-modal-actions button {
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .oks-quote-cancel {
+            background: #eef2f6;
+            color: #333;
+        }
+
+        .oks-quote-confirm {
+            background: #174f91;
+            color: #fff;
+        }
+
+        body.oks-modal-open {
+            overflow: hidden;
+        }
+
+        .oks-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #f5f5f5;
+        }
+
+        .oks-slider > img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+        }
+
+        .oks-slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .6);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .oks-slider-prev {
+            left: 10px;
+        }
+
+        .oks-slider-next {
+            right: 10px;
+        }
+
+        .oks-slider-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .oks-thumb {
+            width: 75px;
+            height: 60px;
+            padding: 3px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .oks-thumb.active {
+            border-color: #c28b36;
+        }
+
+        .oks-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .oks-intro {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .oks-seo {
+                padding: 18px 12px 36px;
+            }
+
+            .oks-seo .spec-table th,
+            .oks-seo .spec-table td {
+                padding: 9px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .oks-slider-arrow {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .oks-thumb {
+                width: 62px;
+                height: 50px;
+            }
+
+            .oks-quote-dialog {
+                padding: 22px 18px;
+            }
+
+            .oks-quote-modal-actions {
+                flex-direction: column-reverse;
+            }
+
+            .oks-quote-modal-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-top">
+        <div class="header-top-inner">
+
+            <div class="logo-area">
+                <a href="index.html" class="brand-logo">
+                    <img src="images/logo.png" alt="QTN GLOBAL">
+                </a>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="tel:0905913636" class="header-action">
+                    <span class="header-action-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <span>
+                        <small data-i18n="headerHotline">HOTLINE</small>
+                        <strong>0905 913 636</strong>
+                    </span>
+                </a>
+
+                <a href="tel:0383598603" class="header-action">
+                    <span class="header-action-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </span>
+                    <span>
+                        <small data-i18n="headerSupport">HỖ TRỢ</small>
+                        <strong>0383 598 603</strong>
+                    </span>
+                </a>
+
+                <a href="https://zalo.me/0383598603"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="header-action header-social">
+                    <span class="header-action-icon">
+                        <span class="zalo-mark">Z</span>
+                    </span>
+                    <span>
+                        <small data-i18n="headerContact">LIÊN HỆ</small>
+                        <strong>Zalo</strong>
+                    </span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Giữ lại để tương thích với các script cũ -->
+    <div class="header-info legacy-header-info" aria-hidden="true">
+        <h2 id="headerTitle"></h2>
+        <ul id="headerList"></ul>
+    </div>
+
+    <nav class="navbar">
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open Menu"
+                data-i18n-aria-label="menuOpen">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-content" id="navContent">
+
+            <button class="menu-close"
+                    id="menuClose"
+                    aria-label="Close Menu"
+                    data-i18n-aria-label="menuClose">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <a href="index.html" class="nav-home-link">
+                <i class="fas fa-house"></i>
+                <span data-i18n="home">Trang chủ</span>
+            </a>
+
+            <div class="nav-dropdown">
+                <a href="index.html" class="nav-dropdown-toggle">
+                    <i class="fas fa-scale-balanced"></i>
+                    <span data-i18n="products">Sản phẩm</span>
+                    <i class="fas fa-chevron-down nav-chevron"></i>
+                </a>
+
+                <div class="nav-dropdown-menu">
+                    <a href="can-ban-dien-tu.html" data-i18n="catElectronicPlatform">Cân bàn điện tử</a>
+                    <a href="#" onclick="goHomeAndCategory('can-ban');return false;" data-i18n="catPlatform">Cân bàn</a>
+                    <a href="#" onclick="goHomeAndCategory('can-ban-dung');return false;" data-i18n="catStandPlatform">Cân bàn đứng</a>
+                    <a href="#" onclick="goHomeAndCategory('can-dem');return false;" data-i18n="catCountingScale">Cân đếm</a>
+                    <a href="#" onclick="goHomeAndCategory('can-treo');return false;" data-i18n="catCraneScale">Cân treo</a>
+                    <a href="#" onclick="goHomeAndCategory('dau-can-dien-tu');return false;" data-i18n="catIndicator">Đầu cân điện tử</a>
+                    <a href="#" onclick="goHomeAndCategory('can-phan-tich');return false;" data-i18n="catAnalyticalScale">Cân phân tích</a>
+                    <a href="#" onclick="goHomeAndCategory('can-chong-nuoc');return false;" data-i18n="catWaterproofScale">Cân chống nước</a>
+                    <a href="#" onclick="goHomeAndCategory('can-in-tem-ma-vach');return false;" data-i18n="catLabelScale">Cân in tem mã vạch</a>
+                    <a href="#" onclick="goHomeAndCategory('can-ghe-ngoi');return false;" data-i18n="catChairScale">Cân ghế ngồi</a>
+                    <a href="#" onclick="goHomeAndCategory('air-purifier');return false;" data-i18n="catAirPurifier">Máy lọc không khí</a>
+                    <a href="#" onclick="goHomeAndCategory('air-filter');return false;" data-i18n="catAirFilter">Phụ kiện máy lọc không khí</a>
+                    <a href="#" onclick="goHomeAndCategory('water-purifier');return false;" data-i18n="catWaterPurifier">Máy lọc nước</a>
+                    <a href="#" onclick="goHomeAndCategory('water-filter');return false;" data-i18n="catWaterFilter">Lõi lọc &amp; phụ kiện</a>
+                </div>
+            </div>
+
+            <a href="about.html">
+                <i class="fas fa-circle-info"></i>
+                <span data-i18n="about">Giới thiệu</span>
+            </a>
+
+            <a href="#"
+               onclick="document.getElementById('contactSection')?.scrollIntoView({behavior:'smooth'});return false;"
+               aria-label="Company"
+               data-i18n-aria-label="company">
+                <i class="fas fa-industry"></i>
+            </a>
+
+            <a href="news.html">
+                <i class="fas fa-newspaper"></i>
+                <span data-i18n="news">Tin tức</span>
+            </a>
+
+            <a href="#" onclick="goContact();return false;">
+                <i class="fas fa-phone"></i>
+                <span data-i18n="contact">Liên hệ</span>
+            </a>
+
+            <div class="search-box">
+                <input id="searchInput"
+                       type="text"
+                       autocomplete="off"
+                       data-i18n-placeholder="searchPlaceholder"
+                       placeholder="Tìm kiếm sản phẩm...">
+
+                <button type="button"
+                        onclick="runSearch()"
+                        aria-label="Tìm kiếm"
+                        data-i18n-aria-label="search">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <div class="language-switcher">
+                <select id="languageSelect"
+                        aria-label="Select language"
+                        data-i18n-aria-label="selectLanguage">
+                    <option value="vi">🇻🇳 Tiếng Việt</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="zh">🇨🇳 中文</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="menu-overlay" id="menuOverlay"></div>
+    </nav>
+</header>
+
+<main class="oks-seo">
+    <nav class="oks-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html" data-oks-i18n="home">Trang chủ</a> /
+        <a href="index.html?search=OKS" data-oks-i18n="brand">Cân kỹ thuật OKS</a> /
+        <span data-oks-i18n="breadcrumbProduct">Cân kỹ thuật OKS – DJ</span>
+    </nav>
+
+    <h1 data-oks-i18n="h1">Cân kỹ thuật OKS – DJ Đài Loan | Độ chia 0.01g</h1>
+
+    <section class="oks-intro">
+        <figure class="oks-image">
+            <div class="oks-slider">
+                <button type="button" class="oks-slider-arrow oks-slider-prev" aria-label="Ảnh trước">&#10094;</button>
+                <img id="oksMainImage" src="images/can-phan-tich/oks-dj/main.jpg"
+                     alt="Cân kỹ thuật OKS – DJ Đài Loan" width="600" height="450" fetchpriority="high">
+                <button type="button" class="oks-slider-arrow oks-slider-next" aria-label="Ảnh tiếp theo">&#10095;</button>
+            </div>
+            <div class="oks-slider-thumbnails">
+                <button type="button" class="oks-thumb active" data-image="images/can-phan-tich/oks-dj/main.jpg" aria-label="Ảnh chính"><img src="images/can-phan-tich/oks-dj/main.jpg" alt="Cân kỹ thuật OKS DJ ảnh chính"></button>
+                <button type="button" class="oks-thumb" data-image="images/can-phan-tich/oks-dj/1.jpg" aria-label="Ảnh 1"><img src="images/can-phan-tich/oks-dj/1.jpg" alt="Cân kỹ thuật OKS DJ ảnh 1"></button>
+                <button type="button" class="oks-thumb" data-image="images/can-phan-tich/oks-dj/2.jpg" aria-label="Ảnh 2"><img src="images/can-phan-tich/oks-dj/2.jpg" alt="Cân kỹ thuật OKS DJ ảnh 2"></button>
+                <button type="button" class="oks-thumb" data-image="images/can-phan-tich/oks-dj/3.jpg" aria-label="Ảnh 3"><img src="images/can-phan-tich/oks-dj/3.jpg" alt="Cân kỹ thuật OKS DJ ảnh 3"></button>
+                <button type="button" class="oks-thumb" data-image="images/can-phan-tich/oks-dj/4.jpg" aria-label="Ảnh 4"><img src="images/can-phan-tich/oks-dj/4.jpg" alt="Cân kỹ thuật OKS DJ ảnh 4"></button>
+            </div>
+            <figcaption data-oks-i18n="imageCaption">Cân kỹ thuật OKS – DJ, xuất xứ Đài Loan.</figcaption>
+        </figure>
+
+        <div>
+            <p data-oks-i18n="intro1">Cân kỹ thuật OKS – DJ là dòng cân điện tử độ chính xác cao, thiết kế nhỏ gọn, màn hình LCD dễ quan sát và hoạt động ổn định. Sản phẩm phù hợp cho phòng thí nghiệm, cửa hàng vàng bạc, kiểm tra mẫu, sản xuất và nghiên cứu kỹ thuật.</p>
+            <p data-oks-i18n="intro2">Dòng OKS – DJ có 7 model với mức cân từ 320g đến 5200g. Tất cả các model trong bảng thông số đều có bước nhảy 0.01g; kích thước đĩa cân và thân cân thay đổi theo từng nhóm model.</p>
+            <p><strong data-oks-i18n="brandLabel">Thương hiệu:</strong> <span>OKS</span></p>
+            <p><strong data-oks-i18n="originLabel">Xuất xứ:</strong> <span data-oks-i18n="origin">Đài Loan</span></p>
+            <p><strong data-oks-i18n="capacityLabel">Mức cân:</strong> 320g / 500g / 600g / 1200g / 2200g / 3200g / 5200g</p>
+            <p><strong data-oks-i18n="divisionLabel">Bước nhảy:</strong> 0.01g</p>
+            <p><strong data-oks-i18n="functionsLabel">Chức năng:</strong> <span data-oks-i18n="functions">Cân trọng lượng, trừ bì, đếm mẫu</span></p>
+            <div class="oks-quote-actions"><button type="button" class="oks-btn-quote" onclick="openOksQuotePopup()" data-oks-i18n="quoteButton">Yêu cầu báo giá</button></div>
+            <p><a href="index.html?search=OKS" data-oks-i18n="viewProducts">Xem sản phẩm OKS</a></p>
+        </div>
+    </section>
+
+    <section>
+        <h2 data-oks-i18n="specTitle">1. Thông số kỹ thuật cân kỹ thuật OKS – DJ</h2>
+        <div class="oks-table-wrap">
+            <table class="spec-table">
+                <tbody>
+                    <tr><th data-oks-i18n="specBrand">Thương hiệu</th><td>OKS</td></tr>
+                    <tr><th data-oks-i18n="specOrigin">Xuất xứ</th><td data-oks-i18n="origin">Đài Loan</td></tr>
+                    <tr><th data-oks-i18n="specDisplay">Màn hình</th><td data-oks-i18n="display">LCD nền sáng, dễ quan sát</td></tr>
+                    <tr><th data-oks-i18n="specSensor">Cảm biến</th><td data-oks-i18n="sensor">Cảm biến tải độ chính xác cao</td></tr>
+                    <tr><th data-oks-i18n="specStability">Độ ổn định</th><td data-oks-i18n="stability">Độ ổn định nhanh</td></tr>
+                    <tr><th data-oks-i18n="specPlate">Đĩa cân</th><td data-oks-i18n="plate">Inox chống gỉ</td></tr>
+                    <tr><th data-oks-i18n="specFunctions">Chức năng</th><td data-oks-i18n="functions">Cân trọng lượng, trừ bì, đếm mẫu</td></tr>
+                    <tr><th data-oks-i18n="specUnits">Đơn vị cân</th><td>g / oz / ct</td></tr>
+                    <tr><th data-oks-i18n="specPower">Nguồn điện</th><td data-oks-i18n="power">Adapter AC hoặc pin sạc</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2 data-oks-i18n="modelTitle">2. Các model cân OKS – DJ</h2>
+        <p data-oks-i18n="modelIntro">Cân kỹ thuật OKS – DJ có 7 model. Mức cân, bước nhảy và kích thước từng model được trình bày trong bảng dưới đây.</p>
+        <div class="oks-table-wrap">
+            <table class="spec-table oks-model-table">
+                <thead><tr><th>Model</th><th data-oks-i18n="capacityHead">Mức cân</th><th data-oks-i18n="divisionHead">Bước nhảy</th><th data-oks-i18n="plateSizeHead">Kích thước đĩa cân</th><th data-oks-i18n="scaleSizeHead">Kích thước cân</th></tr></thead>
+                <tbody>
+                    <tr><td>OKS-DJ 320A</td><td>320g</td><td>0.01g</td><td>Ø118mm</td><td>270 × 178 × 165mm</td></tr>
+                    <tr><td>OKS-DJ 502A</td><td>500g</td><td>0.01g</td><td>Ø118mm</td><td>270 × 178 × 165mm</td></tr>
+                    <tr><td>OKS-DJ 602A</td><td>600g</td><td>0.01g</td><td>157 × 148mm</td><td>235 × 182 × 75mm</td></tr>
+                    <tr><td>OKS-DJ 1202A</td><td>1200g</td><td>0.01g</td><td>157 × 148mm</td><td>235 × 182 × 75mm</td></tr>
+                    <tr><td>OKS-DJ 2202A</td><td>2200g</td><td>0.01g</td><td>157 × 148mm</td><td>235 × 182 × 75mm</td></tr>
+                    <tr><td>OKS-DJ 3202A</td><td>3200g</td><td>0.01g</td><td>157 × 148mm</td><td>235 × 182 × 75mm</td></tr>
+                    <tr><td>OKS-DJ 5202A</td><td>5200g</td><td>0.01g</td><td>157 × 148mm</td><td>235 × 182 × 75mm</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p data-oks-i18n="modelAdvice">Khi lựa chọn model, cần đối chiếu mức cân tối đa với khối lượng mẫu thường xuyên cần cân và kiểm tra kích thước đĩa cân phù hợp với vật mẫu.</p>
+    </section>
+
+    <section>
+        <h2 data-oks-i18n="featureTitle">3. Đặc điểm và chức năng của cân kỹ thuật OKS – DJ</h2>
+        <h3 data-oks-i18n="feature1Title">Màn hình LCD nền sáng</h3><p data-oks-i18n="feature1Text">Màn hình LCD có nền sáng giúp người dùng dễ quan sát kết quả cân trong quá trình thao tác.</p>
+        <h3 data-oks-i18n="feature2Title">Cảm biến tải độ chính xác cao</h3><p data-oks-i18n="feature2Text">Cảm biến tải được thiết kế cho các thao tác cân kỹ thuật với bước nhảy 0.01g theo thông số các model được cung cấp.</p>
+        <h3 data-oks-i18n="feature3Title">Đĩa cân inox chống gỉ</h3><p data-oks-i18n="feature3Text">Đĩa cân bằng inox chống gỉ, thuận tiện cho việc đặt mẫu và vệ sinh sau khi sử dụng.</p>
+        <h3 data-oks-i18n="feature4Title">Các chức năng cân</h3><p data-oks-i18n="feature4Text">Sản phẩm hỗ trợ cân trọng lượng, trừ bì và đếm mẫu; đơn vị cân gồm g, oz và ct.</p>
+        <h3 data-oks-i18n="feature5Title">Nguồn điện linh hoạt</h3><p data-oks-i18n="feature5Text">Cân sử dụng adapter AC hoặc pin sạc theo thông tin cấu hình được cung cấp.</p>
+    </section>
+
+    <section>
+        <h2 data-oks-i18n="applicationTitle">4. Ứng dụng của cân kỹ thuật OKS – DJ</h2>
+        <p data-oks-i18n="applicationIntro">Với thiết kế nhỏ gọn, bước nhảy 0.01g và các chức năng cân cơ bản, OKS – DJ phù hợp tham khảo cho nhiều công việc cân kỹ thuật như:</p>
+        <ul>
+            <li data-oks-i18n="application1">Cân mẫu và kiểm tra khối lượng trong phòng thí nghiệm.</li>
+            <li data-oks-i18n="application2">Cân vàng bạc, đá quý và các vật mẫu nhỏ tại cửa hàng chuyên dụng.</li>
+            <li data-oks-i18n="application3">Kiểm tra mẫu, cân nguyên liệu và vật tư trong sản xuất.</li>
+            <li data-oks-i18n="application4">Phục vụ hoạt động nghiên cứu và kiểm tra kỹ thuật.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2 data-oks-i18n="chooseTitle">5. Cách lựa chọn model OKS – DJ</h2>
+        <p data-oks-i18n="chooseIntro">Để chọn model phù hợp, hãy xác định mức cân tối đa cần dùng, kích thước vật mẫu và kiểu thao tác cân thực tế.</p>
+        <ul>
+            <li data-oks-i18n="choose1">Chọn mức cân phù hợp với khối lượng mẫu lớn nhất.</li>
+            <li data-oks-i18n="choose2">Đối chiếu kích thước đĩa cân Ø118mm hoặc 157 × 148mm theo model.</li>
+            <li data-oks-i18n="choose3">Xác định nhu cầu sử dụng chức năng cân trọng lượng, trừ bì và đếm mẫu.</li>
+        </ul>
+    </section>
+
+    <section class="oks-cta">
+        <h2 data-oks-i18n="qtnTitle">6. Tìm hiểu cân kỹ thuật OKS tại QTN GLOBAL</h2>
+        <p data-oks-i18n="qtnText">QTN GLOBAL hỗ trợ khách hàng tìm hiểu thông số và lựa chọn model cân kỹ thuật theo nhu cầu sử dụng. Vui lòng cung cấp model hoặc mức cân cần sử dụng để được tư vấn.</p>
+        <a href="index.html" onclick="sessionStorage.setItem('searchKeyword', 'OKS');" data-oks-i18n="viewAll">Xem sản phẩm cân kỹ thuật OKS</a>
+        <a href="index.html#contact" data-oks-i18n="contact">Liên hệ QTN GLOBAL</a>
+    </section>
+</main>
+
+<!-- POPUP YÊU CẦU BÁO GIÁ -->
+<div id="oksQuotePopup" class="oks-quote-modal" aria-hidden="true">
+    <div class="oks-quote-backdrop" onclick="closeOksQuotePopup()"></div>
+    <div class="oks-quote-dialog" role="dialog" aria-modal="true" aria-labelledby="oksQuoteTitle">
+        <button type="button" class="oks-quote-close" onclick="closeOksQuotePopup()" aria-label="Đóng">×</button>
+        <h2 id="oksQuoteTitle" data-oks-i18n="quoteTitle">Yêu cầu báo giá</h2>
+        <p data-oks-i18n="quoteDescription">Vui lòng chọn model cần báo giá.</p>
+        <label for="oksProductSpec" data-oks-i18n="modelLabel">Model cân</label>
+        <select id="oksProductSpec" required>
+            <option value="" data-oks-i18n="quoteSelectPlaceholder">-- Chọn model --</option>
+            <option value="OKS-DJ 320A – 320g × 0.01g">OKS-DJ 320A – 320g × 0.01g</option>
+            <option value="OKS-DJ 502A – 500g × 0.01g">OKS-DJ 502A – 500g × 0.01g</option>
+            <option value="OKS-DJ 602A – 600g × 0.01g">OKS-DJ 602A – 600g × 0.01g</option>
+            <option value="OKS-DJ 1202A – 1200g × 0.01g">OKS-DJ 1202A – 1200g × 0.01g</option>
+            <option value="OKS-DJ 2202A – 2200g × 0.01g">OKS-DJ 2202A – 2200g × 0.01g</option>
+            <option value="OKS-DJ 3202A – 3200g × 0.01g">OKS-DJ 3202A – 3200g × 0.01g</option>
+            <option value="OKS-DJ 5202A – 5200g × 0.01g">OKS-DJ 5202A – 5200g × 0.01g</option>
+        </select>
+        <div class="oks-quote-modal-actions">
+            <button type="button" class="oks-quote-cancel" onclick="closeOksQuotePopup()" data-oks-i18n="quoteCancel">Hủy</button>
+            <button type="button" class="oks-quote-confirm" onclick="sendOksQuoteRequest()" data-oks-i18n="quoteConfirm">Tiếp tục gửi yêu cầu</button>
+        </div>
+    </div>
+</div>
+
+<footer id="contactSection" class="footer">
+    <div class="footer-container">
+
+        <div class="footer-column footer-company">
+            <div class="footer-logo">
+                <img src="images/logo.png" alt="QTN GLOBAL">
+
+                <div class="footer-brand">
+                    <h2>QTN GLOBAL</h2>
+                    <span data-i18n="footerSlogan">Chính xác trong từng giá trị</span>
+                </div>
+            </div>
+
+            <p data-oks-i18n="footerDescription">
+                Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell,
+                thiết bị đo lường và giải pháp cân công nghiệp.
+            </p>
+
+            <p>
+                <i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="addressText"></span>
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-oks-i18n="footerContactTitle">Liên hệ</h3>
+
+            <p>
+                <i class="fas fa-phone"></i>
+                <a href="tel:0905913636">0905 913 636</a>
+            </p>
+
+            <p>
+                <i class="fas fa-headset"></i>
+                <a href="tel:0383598603">0383 598 603</a>
+            </p>
+
+            <p>
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:inforqtn@gmail.com">inforqtn@gmail.com</a>
+            </p>
+
+            <p>
+                <i class="fas fa-globe"></i>
+                <a href="https://qtn-global.com" target="_blank" rel="noopener noreferrer">qtn-global.com</a>
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-oks-i18n="footerCategoryTitle">Danh mục</h3>
+
+            <div class="footer-menu">
+                <a href="index.html" data-i18n="home">Trang chủ</a>
+                <a href="about.html" data-i18n="about">Giới thiệu</a>
+                <a href="news.html" data-i18n="news">Tin tức</a>
+                <a href="contact.html" data-i18n="contact">Liên hệ</a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-oks-i18n="footerConnectTitle">Kết nối</h3>
+
+            <div class="footer-social">
+                <a href="#">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+
+                <a href="https://zalo.me/0383598603" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Zalo</span>
+                </a>
+
+                <a href="mailto:inforqtn@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom" id="admin-entry">
+        © 2026 QTN GLOBAL. All Rights Reserved.
+    </div>
+</footer>
+
+<!-- WEBSITE SCRIPTS -->
+<script src="products.js"></script>
+<script src="products-i18n.js"></script>
+
+<!-- GẮN TRANG SEO VỚI SẢN PHẨM ID 22 -->
+<script>
+(function () {
+    const productList = window.products || [];
+
+    const rawProduct = productList.find(function (item) {
+        return Number(item.id) === 22;
+    });
+
+    if (!rawProduct) {
+        console.error("Không tìm thấy sản phẩm ID 22 trong products.js");
+        return;
+    }
+
+    let selectedProduct = rawProduct;
+
+    if (typeof getTranslatedProduct === "function") {
+        selectedProduct = getTranslatedProduct(rawProduct) || rawProduct;
+    }
+
+    window.currentProduct = selectedProduct;
+})();
+</script>
+
+<script src="js/news-data.js"></script>
+<script src="js/news-i18n.js"></script>
+<script src="js/script-i18n.js"></script>
+<script src="js/script-base.js"></script>
+<script src="js/search-system.js"></script>
+<script src="js/script-init-new.js"></script>
+<script src="js/script-home.js"></script>
+<script src="js/script-news.js"></script>
+<script src="js/script-detail.js"></script>
+<script src="js/i18n-sync-tool.js"></script>
+<script src="js/slider-hero.js"></script>
+<script src="js/slider-brand.js"></script>
+<script src="js/slider-best-seller.js"></script>
+<script src="js/app-router.js"></script>
+<script src="js/script-mobile-menu.js"></script>
+<script src="js/script-admin-entry.js"></script>
+
+<!-- DỊCH RIÊNG NỘI DUNG SEO OKS – DJ -->
+<script>
+const oksTranslations = {
+ vi: {
+  home:"Trang chủ", brand:"Cân kỹ thuật OKS", breadcrumbProduct:"Cân kỹ thuật OKS – DJ",
+  h1:"Cân kỹ thuật OKS – DJ Đài Loan | Độ chia 0.01g", imageCaption:"Cân kỹ thuật OKS – DJ, xuất xứ Đài Loan.",
+  intro1:"Cân kỹ thuật OKS – DJ là dòng cân điện tử độ chính xác cao, thiết kế nhỏ gọn, màn hình LCD dễ quan sát và hoạt động ổn định. Sản phẩm phù hợp cho phòng thí nghiệm, cửa hàng vàng bạc, kiểm tra mẫu, sản xuất và nghiên cứu kỹ thuật.",
+  intro2:"Dòng OKS – DJ có 7 model với mức cân từ 320g đến 5200g. Tất cả các model trong bảng thông số đều có bước nhảy 0.01g; kích thước đĩa cân và thân cân thay đổi theo từng nhóm model.",
+  brandLabel:"Thương hiệu:",originLabel:"Xuất xứ:",origin:"Đài Loan",capacityLabel:"Mức cân:",divisionLabel:"Bước nhảy:",functionsLabel:"Chức năng:",functions:"Cân trọng lượng, trừ bì, đếm mẫu",viewProducts:"Xem sản phẩm OKS",
+  specTitle:"1. Thông số kỹ thuật cân kỹ thuật OKS – DJ",specBrand:"Thương hiệu",specOrigin:"Xuất xứ",specDisplay:"Màn hình",display:"LCD nền sáng, dễ quan sát",specSensor:"Cảm biến",sensor:"Cảm biến tải độ chính xác cao",specStability:"Độ ổn định",stability:"Độ ổn định nhanh",specPlate:"Đĩa cân",plate:"Inox chống gỉ",specFunctions:"Chức năng",specUnits:"Đơn vị cân",specPower:"Nguồn điện",power:"Adapter AC hoặc pin sạc",
+  modelTitle:"2. Các model cân OKS – DJ",modelIntro:"Cân kỹ thuật OKS – DJ có 7 model. Mức cân, bước nhảy và kích thước từng model được trình bày trong bảng dưới đây.",capacityHead:"Mức cân",divisionHead:"Bước nhảy",plateSizeHead:"Kích thước đĩa cân",scaleSizeHead:"Kích thước cân",modelAdvice:"Khi lựa chọn model, cần đối chiếu mức cân tối đa với khối lượng mẫu thường xuyên cần cân và kiểm tra kích thước đĩa cân phù hợp với vật mẫu.",
+  featureTitle:"3. Đặc điểm và chức năng của cân kỹ thuật OKS – DJ",feature1Title:"Màn hình LCD nền sáng",feature1Text:"Màn hình LCD có nền sáng giúp người dùng dễ quan sát kết quả cân trong quá trình thao tác.",feature2Title:"Cảm biến tải độ chính xác cao",feature2Text:"Cảm biến tải được thiết kế cho các thao tác cân kỹ thuật với bước nhảy 0.01g theo thông số các model được cung cấp.",feature3Title:"Đĩa cân inox chống gỉ",feature3Text:"Đĩa cân bằng inox chống gỉ, thuận tiện cho việc đặt mẫu và vệ sinh sau khi sử dụng.",feature4Title:"Các chức năng cân",feature4Text:"Sản phẩm hỗ trợ cân trọng lượng, trừ bì và đếm mẫu; đơn vị cân gồm g, oz và ct.",feature5Title:"Nguồn điện linh hoạt",feature5Text:"Cân sử dụng adapter AC hoặc pin sạc theo thông tin cấu hình được cung cấp.",
+  applicationTitle:"4. Ứng dụng của cân kỹ thuật OKS – DJ",applicationIntro:"Với thiết kế nhỏ gọn, bước nhảy 0.01g và các chức năng cân cơ bản, OKS – DJ phù hợp tham khảo cho nhiều công việc cân kỹ thuật như:",application1:"Cân mẫu và kiểm tra khối lượng trong phòng thí nghiệm.",application2:"Cân vàng bạc, đá quý và các vật mẫu nhỏ tại cửa hàng chuyên dụng.",application3:"Kiểm tra mẫu, cân nguyên liệu và vật tư trong sản xuất.",application4:"Phục vụ hoạt động nghiên cứu và kiểm tra kỹ thuật.",
+  chooseTitle:"5. Cách lựa chọn model OKS – DJ",chooseIntro:"Để chọn model phù hợp, hãy xác định mức cân tối đa cần dùng, kích thước vật mẫu và kiểu thao tác cân thực tế.",choose1:"Chọn mức cân phù hợp với khối lượng mẫu lớn nhất.",choose2:"Đối chiếu kích thước đĩa cân Ø118mm hoặc 157 × 148mm theo model.",choose3:"Xác định nhu cầu sử dụng chức năng cân trọng lượng, trừ bì và đếm mẫu.",qtnTitle:"6. Tìm hiểu cân kỹ thuật OKS tại QTN GLOBAL",qtnText:"QTN GLOBAL hỗ trợ khách hàng tìm hiểu thông số và lựa chọn model cân kỹ thuật theo nhu cầu sử dụng. Vui lòng cung cấp model hoặc mức cân cần sử dụng để được tư vấn.",viewAll:"Xem sản phẩm cân kỹ thuật OKS",contact:"Liên hệ QTN GLOBAL",
+  footerDescription:"Chuyên cung cấp cân điện tử, đầu cân và thiết bị cân công nghiệp.",footerContactTitle:"Liên hệ",footerCategoryTitle:"Danh mục",footerConnectTitle:"Kết nối",quoteButton:"Yêu cầu báo giá",quoteTitle:"Yêu cầu báo giá",quoteDescription:"Vui lòng chọn model cần báo giá.",modelLabel:"Model cân",quoteSelectPlaceholder:"-- Chọn model --",quoteCancel:"Hủy",quoteConfirm:"Tiếp tục gửi yêu cầu",quoteRequired:"Vui lòng chọn model cân."
+ },
+ en: {
+  home:"Home",brand:"OKS Technical Scales",breadcrumbProduct:"OKS – DJ Technical Scale",h1:"OKS – DJ Technical Scale from Taiwan | 0.01g Readability",imageCaption:"OKS – DJ technical scale, made in Taiwan.",
+  intro1:"The OKS – DJ is a high-precision electronic technical scale with a compact design, easy-to-read LCD display and stable operation. It is suitable for laboratories, jewelry shops, sample inspection, production and technical research.",intro2:"The OKS – DJ series includes 7 models with capacities from 320g to 5200g. All models listed have a 0.01g division; pan and scale dimensions vary by model group.",brandLabel:"Brand:",originLabel:"Origin:",origin:"Taiwan",capacityLabel:"Capacity:",divisionLabel:"Division:",functionsLabel:"Functions:",functions:"Weighing, tare and piece counting",viewProducts:"View OKS products",
+  specTitle:"1. OKS – DJ Technical Specifications",specBrand:"Brand",specOrigin:"Origin",specDisplay:"Display",display:"Backlit LCD for easy reading",specSensor:"Sensor",sensor:"High-precision load sensor",specStability:"Stability",stability:"Fast stabilization",specPlate:"Weighing pan",plate:"Rust-resistant stainless steel",specFunctions:"Functions",specUnits:"Weighing units",specPower:"Power supply",power:"AC adapter or rechargeable battery",
+  modelTitle:"2. OKS – DJ Models",modelIntro:"The OKS – DJ technical scale is available in 7 models. Capacity, division and dimensions are listed below.",capacityHead:"Capacity",divisionHead:"Division",plateSizeHead:"Pan size",scaleSizeHead:"Scale dimensions",modelAdvice:"Select a model by comparing its maximum capacity with the sample weight and checking that the pan dimensions suit the sample.",
+  featureTitle:"3. OKS – DJ Features and Functions",feature1Title:"Backlit LCD display",feature1Text:"The backlit LCD helps users read weighing results during operation.",feature2Title:"High-precision load sensor",feature2Text:"The load sensor is designed for technical weighing with the 0.01g division specified for these models.",feature3Title:"Stainless steel pan",feature3Text:"The rust-resistant stainless steel pan provides a practical surface for placing samples and cleaning after use.",feature4Title:"Weighing functions",feature4Text:"The scale supports weighing, tare and piece counting, with g, oz and ct units.",feature5Title:"Flexible power supply",feature5Text:"The scale uses an AC adapter or rechargeable battery, according to the supplied product information.",
+  applicationTitle:"4. Applications of the OKS – DJ Technical Scale",applicationIntro:"With its compact design, 0.01g division and basic weighing functions, the OKS – DJ can be considered for technical weighing tasks such as:",application1:"Weighing and checking samples in laboratories.",application2:"Weighing precious metals, gemstones and small samples in specialist shops.",application3:"Sample inspection and weighing materials in production.",application4:"Technical research and inspection activities.",chooseTitle:"5. How to Choose an OKS – DJ Model",chooseIntro:"Choose a suitable model by identifying the required maximum capacity, sample dimensions and actual weighing workflow.",choose1:"Select a capacity that accommodates the heaviest sample.",choose2:"Check whether the model's Ø118mm or 157 × 148mm pan suits the sample.",choose3:"Identify whether weighing, tare and piece counting are required.",qtnTitle:"6. OKS Technical Scales at QTN GLOBAL",qtnText:"QTN GLOBAL helps customers review specifications and select a technical scale model for their needs. Please provide the model or required capacity for consultation.",viewAll:"View OKS technical scales",contact:"Contact QTN GLOBAL",footerDescription:"Supplier of electronic scales, weighing indicators and industrial weighing equipment.",footerContactTitle:"Contact",footerCategoryTitle:"Categories",footerConnectTitle:"Connect",quoteButton:"Request a Quote",quoteTitle:"Request a Quote",quoteDescription:"Please select the model you would like a quote for.",modelLabel:"Scale model",quoteSelectPlaceholder:"-- Select a model --",quoteCancel:"Cancel",quoteConfirm:"Continue to email",quoteRequired:"Please select a scale model."
+ },
+ zh: {
+  home:"首页",brand:"OKS 精密电子秤",breadcrumbProduct:"OKS – DJ 精密电子秤",h1:"OKS – DJ 精密电子秤（台湾）| 分度值 0.01g",imageCaption:"OKS – DJ 精密电子秤，台湾制造。",
+  intro1:"OKS – DJ 是一系列高精度电子秤，机身小巧，配有易于读取的 LCD 显示屏，运行稳定。适用于实验室、珠宝店、样品检测、生产和技术研究。",intro2:"OKS – DJ 系列共有 7 种型号，量程从 320g 至 5200g。下表所列型号的分度值均为 0.01g；秤盘和秤体尺寸因型号组别而异。",brandLabel:"品牌：",originLabel:"产地：",origin:"台湾",capacityLabel:"量程：",divisionLabel:"分度值：",functionsLabel:"功能：",functions:"称重、去皮、计数",viewProducts:"查看 OKS 产品",
+  specTitle:"1. OKS – DJ 精密电子秤技术参数",specBrand:"品牌",specOrigin:"产地",specDisplay:"显示屏",display:"背光 LCD，易于读取",specSensor:"传感器",sensor:"高精度称重传感器",specStability:"稳定性",stability:"快速稳定",specPlate:"秤盘",plate:"防锈不锈钢",specFunctions:"功能",specUnits:"称重单位",specPower:"电源",power:"AC 适配器或充电电池",
+  modelTitle:"2. OKS – DJ 型号",modelIntro:"OKS – DJ 精密电子秤共有 7 种型号，各型号的量程、分度值和尺寸如下表所示。",capacityHead:"量程",divisionHead:"分度值",plateSizeHead:"秤盘尺寸",scaleSizeHead:"秤体尺寸",modelAdvice:"选择型号时，请根据样品重量确认最大量程，并检查秤盘尺寸是否适合样品。",
+  featureTitle:"3. OKS – DJ 特点与功能",feature1Title:"背光 LCD 显示屏",feature1Text:"背光 LCD 显示屏便于用户在操作过程中读取称重结果。",feature2Title:"高精度称重传感器",feature2Text:"根据所提供的型号参数，称重传感器适用于分度值为 0.01g 的精密称量。",feature3Title:"不锈钢秤盘",feature3Text:"防锈不锈钢秤盘便于放置样品，并可在使用后进行清洁。",feature4Title:"称重功能",feature4Text:"支持称重、去皮和计数，称重单位包括 g、oz 和 ct。",feature5Title:"灵活供电",feature5Text:"根据所提供的产品信息，设备可使用 AC 适配器或充电电池。",
+  applicationTitle:"4. OKS – DJ 精密电子秤的应用",applicationIntro:"凭借小巧设计、0.01g 分度值和基本称重功能，OKS – DJ 可用于以下精密称量工作：",application1:"实验室样品称量与重量检查。",application2:"珠宝店贵金属、宝石及小型样品称量。",application3:"生产过程中的样品检测、原材料称量。",application4:"技术研究与检测工作。",chooseTitle:"5. 如何选择 OKS – DJ 型号",chooseIntro:"选择型号时，请确认所需最大量程、样品尺寸和实际称量方式。",choose1:"选择能够满足最重样品需求的量程。",choose2:"根据样品检查 Ø118mm 或 157 × 148mm 的秤盘尺寸。",choose3:"确认是否需要称重、去皮和计数功能。",qtnTitle:"6. QTN GLOBAL 的 OKS 精密电子秤",qtnText:"QTN GLOBAL 可协助客户了解产品参数，并根据使用需求选择精密电子秤型号。欢迎提供型号或所需量程以获取咨询。",viewAll:"查看 OKS 精密电子秤",contact:"联系 QTN GLOBAL",footerDescription:"提供电子秤、称重显示器及工业称重设备。",footerContactTitle:"联系我们",footerCategoryTitle:"产品分类",footerConnectTitle:"关注我们",quoteButton:"申请报价",quoteTitle:"申请报价",quoteDescription:"请选择需要报价的型号。",modelLabel:"秤型号",quoteSelectPlaceholder:"-- 请选择型号 --",quoteCancel:"取消",quoteConfirm:"继续发送邮件",quoteRequired:"请选择秤型号。"
+ }
+};
+
+function setOksLanguage(lang) {
+ const dict = oksTranslations[lang]; if (!dict) return;
+ document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+ document.querySelectorAll("[data-oks-i18n]").forEach(el => { const key=el.getAttribute("data-oks-i18n"); if (Object.prototype.hasOwnProperty.call(dict,key)) el.textContent=dict[key]; });
+ const titles={vi:"Cân kỹ thuật OKS – DJ Đài Loan | QTN GLOBAL",en:"OKS – DJ Technical Scale Taiwan | QTN GLOBAL",zh:"OKS – DJ 台湾精密电子秤 | QTN GLOBAL"};
+ const descriptions={vi:"Cân kỹ thuật OKS – DJ xuất xứ Đài Loan, gồm 7 model từ 320g đến 5200g, độ chia 0.01g. Tìm hiểu thông số và ứng dụng tại QTN GLOBAL.",en:"OKS – DJ technical scale from Taiwan, with 7 models from 320g to 5200g and 0.01g division. View specifications and applications at QTN GLOBAL.",zh:"OKS – DJ 台湾精密电子秤，提供 7 种型号，量程从 320g 至 5200g，分度值为 0.01g。欢迎查看 QTN GLOBAL 技术参数。"};
+ const og={vi:"Tìm hiểu cân kỹ thuật OKS – DJ với 7 model, độ chia 0.01g, phù hợp phòng thí nghiệm và sản xuất.",en:"Explore the 7-model OKS – DJ technical scale series with 0.01g division for laboratory and production use.",zh:"了解 OKS – DJ 精密电子秤系列，共有 7 种型号，分度值 0.01g，适用于实验室和生产。"};
+ const tw={vi:"Thông số kỹ thuật và ứng dụng của cân kỹ thuật OKS – DJ.",en:"Specifications and applications of the OKS – DJ technical scale.",zh:"OKS – DJ 精密电子秤的技术参数与应用。"};
+ document.title=titles[lang];
+ const set=(sel,val)=>{const el=document.querySelector(sel);if(el)el.content=val;};
+ set('meta[name="description"]',descriptions[lang]);set('meta[property="og:description"]',og[lang]);set('meta[name="twitter:description"]',tw[lang]);set('meta[property="og:title"]',titles[lang]);set('meta[name="twitter:title"]',titles[lang]);
+ const img=document.getElementById("oksMainImage");if(img)img.alt={vi:"Cân kỹ thuật OKS – DJ Đài Loan",en:"OKS – DJ technical scale from Taiwan",zh:"OKS – DJ 台湾精密电子秤"}[lang];
+ const select=document.getElementById("languageSelect");if(select&&select.value!==lang)select.value=lang;
+ try{sessionStorage.setItem("oksSeoLanguage",lang);}catch(e){}
+}
+function openOksQuotePopup(){const p=document.getElementById("oksQuotePopup");if(!p)return;p.classList.add("active");p.setAttribute("aria-hidden","false");document.body.classList.add("oks-modal-open");document.getElementById("oksProductSpec")?.focus();}
+function closeOksQuotePopup(){const p=document.getElementById("oksQuotePopup");if(!p)return;p.classList.remove("active");p.setAttribute("aria-hidden","true");document.body.classList.remove("oks-modal-open");}
+function sendOksQuoteRequest(){const select=document.getElementById("oksProductSpec");const lang=document.documentElement.lang.startsWith("zh")?"zh":document.documentElement.lang.startsWith("en")?"en":"vi";if(!select||!select.value){if(select){select.setCustomValidity(oksTranslations[lang].quoteRequired);select.reportValidity();select.addEventListener("change",function clear(){select.setCustomValidity("");select.removeEventListener("change",clear);});}return;}
+ const name="Cân kỹ thuật OKS – DJ";const spec=select.value;const subject="Yêu cầu báo giá: "+name+" - "+spec;const body=["Kính gửi QTN GLOBAL,","","Tôi muốn nhận báo giá sản phẩm: "+name,"Model lựa chọn: "+spec,"","Vui lòng gửi báo giá và tư vấn thêm cho tôi.","","Trang sản phẩm: "+window.location.href,"","Thông tin khách hàng:","Họ và tên:","Số điện thoại:","Tên công ty:","","Xin cảm ơn!"].join("\n");window.location.href="https://mail.google.com/mail/?view=cm&fs=1&to=inforqtn@gmail.com&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOksQuotePopup();});
+const oksLangSelect=document.getElementById("languageSelect");if(oksLangSelect)oksLangSelect.addEventListener("change",function(){setOksLanguage(this.value);});
+document.addEventListener("DOMContentLoaded",function(){let lang="vi";try{lang=sessionStorage.getItem("oksSeoLanguage")||"vi";}catch(e){}if(!oksTranslations[lang])lang="vi";setOksLanguage(lang);});
+</script>
+
+<!-- SLIDER ẢNH OKS – DJ -->
+<script>
+(function(){
+ function initOksSlider(){
+  const slider=document.querySelector(".oks-image");if(!slider||slider.dataset.sliderReady==="true")return;
+  const main=slider.querySelector("#oksMainImage"), thumbs=Array.from(slider.querySelectorAll(".oks-thumb")),prev=slider.querySelector(".oks-slider-prev"),next=slider.querySelector(".oks-slider-next");
+  if(!main||!thumbs.length)return;slider.dataset.sliderReady="true";let index=0,timer=null,hover=false;
+  function show(i){index=(i+thumbs.length)%thumbs.length;const path=thumbs[index].getAttribute("data-image");if(path)main.src=path;thumbs.forEach((t,n)=>{const active=n===index;t.classList.toggle("active",active);t.setAttribute("aria-pressed",String(active));});}
+  function stop(){if(timer!==null){clearInterval(timer);timer=null;}}function play(){stop();if(thumbs.length<2)return;timer=setInterval(()=>{if(!hover&&!document.hidden)show(index+1);},4000);}
+  thumbs.forEach((t,i)=>t.addEventListener("click",()=>{show(i);play();}));if(prev)prev.addEventListener("click",()=>{show(index-1);play();});if(next)next.addEventListener("click",()=>{show(index+1);play();});
+  slider.addEventListener("mouseenter",()=>hover=true);slider.addEventListener("mouseleave",()=>hover=false);document.addEventListener("visibilitychange",()=>document.hidden?stop():play());show(0);play();
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initOksSlider);else initOksSlider();
+})();
+</script>
+
+</body>
+</html>

@@ -102,6 +102,10 @@ if (Number(product.id) === 20) {
 if (Number(product.id) === 21) {
     return "can-dien-tu-shinko-gs.html";
 }
+// Cân kỹ thuật OKS – DJ - ID 22
+if (Number(product.id) === 22) {
+    return "can-ky-thuat-oks-dj.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
