@@ -1858,7 +1858,7 @@ slug: "can-dien-tu-5-so-fa10035xn",
    {
 business:"measure",
     id:21,
-
+slug: "can-dien-tu-shinko-gs",
     name:"Cân điện tử Shinko GS",
 
     category:"can-phan-tich",

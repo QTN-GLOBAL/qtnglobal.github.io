@@ -98,6 +98,10 @@ if (Number(product.id) === 19) {
 if (Number(product.id) === 20) {
     return "can-dien-tu-5-so-fa10035xn.html";
 }
+// Cân điện tử Shinko GS - ID 21
+if (Number(product.id) === 21) {
+    return "can-dien-tu-shinko-gs.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
