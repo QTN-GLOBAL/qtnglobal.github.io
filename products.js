@@ -2112,7 +2112,7 @@ slug: "can-ky-thuat-oks-dj",
 {
 business:"measure",
     id:23,
-
+slug: "can-dien-tu-chong-nuoc-hai-san-hz-8x",
     name:"Cân điện tử chống nước cân hải sản HZ-8X",
 
     category:"can-chong-nuoc",

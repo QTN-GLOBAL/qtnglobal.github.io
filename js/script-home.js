@@ -106,6 +106,10 @@ if (Number(product.id) === 21) {
 if (Number(product.id) === 22) {
     return "can-ky-thuat-oks-dj.html";
 }
+// Cân điện tử chống nước cân hải sản HZ-8X - ID 23
+if (Number(product.id) === 23) {
+    return "can-dien-tu-chong-nuoc-hai-san-hz-8x.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
