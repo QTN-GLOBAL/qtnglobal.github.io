@@ -1776,7 +1776,7 @@ slug: "can-dien-tu-excell-awh4-den-canh-bao-3-mau",
     {
 business:"measure",
     id:20,
-
+slug: "can-dien-tu-5-so-fa10035xn",
     name:"Cân điện tử 5 số FA10035XN",
 
     category:"can-phan-tich",

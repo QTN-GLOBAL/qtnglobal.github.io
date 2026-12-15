@@ -94,6 +94,10 @@ if (Number(product.id) === 18) {
 if (Number(product.id) === 19) {
     return "can-dien-tu-excell-awh4-den-canh-bao-3-mau.html";
 }
+// Cân điện tử 5 số FA10035XN - ID 20
+if (Number(product.id) === 20) {
+    return "can-dien-tu-5-so-fa10035xn.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
