@@ -1688,7 +1688,7 @@ slug: "can-ban-dien-tu-excell-f60x60-kc3",
     {
     business:"measure",
     id:19,
-
+slug: "can-dien-tu-excell-awh4-den-canh-bao-3-mau",
     name:"Cân điện tử Excell AWH4 + Đèn cảnh báo 3 màu",
 
     category:"can-ban",
