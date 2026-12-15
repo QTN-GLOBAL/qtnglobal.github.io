@@ -1,6 +1,5 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <!-- TRANG CHỦ -->
@@ -51,7 +50,7 @@
         <priority>0.8</priority>
     </url>
 
-    <!-- BÀI SEO CÂN BÀN ĐIỆN TỬ CÔNG NGHIỆP -->
+    <!-- CÂN BÀN ĐIỆN TỬ CÔNG NGHIỆP -->
     <url>
         <loc>https://qtn-global.com/can-ban-dien-tu-cong-nghiep.html</loc>
         <lastmod>2026-10-26</lastmod>
@@ -62,6 +61,7 @@
     <!-- CÂN ĐIỆN TỬ ĐẾM VIBRA ALC -->
     <url>
         <loc>https://qtn-global.com/can-dem-vibra-alc.html</loc>
+        <lastmod>2026-12-15</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -69,6 +69,7 @@
     <!-- CÂN TREO ĐIỆN TỬ CHỐNG NƯỚC OKS HA 3 TẤN -->
     <url>
         <loc>https://qtn-global.com/can-treo-dien-tu-chong-nuoc-oks-ha-3-tan.html</loc>
+        <lastmod>2026-12-15</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -144,82 +145,109 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-excell-awh4.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-excell-si-130.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
 
-<!-- Cân phân tích Excell BH - ID 14 -->
-<url>
-    <loc>https://qtn-global.com/can-phan-tich-excell-bh.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-ky-thuat-excell-kps.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-ban-ky-thuat-excell-si-132.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-ban-dien-tu-excell-x4252-fb530.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-ban-dien-tu-excell-f60x60-kc3.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-excell-awh4-den-canh-bao-3-mau.html</loc>
-<lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
+    <!-- CÂN ĐIỆN TỬ EXCELL AWH4 -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-excell-awh4.html</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-5-so-fa10035xn.html</loc>
-    <lastmod>2026-12-15</lastmod>
-<changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-shinko-gs.html</loc>
-    <lastmod>2026-12-15</lastmod>
-<changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-ky-thuat-oks-dj.html</loc>
-    <lastmod>2026-12-15</lastmod>
-<changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-<url>
-    <loc>https://qtn-global.com/can-dien-tu-chong-nuoc-hai-san-hz-8x.html</loc>
-    <lastmod>2026-12-15</lastmod>
-<changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-</url>
-<loc>https://qtn-global.com/can-dien-tu-chong-nuoc-man-super-ss.html</loc>
-    <lastmod>2026-12-15</lastmod>
-<changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
+    <!-- CÂN ĐIỆN TỬ EXCELL SI-130 -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-excell-si-130.html</loc>
+        <lastmod>2026-12-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN PHÂN TÍCH EXCELL BH -->
+    <url>
+        <loc>https://qtn-global.com/can-phan-tich-excell-bh.html</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐIỆN TỬ KỸ THUẬT EXCELL KPS -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-ky-thuat-excell-kps.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN BÀN KỸ THUẬT EXCELL SI-132 -->
+    <url>
+        <loc>https://qtn-global.com/can-ban-ky-thuat-excell-si-132.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN BÀN ĐIỆN TỬ EXCELL X4252 FB530 -->
+    <url>
+        <loc>https://qtn-global.com/can-ban-dien-tu-excell-x4252-fb530.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN BÀN ĐIỆN TỬ EXCELL F60X60 KC3 -->
+    <url>
+        <loc>https://qtn-global.com/can-ban-dien-tu-excell-f60x60-kc3.html</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐIỆN TỬ EXCELL AWH4 ĐÈN CẢNH BÁO 3 MÀU -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-excell-awh4-den-canh-bao-3-mau.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐIỆN TỬ 5 SỐ FA10035XN -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-5-so-fa10035xn.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐIỆN TỬ SHINKO GS -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-shinko-gs.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN KỸ THUẬT OKS DJ -->
+    <url>
+        <loc>https://qtn-global.com/can-ky-thuat-oks-dj.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐIỆN TỬ CHỐNG NƯỚC HẢI SẢN HZ-8X -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-chong-nuoc-hai-san-hz-8x.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- CÂN ĐIỆN TỬ CHỐNG NƯỚC MẶN SUPER SS -->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-chong-nuoc-man-super-ss.html</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
 </urlset>
