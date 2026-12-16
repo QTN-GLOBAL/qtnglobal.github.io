@@ -284,4 +284,11 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+<!-- Cân điện tử Ohaus T31P 150kg-->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-ohaus-t31p-150kg.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>
