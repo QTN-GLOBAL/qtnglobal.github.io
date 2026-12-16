@@ -118,6 +118,10 @@ if (Number(product.id) === 24) {
 if (Number(product.id) === 25) {
     return "can-dien-tu-in-tem-ind-pp.html";
 }
+// Cân ghế ngồi inox SLH 200 - ID 26
+if (Number(product.id) === 26) {
+    return "can-ghe-ngoi-inox-slh-200.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

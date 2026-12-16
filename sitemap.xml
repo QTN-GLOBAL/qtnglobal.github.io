@@ -256,5 +256,11 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
-
+<!-- Cân ghế ngồi inox SLH 200-->
+    <url>
+        <loc>https://qtn-global.com/can-ghe-ngoi-inox-slh-200.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>

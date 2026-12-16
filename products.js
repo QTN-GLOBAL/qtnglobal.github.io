@@ -2380,7 +2380,7 @@ slug: "can-dien-tu-in-tem-ind-pp",
 {
 business:"measure",
     id:26,
-
+ slug:"can-ghe-ngoi-inox-slh-200",
     name:"Cân ghế ngồi inox SLH 200",
 
     category:"can-ghe-ngoi",
