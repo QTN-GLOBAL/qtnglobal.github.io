@@ -114,6 +114,10 @@ if (Number(product.id) === 23) {
 if (Number(product.id) === 24) {
     return "can-dien-tu-chong-nuoc-man-super-ss.html";
 }
+// Cân điện tử in tem IND – PP - ID 25
+if (Number(product.id) === 25) {
+    return "can-dien-tu-in-tem-ind-pp.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

@@ -2283,6 +2283,7 @@ slug: "can-dien-tu-chong-nuoc-man-super-ss",
 {
 business:"measure",
     id:25,
+slug: "can-dien-tu-in-tem-ind-pp",
 
     name:"Cân điện tử in tem IND – PP",
 
