@@ -3475,7 +3475,7 @@ slug: "can-dien-tu-ohaus-t31p-500kg",
 {
     business:"measure",
     id:46,
-
+slug: "can-dien-tu-ohaus-t31p-60kg",
     name:"Cân điện tử Ohaus T31P 60kg",
 
     category:"can-ban-dung",
@@ -3558,7 +3558,7 @@ slug: "can-dien-tu-ohaus-t31p-500kg",
 {
     business:"measure",
     id:47,
-
+slug: "can-dien-tu-ohaus-t24pe-60kg",
     name:"Cân điện tử Ohaus T24PE 60kg",
 
     category:"can-ban-dung",
@@ -3639,7 +3639,7 @@ slug: "can-dien-tu-ohaus-t31p-500kg",
 {
     business:"measure",
     id:48,
-
+slug: "can-dien-tu-ohaus-t24pe-200kg",
     name:"Cân điện tử Ohaus T24PE 200kg",
 
     category:"can-ban-dung",
@@ -3726,7 +3726,7 @@ slug: "can-dien-tu-ohaus-t31p-500kg",
 {
     business:"measure",
     id:49,
-
+slug: "can-dien-tu-ohaus-t24pe-300kg",
     name:"Cân điện tử Ohaus T24PE 300kg",
 
     category:"can-ban-dung",
@@ -3811,7 +3811,7 @@ slug: "can-dien-tu-ohaus-t31p-500kg",
 {
     business:"measure",
     id:50,
-
+slug: "can-dien-tu-ohaus-t24pe-500kg",
     name:"Cân điện tử Ohaus T24PE 500kg",
 
     category:"can-ban-dung",

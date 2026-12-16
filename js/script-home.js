@@ -150,6 +150,10 @@ if (Number(product.id) === 44) {
 if (Number(product.id) === 45) {
     return "can-dien-tu-ohaus-t31p-500kg.html";
 }
+// Cân điện tử Ohaus T31P 60kg - ID 46
+if (Number(product.id) === 46) {
+    return "can-dien-tu-ohaus-t31p-60kg.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
