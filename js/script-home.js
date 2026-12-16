@@ -126,6 +126,10 @@ if (Number(product.id) === 26) {
 if (Number(product.id) === 27) {
     return "can-ghe-ngoi-xk3190-a12.html";
 }
+// Cân Bàn Điện Tử Excell X4252+KW - ID 40
+if (Number(product.id) === 40) {
+    return "can-ban-dien-tu-excell-x4252-kw.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

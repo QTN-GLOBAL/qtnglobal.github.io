@@ -3015,6 +3015,7 @@ slug:"can-ghe-ngoi-xk3190-a12",
 {
     business: "measure",
     id: 40,
+slug: "can-ban-dien-tu-excell-x4252-kw",
     name: "Cân Bàn Điện Tử Excell X4252+KW",
     category: "can-ban-dung",
     folder: "kw",

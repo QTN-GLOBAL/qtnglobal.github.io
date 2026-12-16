@@ -270,4 +270,11 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+<!-- Cân Bàn Điện Tử Excell X4252+KW-->
+    <url>
+        <loc>https://qtn-global.com/can-ban-dien-tu-excell-x4252-kw.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>
