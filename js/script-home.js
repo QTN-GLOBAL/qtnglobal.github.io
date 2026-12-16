@@ -130,6 +130,10 @@ if (Number(product.id) === 27) {
 if (Number(product.id) === 40) {
     return "can-ban-dien-tu-excell-x4252-kw.html";
 }
+// Cân điện tử Ohaus T31P 100kg - ID 41
+if (Number(product.id) === 41) {
+    return "can-dien-tu-ohaus-t31p-100kg.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

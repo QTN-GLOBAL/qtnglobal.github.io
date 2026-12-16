@@ -3070,7 +3070,7 @@ slug: "can-ban-dien-tu-excell-x4252-kw",
 {
     business:"measure",
     id:41,
-
+slug: "can-dien-tu-ohaus-t31p-100kg",
     name:"Cân điện tử Ohaus T31P 100kg",
 
     category:"can-ban-dung",
