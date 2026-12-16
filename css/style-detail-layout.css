@@ -1038,3 +1038,111 @@ footer.footer{
     background:#2e7d32;
 
 }
+
+/* =====================================================
+   RELATED PRODUCTS - HORIZONTAL SLIDER
+===================================================== */
+
+.related-products {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    margin: 30px 0;
+}
+
+.related-products h3 {
+    margin-bottom: 15px;
+}
+
+.related-slider-window {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+#relatedProducts.related-track {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    flex-wrap: nowrap !important;
+
+    align-items: stretch;
+
+    width: max-content;
+
+    gap: 15px;
+
+    transition: none !important;
+
+    will-change: transform;
+
+}
+
+#relatedProducts .related-card {
+
+    flex: 0 0 calc((100vw - 300px - 60px) / 4);
+
+    width: calc((100vw - 300px - 60px) / 4);
+
+    max-width: 240px;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    padding: 10px;
+
+    background: #fff;
+
+    overflow: hidden;
+
+}
+
+#relatedProducts .related-card a {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-decoration: none;
+
+    color: #222;
+
+    width: 100%;
+
+}
+
+#relatedProducts .related-card img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+}
+
+#relatedProducts .related-card p {
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin: 10px 0 0;
+
+}
+

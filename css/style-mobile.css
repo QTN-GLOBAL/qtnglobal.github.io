@@ -2698,3 +2698,24 @@ textarea:focus{
     }
 
 }
+
+/* RELATED PRODUCTS MOBILE */
+
+@media (max-width: 768px) {
+
+    #relatedProducts .related-card {
+
+        flex: 0 0 45%;
+
+        width: 45%;
+
+        max-width: none;
+
+    }
+
+    #relatedProducts {
+        gap: 10px;
+    }
+
+}
+

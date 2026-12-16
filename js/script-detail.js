@@ -317,180 +317,184 @@ if(product){
 }
 
 
+
 /* =====================================================
    PART 3:
-   RELATED PRODUCT CONVEYOR SLIDER
+   RELATED PRODUCTS - HORIZONTAL SLIDER
 
-   Chức năng:
-   - Sản phẩm cùng loại
-   - Chạy liên tục phải -> trái
+   - 4 sản phẩm trên desktop
+   - 2 sản phẩm trên mobile
+   - Không xuống dòng
+   - Tự động chạy ngang
    - Hover dừng
+   - Không tạo nhiều animation
 ===================================================== */
 
+(function () {
 
-function renderRelatedProducts(){
+    "use strict";
 
-
-    if(!rawProduct) return;
-
-
-    const related = products.filter(p =>
-
-        p.category === rawProduct.category &&
-        p.id !== rawProduct.id
-
-    );
-
-
-    window.relatedProducts =
-    related;
-
-
-    const track =
-    document.getElementById("relatedProducts");
-
-
-    if(!track) return;
-
-
-    let html = "";
-
-
-    related.forEach(p=>{
-
-
-        const item =
-        getTranslatedProduct(p) || p;
-
-
-        html += `
-
-        <div class="related-card"
-             onclick="location.href='chitiet.html?id=${p.id}'">
-
-
-            <img src="images/${p.category}/${p.folder}/main.jpg">
-
-
-            <p>
-                ${item.name}
-            </p>
-
-
-        </div>
-
-        `;
-
-
-    });
-
-
-    // nhân đôi để chạy vô hạn
-
-    track.innerHTML =
-    html + html;
-
-
-    startRelatedSlider();
-
-
-}
-window.renderRelatedProducts = renderRelatedProducts;
-
-
-function startRelatedSlider(){
-
-
-    const track =
-    document.getElementById("relatedProducts");
-
-
-    if(!track) return;
-
-
+    let animationId = null;
     let position = 0;
-
-
     let speed = 0.5;
-
-
     let running = true;
 
+    function renderRelatedProducts() {
 
-    function move(){
+        if (!rawProduct) return;
 
+        const track = document.getElementById("relatedProducts");
 
-        if(running){
+        const windowBox = document.querySelector(
+            ".related-slider-window"
+        );
 
+        if (!track || !windowBox) return;
 
-            position -= speed;
+        const related = products.filter(p =>
+            p.category === rawProduct.category &&
+            Number(p.id) !== Number(rawProduct.id)
+        );
 
+        window.relatedProducts = related;
 
-            const half =
-            track.scrollWidth / 2;
+        if (!related.length) {
+            track.innerHTML = "";
+            return;
+        }
 
+        let html = "";
 
-            if(Math.abs(position) >= half){
+        related.forEach(p => {
 
-                position = 0;
+            const item = getTranslatedProduct(p) || p;
+
+            const detailUrl =
+                Number(p.id) === 1
+                    ? "can-dien-tu-jadever-jwl.html"
+                    : Number(p.id) === 2
+                    ? "can-dem-vibra-alc.html"
+                    : Number(p.id) === 85
+                    ? "can-treo-dien-tu-chong-nuoc-oks-ha-3-tan.html"
+                    : "chitiet.html?id=" + p.id;
+
+            html += `
+                <div class="related-card">
+
+                    <a href="${detailUrl}">
+
+                        <img
+                            src="images/${p.category}/${p.folder}/main.jpg"
+                            alt="${item.name}"
+                            loading="lazy"
+                        >
+
+                        <p>${item.name}</p>
+
+                    </a>
+
+                </div>
+            `;
+
+        });
+
+        // Nhân đôi nội dung để tạo vòng lặp
+
+        track.innerHTML = html + html;
+
+        position = 0;
+        running = true;
+
+        track.style.transform = "translateX(0px)";
+
+        startRelatedSlider();
+
+    }
+
+    function startRelatedSlider() {
+
+        const track = document.getElementById(
+            "relatedProducts"
+        );
+
+        const windowBox = document.querySelector(
+            ".related-slider-window"
+        );
+
+        if (!track || !windowBox) return;
+
+        // Hủy animation cũ nếu có
+
+        if (animationId !== null) {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+        }
+
+        position = 0;
+
+        function move() {
+
+            if (running) {
+
+                const halfWidth = track.scrollWidth / 2;
+
+                if (halfWidth > 0) {
+
+                    position -= speed;
+
+                    if (Math.abs(position) >= halfWidth) {
+                        position = 0;
+                    }
+
+                    track.style.transform =
+                        `translate3d(${position}px, 0, 0)`;
+
+                }
 
             }
 
-
-            track.style.transform =
-            `translateX(${position}px)`;
+            animationId = requestAnimationFrame(move);
 
         }
 
+        // Tránh gắn sự kiện nhiều lần
 
-        requestAnimationFrame(move);
+        if (!windowBox.dataset.relatedEvents) {
 
-    }
+            windowBox.addEventListener("mouseenter", () => {
+                running = false;
+            });
 
+            windowBox.addEventListener("mouseleave", () => {
+                running = true;
+            });
 
-    move();
+            windowBox.dataset.relatedEvents = "true";
 
+        }
 
-    const windowBox =
-    document.querySelector(".related-slider-window");
-
-
-    if(windowBox){
-
-
-        windowBox.addEventListener(
-            "mouseenter",
-            ()=>{
-
-                running=false;
-
-            }
-        );
-
-
-        windowBox.addEventListener(
-            "mouseleave",
-            ()=>{
-
-                running=true;
-
-            }
-        );
-
+        animationId = requestAnimationFrame(move);
 
     }
 
+    window.renderRelatedProducts = renderRelatedProducts;
 
-}
+    // Đợi DOM và dữ liệu sản phẩm sẵn sàng
 
+    if (document.readyState === "loading") {
 
-// chạy sau khi load sản phẩm
+        document.addEventListener(
+            "DOMContentLoaded",
+            renderRelatedProducts
+        );
 
-setTimeout(()=>{
+    } else {
 
-    renderRelatedProducts();
+        renderRelatedProducts();
 
-},500);
+    }
+
+})();
 
 
 /* =====================================================
