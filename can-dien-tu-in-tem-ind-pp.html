@@ -777,4 +777,6 @@ if(bhLanguageSelect){bhLanguageSelect.addEventListener('change',()=>{setBhLangua
 let bhSavedLanguage='vi';try{bhSavedLanguage=localStorage.getItem('selectedLanguage')||'vi'}catch(e){}
 if(bhLanguageSelect){if(['vi','en','zh'].includes(bhSavedLanguage))bhLanguageSelect.value=bhSavedLanguage;setBhLanguage(bhLanguageSelect.value||'vi');}else{setBhLanguage('vi');}
 </script>
+<!-- SẢN PHẨM CÙNG DANH MỤC -->
+<script src="js/related-products.js"></script>
 </body></html>
