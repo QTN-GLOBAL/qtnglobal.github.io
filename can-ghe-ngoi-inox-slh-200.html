@@ -532,7 +532,7 @@
         <div class="fj5-breadcrumb">
             <a href="index.html" data-i18n="home">Trang chủ</a> /
             <a href="can-ghe-ngoi.html" data-i18n="category">Cân ghế ngồi</a> /
-            <span>Cân ghế ngồi inox SLH 200</span>
+            <span data-i18n="productTitle">Cân ghế ngồi inox SLH 200</span>
         </div>
 
         <section class="fj5-product-top">
@@ -560,7 +560,7 @@
             <!-- THÔNG TIN SẢN PHẨM -->
             <div class="fj5-product-info">
 
-                <h1 data-i18n="productTitle">Cân treo điện tử SLH 200</h1>
+                <h1 data-i18n="productTitle">Cân ghế ngồi inox SLH 200</h1>
 
                 <p data-i18n="intro">
                     Cân ghế ngồi inox SLH 200 là dòng cân điện tử thiết kế dạng ghế ngồi chắc chắn,
@@ -571,10 +571,10 @@
 
                 <div class="fj5-meta">
                     <div><strong data-i18n="brand">Thương hiệu:</strong> LE HUY SCALE</div>
-                    <div><strong data-i18n="origin">Xuất xứ:</strong> Việt Nam</div>
+                    <div><strong data-i18n="origin">Xuất xứ:</strong> <span data-i18n="originValue">Việt Nam</span></div>
                     <div><strong data-i18n="model">Model:</strong> SLH 200SS</div>
-                    <div><strong data-i18n="category">Danh mục:</strong> Cân ghế ngồi</div>
-                    <div><strong data-i18n="protection">Thiết kế:</strong> Ghế ngồi inox chống gỉ</div>
+                    <div><strong data-i18n="categoryLabel">Danh mục:</strong> <span data-i18n="categoryValue">Cân ghế ngồi</span></div>
+                    <div><strong data-i18n="protection">Thiết kế:</strong> <span data-i18n="designValue">Ghế ngồi inox chống gỉ</span></div>
                 </div>
 
                 <h3 data-i18n="capacityTitle">Lựa chọn mức cân:</h3>
@@ -599,7 +599,7 @@
                     </button>
                 </div>
 
-               <div class="note"><strong data-page-i18n="consultTitle">Tư vấn lựa chọn cân</strong><p data-page-i18n="consultText">Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.</p><p>Hotline: <a href="tel:0905913636">0905 913 636</a> | <a href="tel:0383598603">0383 598 603</a></p></div>
+               <div class="note"><strong data-i18n="consultTitle">Tư vấn lựa chọn cân</strong><p data-i18n="consultNote">Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.</p><p><span data-i18n="hotlineLabel">Hotline:</span> <a href="tel:0905913636">0905 913 636</a> | <a href="tel:0383598603">0383 598 603</a></p></div>
 </div>
 
             </div>
@@ -634,7 +634,7 @@
                     <th data-i18n="size">Kích thước bàn cân</th>
                 </tr></thead>
                 <tbody>
-                    <tr><td>60kg</td><td>10g</td><td rowspan="5">30 × 40 mm<br>40 × 50 mm<br>42 × 52 mm<br>Kích thước có thể thay đổi theo yêu cầu</td></tr>
+                    <tr><td>60kg</td><td>10g</td><td rowspan="5" data-i18n-html="platformSizes">30 × 40 mm<br>40 × 50 mm<br>42 × 52 mm<br>Kích thước có thể thay đổi theo yêu cầu</td></tr>
                     <tr><td>150kg</td><td>20g</td></tr>
                     <tr><td>200kg</td><td>20g</td></tr>
                     <tr><td>300kg</td><td>50g</td></tr>
@@ -721,7 +721,7 @@
 
         </div>
 
-        <p data-jwl-i18n="footerDescription">
+        <p data-i18n="footerDescription">
     Chuyên cung cấp cân điện tử, đầu cân điện tử,
     loadcell, thiết bị đo lường và giải pháp cân công nghiệp.
 </p>
@@ -742,7 +742,7 @@
 
     <div class="footer-column">
 
-       <h3 data-jwl-i18n="footerContactTitle">Liên hệ</h3>
+       <h3 data-i18n="footerContactTitle">Liên hệ</h3>
 
         <p>
             <i class="fas fa-phone"></i>
@@ -776,7 +776,7 @@
 
     <div class="footer-column">
 
-       <h3 data-jwl-i18n="footerCategoryTitle">Danh mục</h3>
+       <h3 data-i18n="footerCategoryTitle">Danh mục</h3>
 
         <div class="footer-menu">
 
@@ -800,7 +800,7 @@
 
     <div class="footer-column">
 
-       <h3 data-jwl-i18n="footerConnectTitle">Kết nối</h3>
+       <h3 data-i18n="footerConnectTitle">Kết nối</h3>
 
         <div class="footer-social">
 
@@ -827,7 +827,7 @@
 
 <div
     class="footer-bottom"
-    id="admin-entry">
+    id="admin-entry" data-i18n="copyright">
 
     © 2026 QTN GLOBAL. All Rights Reserved.
 
@@ -990,26 +990,15 @@
                 return;
             }
 
-            const productName = "Cân ghế ngồi inox SLH 200";
             const productSpec = select.value;
-            const subject = "Yêu cầu báo giá: " + productName + " - " + productSpec;
-            const body = [
-                "Kính gửi QTN GLOBAL,",
-                "",
-                "Tôi muốn nhận báo giá sản phẩm: " + productName,
-                "Mức cân lựa chọn: " + productSpec,
-                "",
-                "Vui lòng gửi báo giá và tư vấn thêm cho tôi.",
-                "",
-                "Trang sản phẩm: " + window.location.href,
-                "",
-                "Thông tin khách hàng:",
-                "Họ và tên:",
-                "Số điện thoại:",
-                "Tên công ty:",
-                "",
-                "Xin cảm ơn!"
-            ].join("\n");
+            const lang = document.documentElement.lang || "vi";
+            const mailText = {
+                vi: ["Yêu cầu báo giá: Cân ghế ngồi inox SLH 200", "Kính gửi QTN GLOBAL,", "Tôi muốn nhận báo giá sản phẩm: Cân ghế ngồi inox SLH 200", "Mức cân lựa chọn:", "Vui lòng gửi báo giá và tư vấn thêm cho tôi.", "Trang sản phẩm:", "Thông tin khách hàng:", "Họ và tên:", "Số điện thoại:", "Tên công ty:", "Xin cảm ơn!"],
+                en: ["Quotation Request: SLH 200 Stainless Steel Chair Scale", "Dear QTN GLOBAL,", "I would like to request a quotation for: SLH 200 Stainless Steel Chair Scale", "Selected capacity:", "Please send me your quotation and further advice.", "Product page:", "Customer information:", "Full name:", "Phone number:", "Company name:", "Thank you!"],
+                zh: ["报价申请：SLH 200不锈钢座椅秤", "尊敬的QTN GLOBAL：", "我希望获取以下产品的报价：SLH 200不锈钢座椅秤", "所选量程：", "请发送报价并提供进一步的产品建议。", "产品页面：", "客户信息：", "姓名：", "电话号码：", "公司名称：", "谢谢！"]
+            }[lang] || ["Yêu cầu báo giá: Cân ghế ngồi inox SLH 200", "Kính gửi QTN GLOBAL,", "Tôi muốn nhận báo giá sản phẩm: Cân ghế ngồi inox SLH 200", "Mức cân lựa chọn:", "Vui lòng gửi báo giá và tư vấn thêm cho tôi.", "Trang sản phẩm:", "Thông tin khách hàng:", "Họ và tên:", "Số điện thoại:", "Tên công ty:", "Xin cảm ơn!"];
+            const subject = mailText[0] + " - " + productSpec;
+            const body = [mailText[1], "", mailText[2], mailText[3] + " " + productSpec, "", mailText[4], "", mailText[5] + " " + window.location.href, "", mailText[6], mailText[7], mailText[8], mailText[9], "", mailText[10]].join("\n");
 
             const gmailUrl =
                 "https://mail.google.com/mail/?view=cm&fs=1" +
@@ -1083,6 +1072,36 @@
             }
         };
 
+
+        // Bổ sung bản dịch cho toàn bộ menu, header, footer và nội dung còn thiếu.
+        const fj5SiteTranslations = {
+          vi: {
+            products:"Sản phẩm", about:"Giới thiệu", news:"Tin tức", contact:"Liên hệ",
+            catElectronicPlatform:"Cân bàn điện tử", catPlatform:"Cân bàn", catStandPlatform:"Cân bàn đứng", catCountingScale:"Cân đếm", catCraneScale:"Cân treo", catIndicator:"Đầu cân điện tử", catAnalyticalScale:"Cân phân tích", catWaterproofScale:"Cân chống nước", catLabelScale:"Cân in tem mã vạch", catChairScale:"Cân ghế ngồi", catAirPurifier:"Máy lọc không khí", catAirFilter:"Phụ kiện máy lọc không khí", catWaterPurifier:"Máy lọc nước", catWaterFilter:"Lõi lọc & phụ kiện",
+            menuOpen:"Mở menu", menuClose:"Đóng menu", company:"Công ty", search:"Tìm kiếm", searchPlaceholder:"Tìm kiếm sản phẩm...", selectLanguage:"Chọn ngôn ngữ", headerHotline:"HOTLINE", headerSupport:"HỖ TRỢ", headerContact:"LIÊN HỆ",
+            categoryLabel:"Danh mục:", categoryValue:"Cân ghế ngồi", originValue:"Việt Nam", designValue:"Ghế ngồi inox chống gỉ", consultTitle:"Tư vấn lựa chọn cân", consultNote:"Liên hệ QTN GLOBAL để được tư vấn mức cân và bước nhảy phù hợp.", hotlineLabel:"Hotline:",
+            platformSizes:"30 × 40 mm<br>40 × 50 mm<br>42 × 52 mm<br>Kích thước có thể thay đổi theo yêu cầu",
+            footerSlogan:"Chính xác trong từng giá trị", footerDescription:"Chuyên cung cấp cân điện tử, đầu cân điện tử, loadcell, thiết bị đo lường và giải pháp cân công nghiệp.", footerContactTitle:"Liên hệ", footerCategoryTitle:"Danh mục", footerConnectTitle:"Kết nối", addressText:"Số 14 ngõ 68 đường Giáp Hải, Xã Bát Tràng, Thành phố Hà Nội, Việt Nam", copyright:"© 2026 QTN GLOBAL. Bảo lưu mọi quyền."
+          },
+          en: {
+            products:"Products", about:"About Us", news:"News", contact:"Contact",
+            catElectronicPlatform:"Electronic Platform Scales", catPlatform:"Platform Scales", catStandPlatform:"Floor Scales", catCountingScale:"Counting Scales", catCraneScale:"Crane Scales", catIndicator:"Weighing Indicators", catAnalyticalScale:"Analytical Scales", catWaterproofScale:"Waterproof Scales", catLabelScale:"Label Printing Scales", catChairScale:"Chair Scales", catAirPurifier:"Air Purifiers", catAirFilter:"Air Purifier Accessories", catWaterPurifier:"Water Purifiers", catWaterFilter:"Filter Cartridges & Accessories",
+            menuOpen:"Open menu", menuClose:"Close menu", company:"Company", search:"Search", searchPlaceholder:"Search products...", selectLanguage:"Select language", headerHotline:"HOTLINE", headerSupport:"SUPPORT", headerContact:"CONTACT",
+            categoryLabel:"Category:", categoryValue:"Chair Scales", originValue:"Vietnam", designValue:"Rust-resistant stainless steel chair design", consultTitle:"Scale selection advice", consultNote:"Contact QTN GLOBAL for advice on the suitable capacity and graduation.", hotlineLabel:"Hotline:",
+            platformSizes:"30 × 40 mm<br>40 × 50 mm<br>42 × 52 mm<br>Dimensions can be customized upon request",
+            footerSlogan:"Precision in Every Value", footerDescription:"Supplier of electronic scales, weighing indicators, load cells, measurement equipment and industrial weighing solutions.", footerContactTitle:"Contact", footerCategoryTitle:"Categories", footerConnectTitle:"Connect", addressText:"No. 14, Alley 68, Giap Hai Street, Bat Trang Commune, Hanoi City, Vietnam", copyright:"© 2026 QTN GLOBAL. All Rights Reserved."
+          },
+          zh: {
+            products:"产品", about:"关于我们", news:"新闻资讯", contact:"联系我们",
+            catElectronicPlatform:"电子台秤", catPlatform:"台秤", catStandPlatform:"立式台秤", catCountingScale:"计数秤", catCraneScale:"吊秤", catIndicator:"称重显示器", catAnalyticalScale:"分析天平", catWaterproofScale:"防水秤", catLabelScale:"标签打印秤", catChairScale:"座椅秤", catAirPurifier:"空气净化器", catAirFilter:"空气净化器配件", catWaterPurifier:"净水器", catWaterFilter:"滤芯及配件",
+            menuOpen:"打开菜单", menuClose:"关闭菜单", company:"公司", search:"搜索", searchPlaceholder:"搜索产品...", selectLanguage:"选择语言", headerHotline:"服务热线", headerSupport:"客户支持", headerContact:"联系我们",
+            categoryLabel:"类别：", categoryValue:"座椅秤", originValue:"越南", designValue:"耐腐蚀不锈钢座椅式设计", consultTitle:"秤的选型咨询", consultNote:"请联系QTN GLOBAL，获取合适量程和分度值的建议。", hotlineLabel:"服务热线：",
+            platformSizes:"30 × 40 mm<br>40 × 50 mm<br>42 × 52 mm<br>尺寸可根据要求定制",
+            footerSlogan:"精准体现每一份价值", footerDescription:"专业供应电子秤、称重显示器、称重传感器、测量设备及工业称重解决方案。", footerContactTitle:"联系方式", footerCategoryTitle:"产品类别", footerConnectTitle:"关注我们", addressText:"越南河内市八场社 Giap Hai 街68巷14号", copyright:"© 2026 QTN GLOBAL。版权所有。"
+          }
+        };
+        Object.keys(fj5Translations).forEach(lang => Object.assign(fj5Translations[lang], fj5SiteTranslations[lang] || {}));
+
         function changeFJ5Language(language) {
             const dictionary = fj5Translations[language] || fj5Translations.vi;
 
@@ -1095,6 +1114,28 @@
                     element.textContent = dictionary[key];
                 }
             });
+
+            document.querySelectorAll("[data-i18n-html]").forEach(element => {
+                const key = element.getAttribute("data-i18n-html");
+                if (dictionary[key]) element.innerHTML = dictionary[key];
+            });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+                const key = element.getAttribute("data-i18n-placeholder");
+                if (dictionary[key]) element.setAttribute("placeholder", dictionary[key]);
+            });
+            document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
+                const key = element.getAttribute("data-i18n-aria-label");
+                if (dictionary[key]) element.setAttribute("aria-label", dictionary[key]);
+            });
+            const pageTitle = language === "en" ? "SLH 200 Stainless Steel Chair Scale | QTN GLOBAL" : language === "zh" ? "SLH 200不锈钢座椅秤 | QTN GLOBAL" : "Cân ghế ngồi inox SLH 200 LE HUY SCALE | QTN GLOBAL";
+            const pageDescription = language === "en" ? "LE HUY SCALE SLH 200 stainless steel chair scale, made in Vietnam. Rust-resistant design for seafood, agriculture, warehouses and production facilities. Request a quotation from QTN GLOBAL." : language === "zh" ? "LE HUY SCALE SLH 200不锈钢座椅秤，越南制造。耐腐蚀设计，适用于水产、农产品、仓库及生产车间。欢迎联系QTN GLOBAL询价。" : "Cân ghế ngồi inox SLH 200SS thương hiệu LE HUY SCALE, sản xuất tại Việt Nam. Thiết kế inox chống gỉ, phù hợp thủy sản, nông sản, kho hàng và xưởng sản xuất. QTN GLOBAL tư vấn và báo giá.";
+            document.title = pageTitle;
+            const desc = document.querySelector('meta[name="description"]');
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            const ogDesc = document.querySelector('meta[property="og:description"]');
+            if (desc) desc.setAttribute("content", pageDescription);
+            if (ogTitle) ogTitle.setAttribute("content", pageTitle);
+            if (ogDesc) ogDesc.setAttribute("content", pageDescription);
 
             localStorage.setItem("qtn_language", language);
             localStorage.setItem("language", language);
@@ -1111,7 +1152,10 @@
             }
 
             const selector = document.getElementById("languageSelect");
-            if (selector) selector.value = savedLanguage;
+            if (selector) {
+                selector.value = savedLanguage;
+                selector.addEventListener("change", function () { changeFJ5Language(this.value); });
+            }
 
             changeFJ5Language(savedLanguage);
         });
