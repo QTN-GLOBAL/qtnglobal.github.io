@@ -138,6 +138,18 @@ if (Number(product.id) === 41) {
 if (Number(product.id) === 42) {
     return "can-dien-tu-ohaus-t31p-150kg.html";
 }
+// Cân điện tử Ohaus T31P 200kg - ID 43
+if (Number(product.id) === 43) {
+    return "can-dien-tu-ohaus-t31p-200kg.html";
+}
+// Cân điện tử Ohaus T31P 300kg - ID 44
+if (Number(product.id) === 44) {
+    return "can-dien-tu-ohaus-t31p-300kg.html";
+}
+// Cân điện tử Ohaus T31P 500kg - ID 45
+if (Number(product.id) === 45) {
+    return "can-dien-tu-ohaus-t31p-500kg.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;

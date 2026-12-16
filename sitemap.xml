@@ -291,4 +291,25 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+<!-- Cân điện tử Ohaus T31P 200kg-->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-ohaus-t31p-200kg.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+<!-- Cân điện tử Ohaus T31P 300kg-->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-ohaus-t31p-300kg.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+<!-- Cân điện tử Ohaus T31P 500kg-->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-ohaus-t31p-500kg.html</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>
