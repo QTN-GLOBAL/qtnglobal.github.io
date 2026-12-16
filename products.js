@@ -2462,7 +2462,7 @@ business:"measure",
 {
 business:"measure",
     id:27,
-
+slug:"can-ghe-ngoi-xk3190-a12",
     name:"Cân ghế ngồi XK3190 A12",
 
     category:"can-ghe-ngoi",

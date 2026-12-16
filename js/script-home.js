@@ -122,6 +122,10 @@ if (Number(product.id) === 25) {
 if (Number(product.id) === 26) {
     return "can-ghe-ngoi-inox-slh-200.html";
 }
+// Cân ghế ngồi XK3190 A12 - ID 27
+if (Number(product.id) === 27) {
+    return "can-ghe-ngoi-xk3190-a12.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
