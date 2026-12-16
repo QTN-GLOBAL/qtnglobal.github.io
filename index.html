@@ -775,7 +775,37 @@ class="cart-body">
 <script src="js/script-mobile-menu.js"></script>
 <script src="js/script-admin-entry.js"></script>
 
+<style>
+/* ẨN HAI NÚT CHI TIẾT VÀ NHẬN BÁO GIÁ */
+.product-card .product-buttons {
+    display: none !important;
+}
 
+/* ẢNH SẢN PHẨM CÓ THỂ NHẤN */
+.product-card > img {
+    cursor: pointer;
+}
+</style>
+<script>
+document.addEventListener("click", function(event) {
+
+    const image = event.target.closest(".product-card > img");
+
+    if (!image) return;
+
+    const card = image.closest(".product-card");
+
+    if (!card) return;
+
+    // Lấy đường dẫn SEO từ nút Chi tiết có sẵn
+    const detailLink = card.querySelector("a.detail-btn");
+
+    if (detailLink && detailLink.href) {
+        window.location.href = detailLink.href;
+    }
+
+});
+</script>
 
 </body>
 
