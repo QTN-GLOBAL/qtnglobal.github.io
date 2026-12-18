@@ -326,4 +326,11 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+<!-- Cân điện tử Ohaus T24PE 200kg-->
+    <url>
+        <loc>https://qtn-global.com/can-dien-tu-ohaus-t24pe-200kg.html</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>
