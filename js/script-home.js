@@ -162,6 +162,10 @@ if (Number(product.id) === 47) {
 if (Number(product.id) === 48) {
     return "can-dien-tu-ohaus-t24pe-200kg.html";
 }
+// Cân điện tử Ohaus T24PE 200kg - ID 49
+if (Number(product.id) === 49) {
+    return "can-dien-tu-ohaus-t24pe-300kg.html";
+}
     // Amway
     if ((product.brand || "").trim().toUpperCase() === "AMWAY") {
         return "amway.html?id=" + product.id;
